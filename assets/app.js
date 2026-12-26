@@ -300,7 +300,7 @@ function submit(auto){closeSheet();stop();if(!live)return;account();const t=cur.
  let m3=0,n={correct:0,wrong:0,skipped:0};
  const responses=t.qs.map((q,i)=>{const g=C.grade(q,live.ans[i]);n[g.st]++;m3+=g.m3;return {k:q.key,st:g.st,a:g.st==='skipped'?null:live.ans[i],m3:g.m3,marks:q.marks,type:q.type,topic:q.topic,ca:C.ansText(q),t:Math.round(live.spent[i]||0),f:live.flag[i]?1:0}});
  const a={id:'a'+now.toString(36)+Math.random().toString(36).slice(2,5),file:t.path||null,title:t.title,kind:t.kind,dur:live.dur,startedAt:live.startedAt,submittedAt:now,auto:!!auto,timeSec:Math.round((now-live.startedAt)/1000),score:Math.round(m3/3*100)/100,max:t.qs.reduce((s,q)=>s+q.marks,0),...n,responses};
- const n0=openMist().length;attempts.push(a);pending.push(a.id);const added=openMist().length-n0;
+ const was=mistakes();attempts.push(a);pending.push(a.id);const added=Object.entries(mistakes()).filter(([k,m])=>m.open&&!was[k]?.open).length;
  a.no=attOf(a.file).length;if(LS.set('pending',pending)&&LS.set('attempts',attempts))LS.del('live');live=null;cur=null;
  if(auto)toast('Time is up. The test was submitted.');else if(added)toast(`${pl(added,'question')} added to the Mistake Book.`);
  rv={a,by:Object.fromEntries(t.qs.map(q=>[q.key,q]))};rvf='all';history.replaceState(null,'','#/result/'+a.id);sync();drawResult();scrollTo(0,0)}
