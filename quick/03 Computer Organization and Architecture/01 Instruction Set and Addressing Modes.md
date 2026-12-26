@@ -90,3 +90,8 @@ Little endian: least significant byte at the lowest address. Reverse **bytes**, 
 | $CPI \times t$ and CPU time | One instruction; the whole program (multiply by $IC$) |
 | Fraction of instructions and of time | Amdahl's $F$ is time |
 | SAR and SHR | SAR keeps the sign; SHR puts 0 in the MSB |
+
+## Background (outside the 2027 syllabus)
+
+- Von Neumann: one memory for code and data. Harvard: two memories, so fetch and data access can overlap.
+- Flynn: SISD uniprocessor, SIMD vector and array, MISD not built commercially, MIMD multiprocessors (SMP and NUMA share memory; clusters do not).
