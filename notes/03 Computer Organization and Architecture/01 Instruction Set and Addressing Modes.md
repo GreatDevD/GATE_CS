@@ -6,10 +6,12 @@ An instruction tells the CPU **what to do** (opcode) and **where the operands ar
 
 ## Memory words, bytes and addresses
 
-- Numbers, characters and instructions are all stored in memory as bits. The group of bits read or written together is a **word**; its size $n$ is the **word length** (16 to 64 bits in most machines).
+- Memory is a set of cells, each storing one bit. One bit says very little, so data is handled in groups.
+- Numbers, characters and instructions are all stored in memory this way. The group of bits read or written together is a **word**; its size $n$ is the **word length** (16 to 64 bits in most machines).
 - A 32-bit word can hold one 32-bit signed number (bit $b_{31}$ is the sign: 0 positive, 1 negative) or four 8-bit ASCII characters.
 - An instruction occupies one or more words.
-- With $k$ address bits you can name $2^k$ locations, numbered $0$ to $2^k-1$.
+- Every location (word or byte) needs its own address. With $k$ address bits you can name $2^k$ locations, numbered $0$ to $2^k-1$. For example, 25 bits address $2^{25} = 32$ M locations, and 512 G locations need $\log_2 2^{39} = 39$ bits.
+- If one word is one byte, the word address and the byte address have the same width. A 128 KB memory then needs 17 bits for both.
 
 $$
 \text{address bits} = \left\lceil \log_2 \frac{\text{memory size}}{\text{unit size}} \right\rceil
@@ -29,6 +31,8 @@ The unit is the smallest piece of memory that has its own address. The same memo
 ### Byte order: big endian and little endian
 
 A multi-byte word occupies consecutive byte addresses. With 4-byte words the word addresses are 0, 4, 8, … In both schemes the word address is the **lowest** byte address; only the order of bytes inside the word differs.
+
+The most significant bit (MSB) has the highest power of 2 and is written leftmost; the least significant bit (LSB) has the lowest power and is written rightmost. The same names apply to bytes.
 
 - **Big endian**: the most significant byte is at the lowest address.
 - **Little endian**: the least significant byte is at the lowest address.
@@ -116,7 +120,7 @@ The PC normally moves forward through the program. A branch loads the target add
 
 ## CPU organizations and instruction formats
 
-A machine instruction must specify four things: the operation, the source operands, the result location and the next instruction. Some of them are **implicit**, which is why formats have different numbers of addresses.
+The **instruction format** is the layout of an instruction's bits: which bits are the opcode and which are the operand fields. A machine instruction must specify four things: the operation, the source operands, the result location and the next instruction. Some of them are **implicit**, which is why formats have different numbers of addresses.
 
 <svg viewBox="0 0 340 215" width="340" xmlns="http://www.w3.org/2000/svg">
 <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111">
@@ -149,6 +153,24 @@ The stack needs no address because the operands are always at the TOS. An accumu
 A register-memory machine has few registers, a register-register machine has many. In the 2-address format, a `MOV` can be register ← register, register ← memory or memory ← register.
 
 A **4-address** format would also hold the address of the next instruction. It is not used, because the PC already supplies that address.
+
+In a register-register machine, two registers from the register file feed the ALU and the result goes back to the register file:
+
+<svg viewBox="0 0 340 180" width="340" xmlns="http://www.w3.org/2000/svg">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111">
+<rect x="110" y="10" width="120" height="26" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="170.0" y="27.0" font-size="12">r0</text>
+<rect x="110" y="36" width="120" height="26" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="170.0" y="53.0" font-size="12">r1</text>
+<rect x="110" y="62" width="120" height="26" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="170.0" y="79.0" font-size="12">r2 ...</text>
+<text x="240" y="52" text-anchor="start" font-size="12">Register file</text>
+<polyline points="140,88 140,121" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="140.0,121.0 136.0,114.0 144.0,114.0" fill="#1a5fb4"/>
+<polyline points="200,88 200,121" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="200.0,121.0 196.0,114.0 204.0,114.0" fill="#1a5fb4"/>
+<text x="208" y="110" text-anchor="start" font-size="11">Src 1, Src 2</text>
+<rect x="120" y="122" width="100" height="30" fill="#e6f4ea" stroke="#111" stroke-width="1.5"/><text x="170.0" y="141.0" font-size="12">ALU</text>
+<polyline points="170,152 170,172 60,172 60,23" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="60,23 109,23" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="109.0,23.0 102.0,19.0 102.0,27.0" fill="#1a5fb4"/>
+<text x="66" y="166" text-anchor="start" font-size="11">result</text>
+</g>
+</svg>
 
 ### Same expression on each machine
 
@@ -201,6 +223,18 @@ Count memory references (MR) and register references (RR) phase by phase. For `A
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 MR | 2 MR | 1 MR + 1 RR | 1 ALU | 1 MR | **5 MR** |
 
+More instructions counted the same way (one word per reference):
+
+| Instruction (words) | IF + ID | Operands | Write back | Total MR |
+|---|:-:|---|---|:-:|
+| `ADD R0, R1` (2) | 2 | 2 RR | 1 RR | **2** |
+| `MOV R1, 2000(R0)` (3) | 3 | 1 RR + 1 ALU + 1 MR | 1 RR | **4** |
+| `ADD [2000], R1` (3) | 3 | 1 MR + 1 RR | 1 MR | **5** |
+| `ADD @4000, [2000]` (4) | 4 | 2 MR + 1 MR | 1 or 2 MR | **8 or 9** |
+| `ADD @4000, (R1)` (4) | 4 | 2 MR, then 1 RR + 1 MR | 1 or 2 MR | **8 or 9** |
+
+The first operand is also the destination. The "1 or 2" is explained in the note below.
+
 An instruction of $w$ words costs $w$ memory references just to be fetched, if memory delivers one word at a time. A 2-word register instruction such as `ADD R0, R1` therefore needs 2 MR for fetching and none for operands.
 
 > [!NOTE]
@@ -224,7 +258,15 @@ The mode is given in one of two ways:
 | Indexed | `2000(R1)` | Random array access |
 | Auto-indexed | `(R1)+`, `-(R1)` | Walking through an array |
 
-Modes fall in two groups: **sequential control flow** modes locate data, and **transfer of control** modes locate the next instruction.
+Classification by what is being located and where it is:
+
+| Group | Locates | Modes |
+|---|---|---|
+| Sequential control flow, register based (EA is a register name) | Data | Register |
+| Sequential control flow, others | Data | Implied, immediate, direct, indirect, indexed, indirect indexed, auto-indexed |
+| Transfer of control (EA is a memory address) | Next instruction | PC-relative, base register |
+
+Data transfer and data manipulation instructions use the first two groups. Jump, branch, skip and call instructions use the last.
 
 ### Implied
 
@@ -234,7 +276,7 @@ Every 0-address instruction uses implied operands, but an instruction with impli
 
 ### Immediate
 
-The operand is inside the instruction: data $= A$. No reference is needed after the instruction has been fetched. `MOV R0, #15` puts 15 in R0. A constant cannot be a destination, so `MOV #15, R0` is invalid.
+The operand is inside the instruction: data $= A$. If a question still asks for an EA, it is the address of the field itself: for a 2-byte instruction at 550 with the constant in its second byte, 551. No reference is needed after the instruction has been fetched. `MOV R0, #15` puts 15 in R0. A constant cannot be a destination, so `MOV #15, R0` is invalid.
 
 The field size limits the constant. With $k$ bits:
 
@@ -291,6 +333,8 @@ int x = a;     /* direct:   MOV R0, [2000]  -> 1 memory reference  */
 int y = *p;    /* indirect: MOV R0, @4000   -> 2 memory references */
 ```
 
+A local variable such as `int a;` has storage class `auto` by default. Its cell holds a garbage value until you assign one.
+
 Register indirect is the cheap version of a pointer: its field is short, and the register can still hold a full-length address.
 
 ### Indexed
@@ -337,7 +381,7 @@ Cost: 1 RR + 1 ALU + 2 MR. This is what an array of pointers needs.
 
 ### Auto-indexed
 
-A base register walks through an array; the hardware changes it by a fixed **step size** (the operand size) on every access.
+A base register walks through an array; the hardware changes it by a fixed **step size** on every access. The register starts at the array's first address (to go up) or its end (to go down). The step is the size of one element, which for word operands is the word length of the CPU.
 
 | Mode | Order | EA |
 |---|---|---|
@@ -362,7 +406,9 @@ Cost: 1 RR + 1 ALU + 1 MR. If the question says only "auto-increment" take **pos
 
 ### PC-relative
 
-Loops, `if` and `goto` transfer control to a target instruction. When the target is near (in the same segment, called **intra-segment** transfer), store only its distance.
+Loops, `if` and `goto` transfer control to a target instruction. If I1, I2, I3 are at 1000, 1001, 1002 and I3 is a jump to 2000, the execution order is I1, I2, I3, then the instructions at 2000, 2001, …; the one at 1003 is not executed.
+
+In hardware this is done by jump (`JMP`), branch and skip instructions. When the target is near (in the same segment, called **intra-segment** transfer), store only its distance.
 
 $$
 EA = PC + \text{offset}
@@ -404,7 +450,7 @@ $$
 EA = [R_b] + \text{displacement}
 $$
 
-The base register holds the start of a segment and the displacement is the distance inside it. It suits transfers to a **different segment** (inter-segment). A 1 MB memory seen as 16 segments of 64 KB needs 4 bits for the segment and 16 bits for the offset, 20 in all.
+The base register holds the start of a segment and the displacement is the distance inside it. It suits transfers to a **different segment** (inter-segment), for example a `CALL` to a procedure in another segment, while a `JMP` inside the segment uses PC-relative mode. A 1 MB memory seen as 16 segments of 64 KB needs 4 bits for the segment and 16 bits for the offset, 20 in all.
 
 Do not mix it up with indexed mode. The arithmetic is the same, but in base mode the *register* holds the start address and the *instruction* holds the small distance; in indexed mode it is the other way round.
 
@@ -464,7 +510,7 @@ With a fixed instruction length, an instruction with fewer addresses leaves bits
 </g>
 </svg>
 
-Each unused short opcode becomes a **prefix**. If the freed address field has $k$ bits, one free prefix gives $2^k$ new opcodes.
+The short opcodes are called **primitive** and the longer ones built from them are **derived**. Each unused short opcode becomes a **prefix**. If the freed address field has $k$ bits, one free prefix gives $2^k$ new opcodes.
 
 $$
 \text{new opcodes} = \text{free prefixes} \times 2^{k}
@@ -529,7 +575,9 @@ If type $i$ takes time $X_i$ per instruction, has frequency $F_i$ and is sped up
 
 ## RISC and CISC
 
-A CISC machine offers one instruction for a big job, such as `MUL [1080], [1050]` with both operands in memory. A RISC machine splits it into simple steps:
+A CISC machine offers one instruction for a big job, such as `MUL [1080], [1050]` with both operands in memory. It has separate versions of the same operation: `MUL [1080], [1050]` (memory-memory), `MUL R0, R1` (register-register) and `MUL R0, [1080]` (register-memory). They take different numbers of cycles because their operands are in different places. Some CISC instructions run very long, such as copying a whole memory block or saving several registers to memory.
+
+A RISC machine has only the register version, so it splits the first one into simple steps:
 
 ```text
 LOAD  R0, [1050]
@@ -596,7 +644,7 @@ Each common group belongs to two windows, so count it once.
 
 **INC and DEC.** `INC` on `11111111` gives `00000000`, and `DEC` on `00000000` gives `11111111`. In most microprocessors they **do not change the carry flag**, unlike `ADD` and `SUB`.
 
-**AND, OR, XOR** work bit by bit.
+**AND, OR, XOR** work bit by bit and are present in every processor.
 
 | A | B | AND | OR | XOR |
 |:-:|:-:|:-:|:-:|:-:|
@@ -646,6 +694,7 @@ Each common group belongs to two windows, so count it once.
 </svg>
 
 - SAR keeps the sign, so it divides a 2's complement number by 2, rounding towards $-\infty$. SHR does the same for unsigned numbers.
+- Shifts can be repeated. Shifting by $n$ positions is $n$ single shifts.
 - A left shift multiplies by 2. For signed numbers it overflows if the sign bit changes.
 - An 8-bit rotate returns to the start after 8 steps. A rotate **through carry** is a 9-bit rotation and needs 9.
 
@@ -654,6 +703,92 @@ Each common group belongs to two windows, so count it once.
 - **Stack code from an expression:** write the expression in postfix. Each operand becomes `PUSH`, each operator becomes a 0-address instruction. $(A+B)\times(C-D)$ is `A B + C D - *`.
 - **Reach of a branch:** a $k$-bit signed offset covers $-2^{k-1}$ to $2^{k-1}-1$ from the PC. If the machine counts the offset in instructions or words instead of bytes, multiply by that size first.
 - **Struct members:** a field at a fixed distance from the start of a `struct` is reached with one displacement access, $X(R1)$, where R1 holds the start and $X$ is the field's offset.
+
+## Background: outside the 2027 syllabus
+
+This part is in the PDF but not in the 2027 syllabus. Read it once; do not spend revision time on it.
+
+**Architecture** is what the programmer can see: the instruction set, the number of bits in each data type, the I/O mechanism. **Organization** is how the hardware units work and are connected, which the programmer does not see.
+
+### Von Neumann and Harvard
+
+<svg viewBox="0 0 350 142" width="350" xmlns="http://www.w3.org/2000/svg">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111">
+<text x="80" y="14" text-anchor="middle" font-size="12" font-weight="bold">Von Neumann</text>
+<rect x="20" y="24" width="120" height="34" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="80.0" y="45.0" font-size="11">Code + data memory</text>
+<rect x="50" y="104" width="60" height="30" fill="#e6f4ea" stroke="#111" stroke-width="1.5"/><text x="80.0" y="123.0" font-size="12">CPU</text>
+<polyline points="70,104 70,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="70.0,59.0 74.0,66.0 66.0,66.0" fill="#1a5fb4"/>
+<polyline points="90,82 90,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="90.0,59.0 94.0,66.0 86.0,66.0" fill="#1a5fb4"/>
+<polyline points="90,82 90,103" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="90.0,103.0 86.0,96.0 94.0,96.0" fill="#1a5fb4"/>
+<text x="64" y="86" text-anchor="end" font-size="11">addr</text>
+<text x="96" y="86" text-anchor="start" font-size="11">data</text>
+<text x="255" y="14" text-anchor="middle" font-size="12" font-weight="bold">Harvard</text>
+<rect x="180" y="24" width="72" height="34" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="216.0" y="45.0" font-size="11">Code</text>
+<rect x="262" y="24" width="72" height="34" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="298.0" y="45.0" font-size="11">Data</text>
+<rect x="200" y="104" width="114" height="30" fill="#e6f4ea" stroke="#111" stroke-width="1.5"/><text x="257.0" y="123.0" font-size="12">CPU</text>
+<polyline points="208,104 208,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="208.0,59.0 212.0,66.0 204.0,66.0" fill="#1a5fb4"/>
+<polyline points="224,82 224,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="224.0,59.0 228.0,66.0 220.0,66.0" fill="#1a5fb4"/>
+<polyline points="224,82 224,103" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="224.0,103.0 220.0,96.0 228.0,96.0" fill="#1a5fb4"/>
+<polyline points="290,104 290,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="290.0,59.0 294.0,66.0 286.0,66.0" fill="#1a5fb4"/>
+<polyline points="306,82 306,59" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="306.0,59.0 310.0,66.0 302.0,66.0" fill="#1a5fb4"/>
+<polyline points="306,82 306,103" fill="none" stroke="#1a5fb4" stroke-width="1.5"/><polygon points="306.0,103.0 302.0,96.0 310.0,96.0" fill="#1a5fb4"/>
+</g>
+</svg>
+
+| | Von Neumann (1945) | Harvard |
+|---|---|---|
+| Memory | One, for instructions and data | Separate for each |
+| Buses | One address and data bus set | Two sets |
+| Fetch and data access together | Not possible | Possible |
+| Cost | Lower | Higher |
+| Use | PCs, small computers | Microcontrollers, DSP (sonar, radar) |
+
+With one memory, an instruction that uses data needs at least two memory cycles: one for the instruction and one for the data.
+
+### Flynn's classification
+
+Machines are grouped by the number of instruction streams and data streams.
+
+<svg viewBox="0 0 360 135" width="360" xmlns="http://www.w3.org/2000/svg">
+<g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111">
+<text x="180" y="14" text-anchor="middle" font-size="12" font-weight="bold">Processor organizations</text>
+<polyline points="180,20 180,30" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="45,30 310,30" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="45,30 45,40" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="17" y="40" width="56" height="24" fill="#fff3cd" stroke="#111" stroke-width="1.5"/><text x="45.0" y="56.0" font-size="12">SISD</text>
+<polyline points="125,30 125,40" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="97" y="40" width="56" height="24" fill="#fff3cd" stroke="#111" stroke-width="1.5"/><text x="125.0" y="56.0" font-size="12">SIMD</text>
+<polyline points="200,30 200,40" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="172" y="40" width="56" height="24" fill="#fff3cd" stroke="#111" stroke-width="1.5"/><text x="200.0" y="56.0" font-size="12">MISD</text>
+<polyline points="310,30 310,40" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="282" y="40" width="56" height="24" fill="#fff3cd" stroke="#111" stroke-width="1.5"/><text x="310.0" y="56.0" font-size="12">MIMD</text>
+<text x="45" y="84" text-anchor="middle" font-size="10">Uniprocessor</text>
+<text x="125" y="84" text-anchor="middle" font-size="10">Vector,</text>
+<text x="125" y="97" text-anchor="middle" font-size="10">array</text>
+<polyline points="310,64 310,76" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="250,76 320,76" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="250,76 250,86" fill="none" stroke="#111" stroke-width="1.5"/>
+<polyline points="320,76 320,86" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="212" y="86" width="72" height="24" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="248.0" y="102.0" font-size="11">Shared</text>
+<rect x="288" y="86" width="66" height="24" fill="#e8f1fb" stroke="#111" stroke-width="1.5"/><text x="321.0" y="102.0" font-size="10">Distributed</text>
+<text x="248" y="126" text-anchor="middle" font-size="10">SMP, NUMA</text>
+<text x="321" y="126" text-anchor="middle" font-size="10">Clusters</text>
+</g>
+</svg>
+
+| Class | Meaning | Example |
+|---|---|---|
+| SISD | One instruction stream on one data stream, executed in sequence. Program and data are in main memory; speed depends on the internal transfer rate | Uniprocessor, most conventional computers |
+| SIMD | One control unit drives many processing elements in lock step, each with its own data | Vector and array processors (Cray), scientific computing, subtracting 10 from every array element |
+| MISD | Different instructions on the same data | Computing $\tan a$, $\sec a$, $\csc a$ from one $a$; not built commercially |
+| MIMD | Different processors run different instructions on different data | Multiprocessors, clusters |
+
+MIMD machines differ in memory:
+
+- **Shared memory (tightly coupled):** processors communicate through a common memory. In an **SMP** every processor sees the same memory access time; in **NUMA** the time depends on where the data is.
+- **Distributed memory (loosely coupled):** each processor has local memory and they communicate over a network. A **cluster** joins independent uniprocessors or SMPs.
+
+An **SMP** has two or more similar processors that share main memory and I/O over a bus, have equal memory access time, and can all perform the same functions. Falling processor prices and the need for more speed led to it.
 
 ## Solved examples
 

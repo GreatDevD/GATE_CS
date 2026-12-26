@@ -3,6 +3,14 @@
 Shows what has been made from each source PDF. The PDFs themselves are never uploaded here.
 Status: `done`, `next`, `todo`, `skip` (not in the 2027 syllabus). Page numbers are PDF page numbers.
 
+## Coverage rules (every topic, every source)
+
+1. Nothing in the source PDF is dropped: text, tables, figures, notes, and the method behind each solved question.
+2. Look at every page as an image, not only as extracted text.
+3. Write a checklist of points with page numbers, then check each point against the finished notes. Look again at any page without a point.
+4. Content outside the 2027 syllabus goes in a short section "Background: outside the 2027 syllabus" at the end of the nearest topic. It gets no test questions.
+5. Points missing from the PDF go under "Extra (not in PDF)". Correct the PDF's mistakes and record them here.
+
 ## 02 Digital Logic: Unacademy Digital Logic (199 pages)
 
 One file per syllabus topic, so several PDF sections go into the same file.
@@ -68,7 +76,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
-| 1 | Instruction Set and Addressing Modes | 10–13, 25–32, 37–89 | 03.01 | yes | yes | yes | done |
+| 1 | Instruction Set and Addressing Modes | 1–13, 25–32, 35–89 | 03.01 | yes | yes | yes | done |
 | 2 | ALU Design | 91–92, 106–108 | 03.02 | – | – | – | next (thin in the PDF, see below) |
 | 3 | Control Unit Design | 33–35, 92–125 | 03.03 | – | – | – | todo |
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | todo |
@@ -78,12 +86,12 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 The page ranges of rows 2 to 7 come from the section headings. Confirm them when the topic is read.
 
-### Skipped: not in the 2027 syllabus
+### In the PDF but outside the 2027 syllabus
 
-| PDF pages | Content |
-|---|---|
-| 1–10 | Architecture vs organisation, Von Neumann and Harvard, Flynn's classification, SMP |
-| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing (secondary storage was removed from COA) |
+| PDF pages | Content | Where it goes |
+|---|---|---|
+| 1–10, 35 | Architecture and organisation, Von Neumann and Harvard, Flynn's classification, SMP | Background section of 03.01 (done) |
+| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing | Background section of 03.06 (todo) |
 
 ### Syllabus points missing from the PDF
 
@@ -92,7 +100,7 @@ The page ranges of rows 2 to 7 come from the section headings. Confirm them when
 
 ### 03.01 record
 
-- Points in the checklist: 62. Covered: 61. Skipped: 1 (default storage class of C variables, p. 46; it belongs to 04.01 Programming in C).
+- Rechecked on 26 Dec 2026, every page viewed as an image. Points in the checklist: 146. Covered: 146. Pages 9, 62–64, 75, 79 and 83 have only practice questions; their methods are covered.
 - CPU time, CPI, MIPS and Amdahl's law (pp. 70–80) are not named in the syllabus. They are kept in 03.01 as supporting material because pipelining and memory performance use them.
 - Extra points added: stack code from postfix, reach of a branch offset, struct member access.
 
@@ -100,6 +108,8 @@ Corrections to the PDF:
 
 | Page | In the PDF | Correct |
 |:-:|---|---|
+| 1 | In Von Neumann architecture an instruction takes 2 clock cycles | It needs at least two memory cycles if it uses data in memory; the clock count depends on the machine |
+| 11 | A 32-bit number, "each occupying 8 bits"; 0 to 2^k − 1 represents k values | One 32-bit number or four 8-bit characters; it represents 2^k values |
 | 28 | Q15: content written big endian and read little endian is always different | It is the same if the byte sequence is a palindrome, so "may be the same or different" |
 | 50 | `char a[10]`, then reads `a[10]` | Valid indexes are 0 to 9 |
 | 51 | Post-increment example ends with r1 = a[1] | r1 = a[0]; r0 then points to a[1] |
