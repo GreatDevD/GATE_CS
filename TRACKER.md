@@ -111,7 +111,7 @@ The page ranges of rows 2 to 7 come from the section headings. Confirm them when
 
 ### 03.01 record
 
-- Rechecked on 26 Dec 2026, every page viewed as an image. Points in the checklist: 146. Covered: 146. Pages 9, 62–64, 75, 79 and 83 have only practice questions; their methods are covered.
+- Rechecked on 26 Dec 2026, every page viewed as an image. Points in the checklist: 146. Covered: 146. Pages 9, 62–64, 75, 79 and 83 have only practice questions. All 41 questions on this topic's pages are answered in the notes.
 - CPU time, CPI, MIPS and Amdahl's law (pp. 70–80) are not named in the syllabus. They are kept in 03.01 as supporting material because pipelining and memory performance use them.
 - Extra points added: stack code from postfix, reach of a branch offset, struct member access.
 

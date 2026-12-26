@@ -862,6 +862,54 @@ $$
 
 Using $F = 0.3$ (the instruction fraction) gives 1.18, which is wrong.
 
+## Answers to the PDF's questions
+
+The questions are shortened to their data. Cover the last column and solve them yourself. The RAM chip questions (pp. 16–25) belong to 03.04.
+
+| Page | Question | Answer |
+|---|---|---|
+| 2 Q1 | Von Neumann shares one memory; Harvard has separate memories | Both true |
+| 9 Q2 | Flynn class for $y^6$, $\sqrt{y}$, $y^{1/3}$ from the same $y$ | MISD |
+| 10 Q3 | Flynn class of vector and array processing | SIMD |
+| 11 Q4 | Address bits for 512 G words | 39 |
+| 12 Q5 | Words addressed by 25 bits | 32 M |
+| 12 Q6 | 128 KB, 1 word = 1 byte: bits per word and per byte address | 17 and 17 |
+| 13 Q7 | 512 GB memory: bits to address every single bit | 42 |
+| 13 Q8 | 128 Gb, 16-bit word: bits for bit, byte, word address | 37, 34, 33 |
+| 28 Q15 | Write big endian, read little endian | May be the same or different (the PDF says always different) |
+| 28 Q16 | `10101100 00110011` in little endian from 0x100 | `00110011`, then `10101100` |
+| 29 Q17 | `A34BE87D` in little endian from 1007H | `7D`, `E8`, `4B`, `A3` |
+| 31 Q18 | Register on the system bus: PC, MAR, IR or AC | MAR |
+| 31 Q19 | Points to the next instruction | PC |
+| 32 Q20 | Holds the latest fetched instruction | IR |
+| 32 Q21 | Holds the memory address being accessed | MAR |
+| 32 Q22 | Holds the content of the address in MAR | MDR |
+| 40 Q1 | 25-bit instruction, 700 opcodes, 80 registers, one register: memory field | $25-10-7 = 8$ bits |
+| 41 PYQ | GATE 2016 Set 2: 32 bits, 40 opcodes, 24 registers, two registers: immediate field | $32-6-10 = 16$ bits |
+| 61 Q2 | Immediate EA (2-byte instruction at 550, field 400, $M[400]=600$, R1 = 320 located at 800) | 551 |
+| 61 Q3 | Register mode EA, same data | 800 (R1's own location) |
+| 62 Q4 | Direct | 400 |
+| 62 Q5 | Register indirect | 320 |
+| 62 Q6 | Memory indirect | 600 |
+| 63 Q7 | Indexed, R1 as index | $400+320=720$ |
+| 63 Q8 | PC-relative | $552+400=952$ |
+| 64 Q9 | 6-byte jump at 650, offset −88, PC-relative | $656-88=568$ |
+| 65 Q10 | Same offset, base register 750 | 662 |
+| 65 Q11 | Same, base 750 and index 92 | $750+92-88=754$ |
+| 66 Q12 | Five 4-byte instructions from 3000; last one loops back: offset | $3000-3020=-20$ |
+| 67 Q13 | 4-byte jump at 3603, offset −13 | 3594 |
+| 68 Q14 | 8-bit instructions, 32 words, 4 one-address: zero-address count | $4 \times 2^5 = 128$ |
+| 69 Q15 | 32-bit instructions, 32 M words, $x$ one-address: zero-address count | $(2^7-x)\,2^{25}$ |
+| 69 Q16 | 30-bit instructions, 512 words, 160 two-address: one-address count | $3936 \times 512 = 2015232$ |
+| 74 Q17 | 20% floating point made 3 times faster | 1.154 |
+| 75 Q18 | Cache 20 times faster, used 80% of the time | 4.167 |
+| 76 Q19 | 40% of time made 5 times faster | 1.47 |
+| 77 Q20 | 4.5 GHz; counts 100, 200, 300, 150, 250, 400; CPI 10, 8, 5, 4, 3, 2 | 0.992 ns per instruction, 1008 MIPS, 1388.9 ns |
+| 78 Q21 | 2 GHz, $10^6$ instructions; 40% take 2, 30% take 3, 30% take 5 cycles | CPI 3.2, 1.6 ms |
+| 79 Q22 | 2 GHz; counts 80000, 40000, 5000, 10000; CPI 2, 3, 3, 4 | CPI 2.48; 1.24 ns per instruction, 167.5 µs for the program |
+| 83 Q23 | 400 registers, 10 windows, 4 IN, 20 local, 4 OUT: globals | $400-10 \times 24=160$ |
+| 83 PYQ | GATE 2018: register-to-register arithmetic, fixed length, hardwired control in RISC | All three |
+
 ## Common traps
 
 - Using the branch's own address instead of the address **after** it in PC-relative mode.
