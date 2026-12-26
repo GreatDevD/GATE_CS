@@ -3,13 +3,17 @@
 Shows what has been made from each source PDF. The PDFs themselves are never uploaded here.
 Status: `done`, `next`, `todo`, `skip` (not in the 2027 syllabus). Page numbers are PDF page numbers.
 
-## Coverage rules (every topic, every source)
+## Rules for every topic
 
-1. Nothing in the source PDF is dropped: text, tables, figures, notes, and the method behind each solved question.
-2. Look at every page as an image, not only as extracted text.
-3. Write a checklist of points with page numbers, then check each point against the finished notes. Look again at any page without a point.
-4. Content outside the 2027 syllabus goes in a short section "Background: outside the 2027 syllabus" at the end of the nearest topic. It gets no test questions.
-5. Points missing from the PDF go under "Extra (not in PDF)". Correct the PDF's mistakes and record them here.
+Set by the owner. They hold for every subject and every source (PDF or anything else given in the chat).
+
+1. **Nothing in the source may be missed:** text, notes, side boxes, tables, diagrams, solved examples, practice questions and PYQs.
+2. Make a page-by-page checklist while reading. Look at every page as an image, not only as extracted text.
+3. After writing, **read the pages a second time** and compare them with the finished notes. Add whatever is missing.
+4. Answer every question in the source, also the ones it leaves open.
+5. If the source itself misses a syllabus point, add it under "Extra (not in PDF)".
+6. If the source is wrong, write the correct version and list it here with the page number.
+7. Record points covered / total here. Anything skipped needs a reason.
 
 ## 02 Digital Logic: Unacademy Digital Logic (199 pages)
 
@@ -22,9 +26,9 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 3 | 1.3 Boolean function | 26–30 | 02.01 | yes | yes | yes | done |
 | 4 | 1.4 Standard SOP and POS forms | 30–32 | 02.01 | yes | yes | yes | done |
 | 5 | 1.5 Canonical form | 32–36 | 02.01 | yes | yes | yes | done |
-| 6 | 1.6 Minimization: K-map, prime implicants, don't care, VEM, minimal POS | 37–51 | 02.02 | – | – | – | next |
+| 6 | 1.6 Minimization: K-map, prime implicants, don't care, VEM, minimal POS | 37–51 | 02.02 | yes | yes | yes | done |
 | 7 | 1.7 NAND and NOR, switch representation, chapter summary | 52–61 | 02.01 | yes | yes | yes | done |
-| 8 | 2.1 Introduction, design procedure | 62 | 02.03 | – | – | – | todo |
+| 8 | 2.1 Introduction, design procedure | 62 | 02.03 | – | – | – | next |
 | 9 | 2.2 Adders: half, full, parallel, carry look-ahead, BCD, 2's complement | 63–73 | 02.03 | – | – | – | todo |
 | 10 | 2.3 Subtractors | 73–77 | 02.03 | – | – | – | todo |
 | 11 | 2.4 Encoders, priority encoder | 77–82 | 02.03 | – | – | – | todo |
@@ -44,20 +48,21 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 25 | 4.9 Arithmetic operations, Booth's algorithm | 172–190 | 02.05 | – | – | – | todo |
 | 26 | 4.10 Floating-point numbers, IEEE 754, chapter summary | 190–199 | 02.05 | – | – | – | todo |
 
-**Progress: 1 of 5 syllabus topics done (6 of 26 PDF sections).** Next: 02.02 Minimization, PDF pages 37–51.
+**Progress: 2 of 5 syllabus topics done (7 of 26 PDF sections).** Next: 02.03 Combinational Circuits, PDF pages 62–104.
 
 ### In the syllabus but missing from this PDF
 
 All five syllabus topics have a chapter. These parts have none and go under "Extra (not in PDF)":
 
-- 02.02: tabular (Quine–McCluskey) method. The PDF has only the prime implicant chart.
+- 02.02: tabular (Quine–McCluskey) method. The PDF has only the prime implicant chart. Added to the notes.
 - 02.04: general design of a sequential circuit as a state machine (Mealy and Moore, sequence detector). The PDF designs only counters.
 
 ### Coverage of finished topics
 
 | Topic | PDF pages | Points covered | Added (not in PDF) |
 |---|:-:|:-:|---|
-| 02.01 Boolean Algebra | 1–36, 52–61 | 104 / 104 | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
+| 02.01 Boolean Algebra | 1–36, 52–61 | 117 / 117 (second reading done) | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
+| 02.02 Minimization | 37–51 | 80 / 80 (second reading done) | tabular (Quine–McCluskey) method, Petrick's method, worked 5-variable map, XOR worst case |
 
 ### Mistakes found in the PDF (corrected in the notes)
 
@@ -69,6 +74,13 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 56 | NOT switch circuit has no series resistor | A resistor is needed, or the closed switch shorts the battery |
 | 58 | Gate P' + Q is universal | True only if the constant 0 is available |
 | 60 | Q13: the input edge is labelled t1 | It should be t0 |
+| 37 | "The number of literals in a group must be a power of 2" | The number of **cells** must be a power of 2 |
+| 37 | The equation must be in canonical form to draw the K-map | Not needed: a product term can be filled in directly |
+| 45 | Table 1.27, third row is a b = 0 0 | It should be 1 0 |
+| 46 | Q7: one minimal answer with 8 literals | There are two: x z' w' can be replaced by x y z' |
+| 48 | Q8 chart: A'BC' is marked for minterm 5 only | It covers 4 and 5. The answer (3 minimal SOPs) is right |
+| 51 | Q10: cell numbers are for rs as the high bits | f(p,q,r,s) has p as the high bit, so pq gives the high bits. The answer is still right |
+| 51 | GATE 2003 answer (9, 10) | For the map as printed, a computer check gives (9, 8), which is not among the printed options |
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
@@ -76,7 +88,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
-| 1 | Instruction Set and Addressing Modes | 1–13, 25–32, 35–89 | 03.01 | yes | yes | yes | done |
+| 1 | Instruction Set and Addressing Modes | 10–13, 25–32, 37–89 | 03.01 | yes | yes | yes | done |
 | 2 | ALU Design | 91–92, 106–108 | 03.02 | – | – | – | next (thin in the PDF, see below) |
 | 3 | Control Unit Design | 33–35, 92–125 | 03.03 | – | – | – | todo |
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | todo |
@@ -86,12 +98,12 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 The page ranges of rows 2 to 7 come from the section headings. Confirm them when the topic is read.
 
-### In the PDF but outside the 2027 syllabus
+### Skipped: not in the 2027 syllabus
 
-| PDF pages | Content | Where it goes |
-|---|---|---|
-| 1–10, 35 | Architecture and organisation, Von Neumann and Harvard, Flynn's classification, SMP | Background section of 03.01 (done) |
-| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing | Background section of 03.06 (todo) |
+| PDF pages | Content |
+|---|---|
+| 1–10 | Architecture vs organisation, Von Neumann and Harvard, Flynn's classification, SMP |
+| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing (secondary storage was removed from COA) |
 
 ### Syllabus points missing from the PDF
 
@@ -100,7 +112,7 @@ The page ranges of rows 2 to 7 come from the section headings. Confirm them when
 
 ### 03.01 record
 
-- Rechecked on 26 Dec 2026, every page viewed as an image. Points in the checklist: 146. Covered: 146. Pages 9, 62–64, 75, 79 and 83 have only practice questions; their methods are covered.
+- Points in the checklist: 62. Covered: 61. Skipped: 1 (default storage class of C variables, p. 46; it belongs to 04.01 Programming in C).
 - CPU time, CPI, MIPS and Amdahl's law (pp. 70–80) are not named in the syllabus. They are kept in 03.01 as supporting material because pipelining and memory performance use them.
 - Extra points added: stack code from postfix, reach of a branch offset, struct member access.
 
@@ -108,8 +120,6 @@ Corrections to the PDF:
 
 | Page | In the PDF | Correct |
 |:-:|---|---|
-| 1 | In Von Neumann architecture an instruction takes 2 clock cycles | It needs at least two memory cycles if it uses data in memory; the clock count depends on the machine |
-| 11 | A 32-bit number, "each occupying 8 bits"; 0 to 2^k − 1 represents k values | One 32-bit number or four 8-bit characters; it represents 2^k values |
 | 28 | Q15: content written big endian and read little endian is always different | It is the same if the byte sequence is a palindrome, so "may be the same or different" |
 | 50 | `char a[10]`, then reads `a[10]` | Valid indexes are 0 to 9 |
 | 51 | Post-increment example ends with r1 = a[1] | r1 = a[0]; r0 then points to a[1] |

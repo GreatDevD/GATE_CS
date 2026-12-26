@@ -1,0 +1,209 @@
+{
+  "title": "Minimization",
+  "topic": "02.02",
+  "durationMinutes": 45,
+  "instructions": "All 15 questions are GATE-style practice questions, not previous year questions. Questions 1–5 are easy, 6–12 are GATE level and 13–15 are tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a 5-variable K-map, a valid group of 8 cells gives a product term with how many literals?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": "A",
+      "solution": "A group of $2^k$ cells removes $k$ variables. Here $8=2^3$, so 3 variables are removed:\n\n$$5-3=2\\text{ literals}$$\n\n- 3 is the number of variables removed, not the number left.\n- 1 would need a group of 16 cells.\n- 4 would need a group of 2 cells.\n\n**Common mistake:** using the 4-variable rule \"octet = 1 literal\" in a 5-variable map."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The minimal SOP form of $F(A,B,C)=\\Sigma m(0,2,3,7)$ is",
+      "options": [
+        "$\\bar{A}\\bar{C}+\\bar{A}B+BC$",
+        "$\\bar{A}\\bar{C}+\\bar{A}B$",
+        "$\\bar{A}\\bar{C}+BC$",
+        "$\\bar{A}B+BC$"
+      ],
+      "answer": "C",
+      "solution": "The possible pairs are\n\n- (0, 2): $\\bar{A}\\bar{C}$\n- (2, 3): $\\bar{A}B$\n- (3, 7): $BC$\n\nCell 0 is only in the first pair and cell 7 is only in the last pair, so both are essential. Together they cover 0, 2, 3, 7.\n\n$$F=\\bar{A}\\bar{C}+BC$$\n\n- $\\bar{A}\\bar{C}+\\bar{A}B+BC$ is correct as a function but has a redundant term $\\bar{A}B$ (consensus).\n- $\\bar{A}\\bar{C}+\\bar{A}B$ does not cover cell 7.\n- $\\bar{A}B+BC$ does not cover cell 0.\n\n**Common mistake:** keeping every pair you can draw."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a K-map of $F(A,B,C,D)$, which cell is **not** adjacent to the cell of minterm $m_0$?",
+      "options": [
+        "$m_2$",
+        "$m_4$",
+        "$m_8$",
+        "$m_{10}$"
+      ],
+      "answer": "D",
+      "solution": "Two cells are adjacent if their binary codes differ in exactly one bit. Compare with $0000$:\n\n- $m_2=0010$: one bit. Adjacent, by wrapping left to right.\n- $m_4=0100$: one bit. Adjacent.\n- $m_8=1000$: one bit. Adjacent, by wrapping top to bottom.\n- $m_{10}=1010$: **two** bits. Not adjacent.\n\n**Common mistake:** the four corners 0, 2, 8, 10 form a group, so it looks as if every corner touches every other. Opposite corners do not."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 4-variable function is specified as 1 for 6 input combinations and as 0 for 5 input combinations. All other combinations are don't cares. The number of different completely specified functions that agree with this description is ______.",
+      "answer": {
+        "min": 32,
+        "max": 32
+      },
+      "solution": "There are $2^4=16$ combinations, so the number of don't cares is $16-6-5=5$. Each can be 0 or 1 independently:\n\n$$2^5=32$$\n\n**Common mistake:** answering 5, or $5\\times 2=10$. The choices multiply."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Consider the minimal SOP of completely specified Boolean functions. Which of the following statements is/are true?",
+      "options": [
+        "Every essential prime implicant is present in every minimal SOP.",
+        "Every prime implicant is present in at least one minimal SOP.",
+        "A function can have prime implicants but no essential prime implicant.",
+        "The minimal SOP is always unique."
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **Every essential PI is in every minimal SOP: true.** It covers a 1 that no other PI covers.\n- **Every PI is in at least one minimal SOP: false.** In $\\Sigma m(1,5,6,7,11,12,13,15)$ the quad $BD$ is a PI, but four essential pairs already cover everything.\n- **A function can have PIs but no essential PI: true.** In the cyclic map $\\Sigma m(0,1,2,5,6,7)$ every 1 is covered by two PIs.\n- **The minimal SOP is always unique: false.** The same cyclic map has two minimal SOPs. Only the canonical SOP is always unique.\n\n**Common mistake:** thinking that the largest group must be in the answer."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In the K-map of $F(W,X,Y,Z)$ below, X inside a cell means don't care and a blank cell means 0. The minimal SOP form of $F$ is\n\n<svg viewBox=\"0 0 244 208\" width=\"244\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><path d=\"M18 16 L44 40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"41\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">YZ</text><text x=\"16\" y=\"37\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">WX</text><text x=\"67.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">00</text><text x=\"113.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">01</text><text x=\"159.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">11</text><text x=\"205.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">10</text><text x=\"29\" y=\"64.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">00</text><text x=\"29\" y=\"102.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">01</text><text x=\"29\" y=\"140.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">11</text><text x=\"29\" y=\"178.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">10</text><path d=\"M44 40 L228 40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 78 L228 78\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 116 L228 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 154 L228 154\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 192 L228 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 40 L44 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M90 40 L90 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M136 40 L136 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M182 40 L182 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M228 40 L228 192\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"86\" y=\"74\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">0</text><text x=\"65.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"132\" y=\"74\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">1</text><text x=\"111.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"178\" y=\"74\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">3</text><text x=\"224\" y=\"74\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">2</text><text x=\"203.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">X</text><text x=\"86\" y=\"112\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">4</text><text x=\"65.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">X</text><text x=\"132\" y=\"112\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">5</text><text x=\"111.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"178\" y=\"112\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">7</text><text x=\"224\" y=\"112\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">6</text><text x=\"86\" y=\"150\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">12</text><text x=\"65.0\" y=\"140.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"132\" y=\"150\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">13</text><text x=\"111.0\" y=\"140.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">X</text><text x=\"178\" y=\"150\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">15</text><text x=\"224\" y=\"150\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">14</text><text x=\"203.0\" y=\"140.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">X</text><text x=\"86\" y=\"188\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">8</text><text x=\"65.0\" y=\"178.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"132\" y=\"188\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">9</text><text x=\"178\" y=\"188\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">11</text><text x=\"224\" y=\"188\" font-size=\"8.5\" text-anchor=\"end\" fill=\"#777\">10</text><text x=\"203.0\" y=\"178.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text></svg>",
+      "options": [
+        "$\\bar{W}\\bar{Y}+\\bar{Y}\\bar{Z}$",
+        "$\\bar{W}\\bar{Y}+W\\bar{Z}$",
+        "$\\bar{W}\\bar{Y}+\\bar{X}\\bar{Z}$",
+        "$\\bar{W}\\bar{Y}+\\bar{X}\\bar{Z}+\\bar{Y}\\bar{Z}$"
+      ],
+      "answer": "B",
+      "solution": "The 1s are 0, 1, 5, 8, 10, 12 and the don't cares are 2, 4, 13, 14.\n\n- Cell 1 can only grow into the quad 0, 1, 4, 5 (using X in cell 4) → $\\bar{W}\\bar{Y}$, essential.\n- Left: 8, 10, 12. The quad 8, 10, 12, 14 (using X in cell 14) covers all three → $W\\bar{Z}$.\n\n$$F=\\bar{W}\\bar{Y}+W\\bar{Z}$$\n\n- $\\bar{W}\\bar{Y}+\\bar{Y}\\bar{Z}$ misses cell 10.\n- $\\bar{W}\\bar{Y}+\\bar{X}\\bar{Z}$ misses cell 12.\n- $\\bar{W}\\bar{Y}+\\bar{X}\\bar{Z}+\\bar{Y}\\bar{Z}$ covers everything but has 3 terms and 6 literals, so it is not minimal.\n\n**Common mistake:** taking the four corners first because they are easy to see."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The tabular (Quine–McCluskey) method is applied to $F(A,B,C,D)=\\Sigma m(0,2,4,5,7,8,9,10,15)$. When no more terms can be combined, the number of different terms left **unticked** is ______.",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "Unticked terms are the prime implicants.\n\n**Pairs that differ in one bit:** (0,2), (0,4), (0,8), (2,10), (4,5), (5,7), (7,15), (8,9), (8,10).\n\n**Quads:** (0,2) with (8,10) gives 0, 2, 8, 10 → –0–0 = $\\bar{B}\\bar{D}$. This ticks (0,2), (0,8), (2,10), (8,10).\n\n**Unticked:**\n\n1. $\\bar{B}\\bar{D}$ (0, 2, 8, 10)\n2. $\\bar{A}\\bar{C}\\bar{D}$ (0, 4)\n3. $\\bar{A}B\\bar{C}$ (4, 5)\n4. $\\bar{A}BD$ (5, 7)\n5. $BCD$ (7, 15)\n6. $A\\bar{B}\\bar{C}$ (8, 9)\n\nSo the answer is 6.\n\n**Common mistake:** answering 4, the number of terms in the minimal SOP $\\bar{B}\\bar{D}+\\bar{A}B\\bar{C}+BCD+A\\bar{B}\\bar{C}$. The method finds all PIs first, also the ones that are not used."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The number of essential prime implicants of $F(A,B,C,D)=\\Sigma m(2,5,9,11,13,14,15)+\\Sigma d(3,4,8)$ is ______.",
+      "answer": {
+        "min": 2,
+        "max": 2
+      },
+      "solution": "**All prime implicants** (don't cares may be used):\n\n- $AD$ (9, 11, 13, 15)\n- $\\bar{A}\\bar{B}C$ (2, 3)\n- $\\bar{B}CD$ (3, 11)\n- $\\bar{A}B\\bar{C}$ (4, 5)\n- $B\\bar{C}D$ (5, 13)\n- $A\\bar{B}\\bar{C}$ (8, 9)\n- $ABC$ (14, 15)\n\n**Check each real 1:**\n\n| Minterm | Covered by | |\n|:-:|---|---|\n| 2 | $\\bar{A}\\bar{B}C$ only | essential |\n| 5 | $\\bar{A}B\\bar{C}$, $B\\bar{C}D$ | |\n| 9 | $AD$, $A\\bar{B}\\bar{C}$ | |\n| 11 | $AD$, $\\bar{B}CD$ | |\n| 13 | $AD$, $B\\bar{C}D$ | |\n| 14 | $ABC$ only | essential |\n| 15 | $AD$, $ABC$ | |\n\nSo there are 2 EPIs.\n\n**Common mistake:** counting $AD$ because it is the only quad, or counting $\\bar{A}B\\bar{C}$ and $A\\bar{B}\\bar{C}$ because they alone cover the don't cares 4 and 8."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The minimal POS form of $F(A,B,C,D)=\\Sigma m(1,3,10,11,12,13,14,15)$ is",
+      "options": [
+        "$(\\bar{A}+\\bar{D})(\\bar{A}+B)(A+\\bar{B}+\\bar{C})$",
+        "$(A+D)(\\bar{A}+B+C)$",
+        "$(A+D)(B+C+D)(\\bar{A}+B+C)$",
+        "$(A+D)(A+\\bar{B})(\\bar{A}+B+C)$"
+      ],
+      "answer": "D",
+      "solution": "The zeros are 0, 2, 4, 5, 6, 7, 8, 9. Group them:\n\n- 0, 2, 4, 6: $\\bar{A}\\bar{D}$ → $(A+D)$. Cell 2 needs it.\n- 4, 5, 6, 7: $\\bar{A}B$ → $(A+\\bar{B})$. Cells 5 and 7 need it.\n- 8, 9: $A\\bar{B}\\bar{C}$ → $(\\bar{A}+B+C)$. Cell 9 needs it.\n\n$$F=(A+D)(A+\\bar{B})(\\bar{A}+B+C)$$\n\n- $(\\bar{A}+\\bar{D})(\\bar{A}+B)(A+\\bar{B}+\\bar{C})$ uses the SOP rule for the bars. At 0000 it gives 1, but $F=0$.\n- $(A+D)(\\bar{A}+B+C)$ leaves out cells 5 and 7.\n- $(A+D)(B+C+D)(\\bar{A}+B+C)$ uses the redundant pair (0, 8) and still leaves out cells 5 and 7.\n\n**Common mistake:** forgetting to reverse the bars when the 0s are grouped."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following is/are essential prime implicants of $F(A,B,C,D)=\\Sigma m(0,4,5,7,8,10,13,15)$?",
+      "options": [
+        "$BD$",
+        "$\\bar{A}\\bar{C}\\bar{D}$",
+        "$A\\bar{B}\\bar{D}$",
+        "$\\bar{A}B\\bar{C}$"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "Prime implicants: $BD$ (5, 7, 13, 15), $\\bar{A}\\bar{C}\\bar{D}$ (0, 4), $\\bar{B}\\bar{C}\\bar{D}$ (0, 8), $\\bar{A}B\\bar{C}$ (4, 5), $A\\bar{B}\\bar{D}$ (8, 10).\n\n- **$BD$: essential.** Cells 7, 13 and 15 are in no other PI.\n- $\\bar{A}\\bar{C}\\bar{D}$: not essential. Cell 0 is also in $\\bar{B}\\bar{C}\\bar{D}$ and cell 4 is also in $\\bar{A}B\\bar{C}$.\n- **$A\\bar{B}\\bar{D}$: essential.** Cell 10 is in no other PI.\n- $\\bar{A}B\\bar{C}$: not essential. Cell 4 is also in $\\bar{A}\\bar{C}\\bar{D}$ and cell 5 is also in $BD$.\n\n**Common mistake:** choosing $\\bar{A}\\bar{C}\\bar{D}$ because it is in the minimal SOP $BD+A\\bar{B}\\bar{D}+\\bar{A}\\bar{C}\\bar{D}$. After the EPIs, cells 0 and 4 are left, and it covers both, but being in the answer does not make it essential."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The variable entered map below represents $F(A,B,C,D)$, with $D$ entered in the cells. The minimal SOP form of $F$ is\n\n<svg viewBox=\"0 0 244 132\" width=\"244\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><path d=\"M18 16 L44 40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"41\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">BC</text><text x=\"16\" y=\"37\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">A</text><text x=\"67.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">00</text><text x=\"113.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">01</text><text x=\"159.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">11</text><text x=\"205.0\" y=\"34\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">10</text><text x=\"29\" y=\"64.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">0</text><text x=\"29\" y=\"102.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">1</text><path d=\"M44 40 L228 40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 78 L228 78\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 116 L228 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M44 40 L44 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M90 40 L90 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M136 40 L136 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M182 40 L182 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M228 40 L228 116\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"65.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">D</text><text x=\"111.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">D</text><text x=\"157.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">0</text><text x=\"203.0\" y=\"64.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">D'</text><text x=\"65.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">D</text><text x=\"111.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"157.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">1</text><text x=\"203.0\" y=\"102.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">D'</text></svg>",
+      "options": [
+        "$AC+\\bar{B}D+B\\bar{C}\\bar{D}$",
+        "$AC+A\\bar{B}D+B\\bar{C}\\bar{D}$",
+        "$AC+\\bar{B}D+B\\bar{D}$",
+        "$AC+\\bar{A}\\bar{B}D+B\\bar{C}\\bar{D}$"
+      ],
+      "answer": "A",
+      "solution": "**Step 1 ($D$ terms = 0):** the 1s are at $ABC=101$ and $111$ → $AC$.\n\n**Step 2, for $D$:** cells 000, 001, 100 are 1; cells 101, 111 become X. The quad 000, 001, 100, 101 is $\\bar{B}$ → $\\bar{B}D$.\n\n**Step 3, for $\\bar{D}$:** cells 010 and 110 are 1; cells 101, 111 are X. The column $BC=10$ gives $B\\bar{C}$ → $B\\bar{C}\\bar{D}$.\n\n$$F=AC+\\bar{B}D+B\\bar{C}\\bar{D}$$\n\n- $AC+A\\bar{B}D+B\\bar{C}\\bar{D}$ misses $D$ in the top row, cells 000 and 001.\n- $AC+\\bar{B}D+B\\bar{D}$ gives 1 at $ABCD=0110$, but cell 011 holds 0.\n- $AC+\\bar{A}\\bar{B}D+B\\bar{C}\\bar{D}$ misses $D$ in cell 100.\n\n**Common mistake:** not using the 1 in cell 101 as X in step 2. Then the group is smaller and the term has an extra literal."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The number of different minimal SOP expressions of $F(A,B,C,D)=\\Sigma m(0,1,2,6,9,11,13,14,15)$ is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "**Prime implicants:** $AD$ (9, 11, 13, 15), $\\bar{A}\\bar{B}\\bar{C}$ (0, 1), $\\bar{A}\\bar{B}\\bar{D}$ (0, 2), $\\bar{B}\\bar{C}D$ (1, 9), $\\bar{A}C\\bar{D}$ (2, 6), $BC\\bar{D}$ (6, 14), $ABC$ (14, 15).\n\n**Essential:** only $AD$, because of cells 11 and 13.\n\n**Left:** 0, 1, 2, 6, 14. The PIs cover these as\n\n| PI | 1 | 0 | 2 | 6 | 14 |\n|---|:-:|:-:|:-:|:-:|:-:|\n| $\\bar{B}\\bar{C}D$ | ✓ | | | | |\n| $\\bar{A}\\bar{B}\\bar{C}$ | ✓ | ✓ | | | |\n| $\\bar{A}\\bar{B}\\bar{D}$ | | ✓ | ✓ | | |\n| $\\bar{A}C\\bar{D}$ | | | ✓ | ✓ | |\n| $BC\\bar{D}$ | | | | ✓ | ✓ |\n| $ABC$ | | | | | ✓ |\n\nFive cells need at least 3 PIs, since each covers at most 2.\n\n- With $\\bar{A}\\bar{B}\\bar{C}$ (1, 0), cells 2, 6, 14 are left. Two PIs can do it in 3 ways: $\\bar{A}\\bar{B}\\bar{D}+BC\\bar{D}$, $\\bar{A}C\\bar{D}+BC\\bar{D}$, $\\bar{A}C\\bar{D}+ABC$.\n- Without it, cell 1 needs $\\bar{B}\\bar{C}D$, and 0, 2, 6, 14 are left. Only $\\bar{A}\\bar{B}\\bar{D}+BC\\bar{D}$ works: 1 way.\n\nEvery answer has $AD$ and three 3-literal terms (11 literals), so all are equally good: $3+1=4$.\n\n**Common mistake:** stopping after the first answer, or missing the choices where two PIs overlap."
+    },
+    {
+      "no": 13,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Let $F(P,Q,R,S)=\\Sigma m(3,4,7,8,9,11,13)+\\Sigma d(6,12,14)$. Which of the following is/are minimal SOP expressions of $F$?",
+      "options": [
+        "$P\\bar{R}+Q\\bar{S}+\\bar{P}QR+P\\bar{Q}S$",
+        "$P\\bar{R}+Q\\bar{S}+\\bar{P}RS+P\\bar{Q}S$",
+        "$P\\bar{R}+Q\\bar{S}+\\bar{P}RS+\\bar{Q}RS+\\bar{P}QR$",
+        "$P\\bar{R}+Q\\bar{S}+\\bar{Q}RS+\\bar{P}QR$"
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "solution": "**Essential PIs:** $Q\\bar{S}$ (4, 6, 12, 14) for cell 4, and $P\\bar{R}$ (8, 9, 12, 13) for cells 8 and 13.\n\n**Left:** 3, 7, 11. The useful PIs are $\\bar{P}RS$ (3, 7), $\\bar{Q}RS$ (3, 11), $\\bar{P}QR$ (6, 7) and $P\\bar{Q}S$ (9, 11). No single PI covers all three cells, so 2 more terms are needed. The valid choices are\n\n- $\\bar{P}RS+\\bar{Q}RS$\n- $\\bar{P}RS+P\\bar{Q}S$\n- $\\bar{Q}RS+\\bar{P}QR$\n\nEach gives 4 terms and 10 literals.\n\n- $P\\bar{R}+Q\\bar{S}+\\bar{P}QR+P\\bar{Q}S$: covers 7 and 11 but **not 3**. Wrong function.\n- $P\\bar{R}+Q\\bar{S}+\\bar{P}RS+P\\bar{Q}S$: **minimal**.\n- $P\\bar{R}+Q\\bar{S}+\\bar{P}RS+\\bar{Q}RS+\\bar{P}QR$: covers everything but has 5 terms. Not minimal.\n- $P\\bar{R}+Q\\bar{S}+\\bar{Q}RS+\\bar{P}QR$: **minimal**.\n\n**Common mistake:** marking only one option. When the EPIs do not cover everything, several minimal answers can exist."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The number of literals in the minimal SOP form of $F(A,B,C,D,E)=\\Sigma m(0,3,7,8,16,18,19,22,23,24,26,27,30,31)$ is ______.",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "Draw two maps on $BCDE$: cells 0–15 for $A=0$ and 16–31 for $A=1$. Subtract 16 in the second map.\n\n- $A=0$: 0, 3, 7, 8\n- $A=1$: 0, 2, 3, 6, 7, 8, 10, 11, 14, 15\n\n**Groups:**\n\n- In $A=1$, the cells with $D=1$ (2, 3, 6, 7, 10, 11, 14, 15) are all 1: an octet → $AD$. Cell 30 is only here.\n- Cells 3 and 7 are in both maps: 3, 7, 19, 23 → $\\bar{B}DE$. Cells 3 and 7 are only here.\n- Cells 0 and 8 are in both maps: 0, 8, 16, 24 → $\\bar{C}\\bar{D}\\bar{E}$. Cells 0 and 8 are only here.\n\nAll three are essential and together they cover all 14 minterms ($8+4+4-2=14$, because 19 and 23 are counted twice).\n\n$$F=AD+\\bar{B}DE+\\bar{C}\\bar{D}\\bar{E}$$\n\nLiterals: $2+3+3=8$.\n\n**Common mistake:** solving the two maps separately. Then $A$ or $\\bar{A}$ stays in every term and the count is too high. The quad 16, 18, 24, 26 ($A\\bar{C}\\bar{E}$) is also a PI, but it is redundant."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Let $F(A,B,C,D)=\\Sigma m(0,6,8,13,15)+\\Sigma d(2,3,7,12)$. Let $S$ be the minimal SOP and $P$ the minimal POS of this description (each is unique here). $S$ and $P$ are then treated as completely specified functions. The number of input combinations for which $S\\neq P$ is ______.",
+      "answer": {
+        "min": 2,
+        "max": 2
+      },
+      "solution": "**Minimal SOP.** Cells 0, 8 → $\\bar{B}\\bar{C}\\bar{D}$. Cells 2, 3, 6, 7 → $\\bar{A}C$. Cells 13, 15 → $ABD$.\n\n$$S=\\bar{B}\\bar{C}\\bar{D}+\\bar{A}C+ABD$$\n\nSo $S$ is 1 at the don't cares 2, 3, 7 and 0 at 12.\n\n**Minimal POS.** The zeros are 1, 4, 5, 9, 10, 11, 14.\n\n- 1, 3, 9, 11 → $\\bar{B}D$ → $(B+\\bar{D})$\n- 4, 5 → $\\bar{A}B\\bar{C}$ → $(A+\\bar{B}+C)$\n- 10, 14 → $AC\\bar{D}$ → $(\\bar{A}+\\bar{C}+D)$\n\n$$P=(B+\\bar{D})(A+\\bar{B}+C)(\\bar{A}+\\bar{C}+D)$$\n\nSo $P$ is 0 at the don't care 3 and 1 at 2, 7, 12.\n\n| Don't care | $S$ | $P$ |\n|:-:|:-:|:-:|\n| 2 | 1 | 1 |\n| 3 | 1 | 0 |\n| 7 | 1 | 1 |\n| 12 | 0 | 1 |\n\nThey differ at 3 and 12. On the specified cells they always agree. The answer is **2**.\n\n**Common mistake:** answering 0 because \"SOP and POS of the same function are equal\". That is true only without don't cares."
+    }
+  ]
+}
