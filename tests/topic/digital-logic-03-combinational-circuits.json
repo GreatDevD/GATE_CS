@@ -1,0 +1,206 @@
+{
+  "title": "Combinational Circuits",
+  "topic": "02.03",
+  "durationMinutes": 45,
+  "instructions": "All 15 questions are GATE-style practice questions, not previous year questions. Questions 1–5 are easy, 6–12 are GATE level and 13–15 are tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A full adder is to be built from two half adders and one more 2-input gate. Which gate can be used?",
+      "options": [
+        "OR",
+        "AND",
+        "NAND",
+        "NOR"
+      ],
+      "answer": "A",
+      "solution": "The first half adder gives $A\\oplus B$ and carry $AB$. The second adds $C_{in}$ and gives the sum and the carry $C_{in}(A\\oplus B)$. The final carry joins the two:\n\n$$C_{out}=AB+C_{in}(A\\oplus B)$$\n\nSo an **OR** gate is needed.\n\n- AND: the two carries are never 1 together, so it would always give 0.\n- NAND: it would always give 1.\n- NOR: it gives $\\overline{C_{out}}$.\n\n**Common mistake:** choosing AND because \"both half adders produce a carry\". At most one of them does."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "The number of 2×4 decoders with enable input needed to build one 6×64 decoder, without any other gate, is ______.",
+      "answer": {
+        "min": 21,
+        "max": 21
+      },
+      "solution": "Work from the output side and divide by 4 each time:\n\n- Last level: $64/4=16$ decoders\n- They need 16 enables: $16/4=4$ decoders\n- They need 4 enables: $4/4=1$ decoder\n\nTotal $=16+4+1=21$, in 3 levels.\n\n**Common mistake:** answering 16, which counts only the last level. The enables must also come from decoders."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 4-bit adder–subtractor uses XOR gates on the $B$ inputs, and the control line $M$ also feeds $C_0$. With $A=0101$, $B=0111$ and $M=1$, the outputs $C_4$ and $S_3S_2S_1S_0$ are",
+      "options": [
+        "$C_4=0$, $S=1101$",
+        "$C_4=1$, $S=1110$",
+        "$C_4=0$, $S=1110$",
+        "$C_4=1$, $S=0010$"
+      ],
+      "answer": "C",
+      "solution": "$M=1$ means subtraction: $A+\\bar{B}+1$.\n\n$$0101+1000+1=1110$$\n\nThere is no carry out of the last bit, so $C_4=0$ and $S=1110$. This is $-2$ in 2's complement, and $5-7=-2$.\n\n- $C_4=0$, $S=1101$: forgets the $+1$ from $C_0$.\n- $C_4=1$, $S=1110$: wrong carry. $C_4=1$ would mean $A\\ge B$.\n- $C_4=1$, $S=0010$: this is $7-5$.\n\n**Common mistake:** forgetting that $M$ also sets $C_0=1$."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A ROM is used to add two 3-bit unsigned numbers and give the full 4-bit sum. The minimum size of the ROM is ______ bits.",
+      "answer": {
+        "min": 256,
+        "max": 256
+      },
+      "solution": "Inputs: $3+3=6$ bits, so there are $2^6=64$ words.\n\nOutput: the largest sum is $7+7=14$, which needs 4 bits.\n\n$$\\text{Size}=2^6\\times4=256\\text{ bits}$$\n\n**Common mistake:** using $2^3\\times4$. Every pair of inputs needs its own word."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are true?",
+      "options": [
+        "A decoder with an enable input can work as a demultiplexer.",
+        "One $n\\times2^n$ decoder and suitable OR gates can realise any set of functions of $n$ variables.",
+        "A 16×1 multiplexer has 16 select lines.",
+        "The code output of a simple 4-to-2 encoder always shows whether any input is active."
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **Decoder with enable as DEMUX: true.** Output $i$ is $E\\cdot m_i$. With the data on $E$ and the select code on the inputs, the data appears at output $i$.\n- **Decoder + OR gates: true.** The decoder makes every minterm of $n$ variables, and each function is an OR of some minterms.\n- **16×1 MUX with 16 select lines: false.** It has 16 data inputs and $\\log_2 16=4$ select lines.\n- **Simple 4-to-2 encoder shows that an input is active: false.** $D_0=1$ and \"all inputs 0\" both give 00. A separate valid output is needed.\n\n**Common mistake:** mixing up the number of data inputs and select lines."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The 4×1 multiplexer below has $S_1=A$ and $S_0=B$. With $A$ as the most significant bit, the output $F(A,B,C)$ is\n\n<svg viewBox=\"0 0 200 165\" width=\"200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect x=\"60\" y=\"10\" width=\"64\" height=\"112\" fill=\"#cfe0fa\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"92.0\" y=\"63.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">4×1</text><text x=\"92.0\" y=\"78.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">MUX</text><path d=\"M44 26.0 L60 26.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"40\" y=\"30.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#111\">C'</text><text x=\"64\" y=\"30.0\" font-size=\"9\" text-anchor=\"start\" fill=\"#555\">0</text><path d=\"M44 52.66666666666667 L60 52.66666666666667\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"40\" y=\"56.66666666666667\" font-size=\"12\" text-anchor=\"end\" fill=\"#111\">1</text><text x=\"64\" y=\"56.66666666666667\" font-size=\"9\" text-anchor=\"start\" fill=\"#555\">1</text><path d=\"M44 79.33333333333334 L60 79.33333333333334\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"40\" y=\"83.33333333333334\" font-size=\"12\" text-anchor=\"end\" fill=\"#111\">C</text><text x=\"64\" y=\"83.33333333333334\" font-size=\"9\" text-anchor=\"start\" fill=\"#555\">2</text><path d=\"M44 106.0 L60 106.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"40\" y=\"110.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#111\">0</text><text x=\"64\" y=\"110.0\" font-size=\"9\" text-anchor=\"start\" fill=\"#555\">3</text><path d=\"M81.33333333333333 122 L81.33333333333333 134\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"81.33333333333333\" y=\"147\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">A</text><path d=\"M102.66666666666666 122 L102.66666666666666 134\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"102.66666666666666\" y=\"147\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"76\" y=\"132\" font-size=\"9\" text-anchor=\"end\" fill=\"#111\">S1</text><text x=\"98\" y=\"132\" font-size=\"9\" text-anchor=\"end\" fill=\"#111\">S0</text><path d=\"M124 66 L148 66\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M148 66 L141 62 L141 70 Z\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1\"/><text x=\"156\" y=\"70\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">F</text></svg>",
+      "options": [
+        "$\\Sigma m(1,2,3,4)$",
+        "$\\Sigma m(0,2,3,5)$",
+        "$\\Sigma m(0,3,4,5)$",
+        "$\\Sigma m(0,1,3,5)$"
+      ],
+      "answer": "B",
+      "solution": "One row for each select code:\n\n| $AB$ | Output | $F=1$ for |\n|:-:|:-:|---|\n| 00 | $\\bar{C}$ | 000 = 0 |\n| 01 | 1 | 010, 011 = 2, 3 |\n| 10 | $C$ | 101 = 5 |\n| 11 | 0 | none |\n\n$$F=\\Sigma m(0,2,3,5)$$\n\n- $\\Sigma m(1,2,3,4)$ uses $C$ and $\\bar{C}$ the wrong way round.\n- $\\Sigma m(0,3,4,5)$ takes $S_1=B$ and $S_0=A$: then 01 means $A=1,B=0$.\n- $\\Sigma m(0,1,3,5)$ reads $I_0=1$ and $I_1=C$.\n\n**Common mistake:** exchanging the two select lines."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An 8-bit ripple carry adder uses full adders made of two half adders and an OR gate. The delays are: XOR 3 ns, AND 2 ns, OR 1 ns. All input bits, including the carry-in, are applied at $t=0$. The time after which all sum and carry outputs are stable is ______ ns.",
+      "answer": {
+        "min": 27,
+        "max": 27
+      },
+      "solution": "Every $A_i\\oplus B_i$ is ready at 3 ns.\n\n- First carry: $C_1=3+2+1=6$ ns\n- Each later stage only passes the carry through an AND and an OR: $+3$ ns\n- $C_7=6+6\\times3=24$ ns\n- Last sum: $S_7=24+3=27$ ns (one XOR)\n- Last carry: $C_8=24+2+1=27$ ns\n\nAll outputs are stable at **27 ns**.\n\n**Common mistake:** multiplying the full delay of one full adder by 8 ($8\\times6=48$). The first XOR of every stage works at the same time, so it counts only once."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "A 4-to-2 priority encoder has inputs $I_3I_2I_1I_0$, with $I_3$ the highest priority, and output $Y_1Y_0$. For which of the following inputs $I_3I_2I_1I_0$ is the output $Y_1Y_0=10$?",
+      "options": [
+        "$0111$",
+        "$1100$",
+        "$0101$",
+        "$0011$"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "Output 10 means that input 2 is encoded: $I_3=0$ and $I_2=1$. $I_1$ and $I_0$ do not matter.\n\n- $0111$: highest active is $I_2$ → 10. **Yes.**\n- $1100$: highest active is $I_3$ → 11. No.\n- $0101$: highest active is $I_2$ → 10. **Yes.**\n- $0011$: highest active is $I_1$ → 01. No.\n\n**Common mistake:** treating it as a simple encoder and ORing the codes of all active inputs."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 1,
+      "question": "An 8-bit adder uses a two-level AND–OR carry look-ahead generator that makes $C_1$ to $C_8$ directly from all $P_i$, $G_i$ and $C_0$. Gates of any fan-in are available. The number of AND gates in the generator is ______.",
+      "answer": {
+        "min": 36,
+        "max": 36
+      },
+      "solution": "$C_k$ has $k+1$ terms. One of them is $G_{k-1}$ alone and needs no AND gate, so $C_k$ needs $k$ AND gates.\n\n$$1+2+\\dots+8=\\frac{8\\times9}{2}=36$$\n\nThere are also 8 OR gates.\n\n**Common mistake:** counting $k+1$ AND gates for $C_k$, which gives 44."
+    },
+    {
+      "no": 10,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 3×8 decoder has **active-low** outputs. $A$ is the most significant input bit. Outputs 1, 2, 6 and 7 go to a NAND gate as shown. The output $F$ is\n\n<svg viewBox=\"0 0 320 205\" width=\"320\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect x=\"70\" y=\"10\" width=\"70\" height=\"184\" fill=\"#cfe0fa\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"105.0\" y=\"99.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">3×8</text><text x=\"105.0\" y=\"114.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">DEC</text><path d=\"M45 52 L70 52\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"38\" y=\"56\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">A</text><path d=\"M45 100 L70 100\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"38\" y=\"104\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">B</text><path d=\"M45 148 L70 148\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"38\" y=\"152\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">C</text><circle cx=\"143.6\" cy=\"24\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"28\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">0</text><path d=\"M147 24 L158 24\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"46\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"50\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">1</text><path d=\"M147 46 L200 46 L200 80 L222 80\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"68\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"72\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">2</text><path d=\"M147 68 L180 68 L180 94 L222 94\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"90\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"94\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">3</text><path d=\"M147 90 L158 90\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"112\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"116\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">4</text><path d=\"M147 112 L158 112\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"134\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"138\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">5</text><path d=\"M147 134 L158 134\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"156\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"160\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">6</text><path d=\"M147 156 L180 156 L180 108 L222 108\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"143.6\" cy=\"178\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"134\" y=\"182\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">7</text><path d=\"M147 178 L200 178 L200 122 L222 122\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M222 70 H240 A31 31 0 0 1 240 132 H222 Z\" fill=\"#fbd5db\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"274.6\" cy=\"101\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M278 101 L292 101\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"302\" y=\"105\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">F</text></svg>",
+      "options": [
+        "$\\bar{B}\\bar{C}+A\\bar{B}+\\bar{A}BC$",
+        "$AB+B\\bar{C}$",
+        "$AB+\\bar{B}C$",
+        "$AB+B\\bar{C}+\\bar{A}\\bar{B}C$"
+      ],
+      "answer": "D",
+      "solution": "An active-low output is $\\overline{m_i}$. By De Morgan, the NAND gives\n\n$$F=\\overline{\\overline{m_1}\\,\\overline{m_2}\\,\\overline{m_6}\\,\\overline{m_7}}=m_1+m_2+m_6+m_7$$\n\nGroup them: $m_6+m_7=AB$, $m_2+m_6=B\\bar{C}$, and $m_1=\\bar{A}\\bar{B}C$ stays alone.\n\n$$F=AB+B\\bar{C}+\\bar{A}\\bar{B}C$$\n\n- $\\bar{B}\\bar{C}+A\\bar{B}+\\bar{A}BC$ is $\\Sigma m(0,3,4,5)$, the complement. An AND gate would give it.\n- $AB+B\\bar{C}$ forgets $m_1$.\n- $AB+\\bar{B}C$ is $\\Sigma m(1,5,6,7)$.\n\n**Common mistake:** treating the outputs as active-high and taking the complement."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 4-bit magnitude comparator has unsigned inputs $A$ and $B$. Out of all $2^8$ input combinations, the output $A>B$ is 1 for ______ combinations.",
+      "answer": {
+        "min": 120,
+        "max": 120
+      },
+      "solution": "There are $2^4\\times2^4=256$ pairs. In 16 of them $A=B$. The other 240 divide equally between $A>B$ and $A<B$:\n\n$$\\frac{256-16}{2}=120$$\n\n**Common mistake:** answering 128 by forgetting the equal pairs."
+    },
+    {
+      "no": 12,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In a one-digit BCD adder the inputs are $A=1000$, $B=1001$ and $C_{in}=1$. What are the output of the first 4-bit adder (carry $K$ and $Z_8Z_4Z_2Z_1$) and the final BCD digit with its carry?",
+      "options": [
+        "$K=1$, $Z=0010$; carry 1, digit $1000$",
+        "$K=1$, $Z=0010$; carry 1, digit $0010$",
+        "$K=1$, $Z=0001$; carry 1, digit $0111$",
+        "$K=1$, $Z=0010$; carry 0, digit $1000$"
+      ],
+      "answer": "A",
+      "solution": "First adder: $8+9+1=18=1\\,0010$, so $K=1$ and $Z=0010$.\n\nCorrection: $K+Z_8Z_4+Z_8Z_2=1$, so 0110 is added: $0010+0110=1000$, and the decimal carry is 1.\n\nResult: carry 1, digit $1000$, which is 18.\n\n- Digit $0010$ with carry 1: no correction was made.\n- $Z=0001$: the carry-in was ignored.\n- Decimal carry 0: takes the carry of the second adder instead of the correction signal.\n\n**Common mistake:** looking only at $Z=0010$, which is a valid BCD digit, and deciding that no correction is needed. $K=1$ also needs it."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Only the true inputs $A$, $B$, $C$ and the constants 0 and 1 are available. The minimum number of 2×1 multiplexers needed to realise $F=A\\oplus B\\oplus C$ is ______. (No other gates are allowed.)",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "A 2×1 MUX gives an XOR if both a signal and its complement are available: $X\\oplus Y$ is a MUX with select $X$, $I_0=Y$, $I_1=\\bar{Y}$.\n\n1. MUX 1 makes $\\bar{B}$ (select $B$, inputs 1 and 0).\n2. MUX 2 makes $h=A\\oplus B$ (select $A$, inputs $B$ and $\\bar{B}$).\n3. MUX 3 makes $\\bar{C}$ (select $C$, inputs 1 and 0).\n4. MUX 4 makes $F=h\\oplus C$ (select $h$, inputs $C$ and $\\bar{C}$).\n\nSo 4 are enough. A computer search over all circuits with 3 multiplexers finds none that gives $F$, so the minimum is **4**.\n\n**Common mistake:** answering 2 by assuming that the complements $\\bar{B}$ and $\\bar{C}$ are free. With complemented inputs available, 2 would be enough."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A circuit has 15 one-bit inputs and must give the number of 1s among them as a 4-bit binary number. It is built only from full adders. The minimum number of full adders is ______.",
+      "answer": {
+        "min": 11,
+        "max": 11
+      },
+      "solution": "A full adder takes 3 lines of the same weight and gives 2 lines (a sum of the same weight and a carry of double weight). So **each full adder reduces the number of lines by exactly 1**.\n\nStart: 15 lines. End: 4 lines (the 4-bit count). Therefore\n\n$$15-4=11$$\n\nIt can be done with 11:\n\n| Weight | Lines | Full adders | Carries to next weight |\n|:-:|:-:|:-:|:-:|\n| 1 | 15 | 7 | 7 |\n| 2 | 7 | 3 | 3 |\n| 4 | 3 | 1 | 1 |\n| 8 | 1 | 0 | – |\n\n$7+3+1=11$.\n\n**Common mistake:** adding the bits one after another with 4-bit adders, which uses many more full adders."
+    },
+    {
+      "no": 15,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The function $F(A,B,C,D)=\\bar{A}C+AB+\\bar{C}D$ is built as a two-level AND–OR circuit with exactly these three AND gates. Complemented inputs come from inverters. For which of the following single-variable changes can a static-1 hazard (glitch) occur? Values are written as $ABCD$.",
+      "options": [
+        "$0101\\leftrightarrow0111$",
+        "$1100\\leftrightarrow1110$",
+        "$1001\\leftrightarrow1011$",
+        "$0110\\leftrightarrow1110$"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "A static-1 hazard is possible if both input values give $F=1$ but **no single AND gate** is 1 for both.\n\n- $0101\\leftrightarrow0111$: at 0101 only $\\bar{C}D$ is 1; at 0111 only $\\bar{A}C$ is 1. No common gate → **hazard**.\n- $1100\\leftrightarrow1110$: $AB=1$ for both. No hazard.\n- $1001\\leftrightarrow1011$: at 1011, $F=0$. The output really changes, so it is not a static-1 hazard.\n- $0110\\leftrightarrow1110$: at 0110 only $\\bar{A}C$ is 1; at 1110 only $AB$ is 1. No common gate → **hazard**.\n\nAdding the consensus terms $\\bar{A}D$ and $BC$ removes these two.\n\n**Common mistake:** looking for a hazard only in the variable $A$. $C$ also appears in both forms."
+    }
+  ]
+}

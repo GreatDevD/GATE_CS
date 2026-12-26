@@ -27,16 +27,16 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 5 | 1.5 Canonical form | 32–36 | 02.01 | yes | yes | yes | done |
 | 6 | 1.6 Minimization: K-map, prime implicants, don't care, VEM, minimal POS | 37–51 | 02.02 | yes | yes | yes | done |
 | 7 | 1.7 NAND and NOR, switch representation, chapter summary | 52–61 | 02.01 | yes | yes | yes | done |
-| 8 | 2.1 Introduction, design procedure | 62 | 02.03 | – | – | – | next |
-| 9 | 2.2 Adders: half, full, parallel, carry look-ahead, BCD, 2's complement | 63–73 | 02.03 | – | – | – | todo |
-| 10 | 2.3 Subtractors | 73–77 | 02.03 | – | – | – | todo |
-| 11 | 2.4 Encoders, priority encoder | 77–82 | 02.03 | – | – | – | todo |
-| 12 | 2.5 Decoders, ROM | 82–92 | 02.03 | – | – | – | todo |
-| 13 | 2.6 Demultiplexer | 93–94 | 02.03 | – | – | – | todo |
-| 14 | 2.7 Multiplexers | 94–100 | 02.03 | – | – | – | todo |
-| 15 | 2.8 Comparators | 101–102 | 02.03 | – | – | – | todo |
-| 16 | 2.9 Hazards (stuck-at faults, path sensitization), chapter summary | 102–104 | 02.03 | – | – | – | todo (stuck-at faults are not named in the syllabus; decide then) |
-| 17 | 3.1 Basics of sequential circuits | 105–106 | 02.04 | – | – | – | todo |
+| 8 | 2.1 Introduction, design procedure | 62 | 02.03 | yes | yes | yes | done |
+| 9 | 2.2 Adders: half, full, parallel, carry look-ahead, BCD, 2's complement | 63–73 | 02.03 | yes | yes | yes | done |
+| 10 | 2.3 Subtractors | 73–77 | 02.03 | yes | yes | yes | done |
+| 11 | 2.4 Encoders, priority encoder | 77–82 | 02.03 | yes | yes | yes | done |
+| 12 | 2.5 Decoders, ROM | 82–92 | 02.03 | yes | yes | yes | done |
+| 13 | 2.6 Demultiplexer | 93–94 | 02.03 | yes | yes | yes | done |
+| 14 | 2.7 Multiplexers | 94–100 | 02.03 | yes | yes | yes | done |
+| 15 | 2.8 Comparators | 101–102 | 02.03 | yes | yes | yes | done |
+| 16 | 2.9 Hazards (stuck-at faults, path sensitization), chapter summary | 102–104 | 02.03 | yes | yes | yes | done |
+| 17 | 3.1 Basics of sequential circuits | 105–106 | 02.04 | – | – | – | next |
 | 18 | 3.2 Flip-flops, triggering, race around, conversions | 106–120 | 02.04 | – | – | – | todo |
 | 19 | 3.3 Registers | 120–123 | 02.04 | – | – | – | todo |
 | 20 | 3.4 Counters: ripple, synchronous, ring, Johnson; chapter summary | 123–138 | 02.04 | – | – | – | todo |
@@ -47,7 +47,7 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 25 | 4.9 Arithmetic operations, Booth's algorithm | 172–190 | 02.05 | – | – | – | todo |
 | 26 | 4.10 Floating-point numbers, IEEE 754, chapter summary | 190–199 | 02.05 | – | – | – | todo |
 
-**Progress: 2 of 5 syllabus topics done (7 of 26 PDF sections).** Next: 02.03 Combinational Circuits, PDF pages 62–104.
+**Progress: 3 of 5 syllabus topics done (16 of 26 PDF sections).** Next: 02.04 Sequential Circuits, PDF pages 105–138.
 
 ### In the syllabus but missing from this PDF
 
@@ -62,6 +62,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 |---|:-:|:-:|---|
 | 02.01 Boolean Algebra | 1–36, 52–61 | 126 / 126 (second reading done) | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
 | 02.02 Minimization | 37–51 | 80 / 80 (second reading done) | tabular (Quine–McCluskey) method, Petrick's method, worked 5-variable map, XOR worst case |
+| 02.03 Combinational Circuits | 62–104 | 182 / 182 (second reading done) | gate-level ripple delay, overflow, active-low decoder, code converters, parity, comparator count, array multiplier, counting 1s, ROM/PLA/PAL, static and dynamic hazards. Stuck-at faults are in the Background section |
 
 ### Mistakes found in the PDF (corrected in the notes)
 
@@ -80,6 +81,17 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 48 | Q8 chart: A'BC' is marked for minterm 5 only | It covers 4 and 5. The answer (3 minimal SOPs) is right |
 | 51 | Q10: cell numbers are for rs as the high bits | f(p,q,r,s) has p as the high bit, so pq gives the high bits. The answer is still right |
 | 51 | GATE 2003 answer (9, 10) | For the map as printed, a computer check gives (9, 8), which is not among the printed options |
+| 65 | Fig. 2.7: half adder with 8 NOR gates | Correct, but 5 NOR gates are enough |
+| 70 | Time of the carry generator = 3 × T(AND) | Only the AND part; the OR of the terms is not counted. Levels need a ceiling |
+| 71 | BCD is already correct if the sum is "less than 9" | 9 or less |
+| 77 | Fig. 2.20: full subtractor with 12 NOR gates | Correct, but 9 NOR gates are enough |
+| 88–89 | Q2: "m×2^m from n×2^n" with levels log m / log n | That formula needs m, n = number of **outputs**. For m and n input bits, levels = ceil(m/n) |
+| 90 | Q3: I3 goes directly to the enable of outputs 0–7 and inverted to 8–15 | The other way round |
+| 98 | Q3: "t×1 MUX" | 8×1 MUX |
+| 100 | PYQ options 3 and 4 are both 2^(n−1) | Misprint; the answer 2^(n−1) is right |
+| 102 | Hazards "can be stuck at 0 or stuck at 1" | Hazards are short glitches; stuck-at is a permanent fault |
+| 104 | Summary: full subtractor borrow A'B + (A⊕B)C | A'B + (A⊕B)'C, as on page 76 |
+
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
