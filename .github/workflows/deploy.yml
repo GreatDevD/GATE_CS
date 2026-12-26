@@ -1,0 +1,36 @@
+# Publishes the site on every push to main. index.json (the list of notes and tests) is built here, never committed.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check notes and tests (problems are reported, the site is still published)
+        run: node tools/validate.js
+        continue-on-error: true
+      - name: List notes and tests
+        run: node tools/build-index.js
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html index.json SYLLABUS.md .nojekyll assets notes quick tests _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
