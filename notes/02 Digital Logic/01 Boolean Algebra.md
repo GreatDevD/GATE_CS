@@ -55,18 +55,35 @@ A small circle (bubble) means "invert".
 | XOR | $Y=A\oplus B=A\bar{B}+\bar{A}B$ | the number of 1s is odd |
 | XNOR | $Y=A\odot B=AB+\bar{A}\bar{B}$ | two inputs are equal |
 
-### Commutative and associative?
+### Commutative law and associative law
+
+**Commutative law:** changing the **order** of the inputs does not change the output. **All six gates follow it.**
+
+- AND: $A\cdot B=B\cdot A$
+- OR: $A+B=B+A$
+- NAND: $\overline{AB}=\overline{BA}$
+- NOR: $\overline{A+B}=\overline{B+A}$
+- XOR: $A\oplus B=B\oplus A$
+- XNOR: $A\odot B=B\odot A$
+
+**Associative law:** changing the **grouping** (brackets) does not change the output. **AND, OR, XOR and XNOR follow it. NAND and NOR do not.**
+
+- AND: $(AB)C=A(BC)$
+- OR: $(A+B)+C=A+(B+C)$
+- XOR: $(A\oplus B)\oplus C=A\oplus(B\oplus C)$
+- XNOR: $(A\odot B)\odot C=A\odot(B\odot C)$
+- NAND: $\overline{\overline{AB}\cdot C}\neq\overline{A\cdot\overline{BC}}$
+- NOR: $\overline{\overline{A+B}+C}\neq\overline{A+\overline{B+C}}$
+
+One counterexample is enough to show that a law fails:
+
+- **NAND**, $A=0,B=1,C=1$: left side $\overline{1\cdot 1}=0$, right side $\overline{0\cdot 0}=1$.
+- **NOR**, $A=0,B=0,C=1$: left side $\overline{1+1}=0$, right side $\overline{0+0}=1$.
 
 | Gate | Commutative | Associative |
 |---|:-:|:-:|
 | AND, OR, XOR, XNOR | Yes | Yes |
 | NAND, NOR | Yes | **No** |
-
-$$\overline{\overline{AB}\cdot C}\neq\overline{A\cdot\overline{BC}}$$
-
-$$\overline{\overline{A+B}+C}\neq\overline{A+\overline{B+C}}$$
-
-Quick proof for NAND: take $A=0$, $B=1$, $C=1$. The left side is $\overline{1\cdot 1}=0$ and the right side is $\overline{0\cdot 0}=1$.
 
 > [!WARNING]
 > A 3-input NAND is $\overline{ABC}$. It is **not** two 2-input NANDs in a chain, which give $\overline{\overline{AB}\cdot C}=AB+\bar{C}$.

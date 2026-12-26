@@ -60,7 +60,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 | Topic | PDF pages | Points covered | Added (not in PDF) |
 |---|:-:|:-:|---|
-| 02.01 Boolean Algebra | 1–36, 52–61 | 117 / 117 (second reading done) | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
+| 02.01 Boolean Algebra | 1–36, 52–61 | 126 / 126 (second reading done) | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
 | 02.02 Minimization | 37–51 | 80 / 80 (second reading done) | tabular (Quine–McCluskey) method, Petrick's method, worked 5-variable map, XOR worst case |
 
 ### Mistakes found in the PDF (corrected in the notes)

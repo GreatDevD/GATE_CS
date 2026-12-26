@@ -15,7 +15,9 @@ Everything to recall for Boolean Algebra in 3–5 minutes.
 | XOR | odd number of 1s | $A$ | $\bar{A}$ | Yes |
 | XNOR | two inputs equal | $\bar{A}$ | $A$ | Yes |
 
-- All six are commutative.
+- **Commutative** (order): all six gates. Example: $A\oplus B=B\oplus A$.
+- **Associative** (grouping): AND, OR, XOR, XNOR. Example: $(A\oplus B)\oplus C=A\oplus(B\oplus C)$.
+- **NAND and NOR are commutative but not associative.** Check: NAND with 0, 1, 1; NOR with 0, 0, 1.
 - Unused input: AND/NAND → tie to 1; OR/NOR → tie to 0; or join it to a used input.
 - Positive logic: high = 1. Negative logic: high = 0. Changing the logic gives the **dual** function.
 - Implication: $A+\bar{B}$. Inhibition: $A\bar{B}$.
