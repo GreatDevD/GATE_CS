@@ -1,0 +1,210 @@
+{
+  "title": "Sequential Circuits",
+  "topic": "02.04",
+  "durationMinutes": 45,
+  "instructions": "All 15 questions are GATE-style practice questions, not previous year questions. Questions 1–5 are easy, 6–12 are GATE level and 13–15 are tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A JK flip-flop has $Q=1$. After the next clock edge $Q$ must be 0. Which inputs are needed? (X = don't care)",
+      "options": [
+        "$J=0,\\ K=X$",
+        "$J=1,\\ K=X$",
+        "$J=X,\\ K=1$",
+        "$J=X,\\ K=0$"
+      ],
+      "answer": "C",
+      "solution": "Use $Q_{n+1}=J\\bar{Q}+\\bar{K}Q$ with $Q=1$: $Q_{n+1}=\\bar{K}$. For $Q_{n+1}=0$ we need $K=1$, and $J$ does not matter.\n\nSo $J=X$, $K=1$: with $J=0$ it resets, with $J=1$ it toggles. Both give 0.\n\n- $J=0,K=X$: this is for $0\\to0$. With $K=0$ the state would stay 1.\n- $J=1,K=X$: this is for $0\\to1$.\n- $J=X,K=0$: this keeps $Q=1$.\n\n**Common mistake:** answering $J=0,K=1$ from memory of \"reset\" and forgetting that toggling also works."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In which case does the race-around condition occur?",
+      "options": [
+        "Edge-triggered JK flip-flop with $J=K=1$",
+        "Level-triggered JK flip-flop with $J=K=1$ and a pulse longer than the flip-flop delay",
+        "Level-triggered SR flip-flop with $S=R=1$",
+        "Master–slave JK flip-flop with $J=K=1$"
+      ],
+      "answer": "B",
+      "solution": "Race-around means that the output toggles many times during one clock pulse. It needs all three:\n\n- a JK flip-flop with $J=K=1$ (toggle mode),\n- level triggering,\n- a clock pulse longer than the flip-flop delay.\n\nThe other options:\n\n- Edge-triggered JK: the inputs count only at the edge, so it toggles once.\n- Level-triggered SR with $S=R=1$: this is the invalid input, a different problem.\n- Master–slave JK: master and slave are never open together, so it toggles once for each pulse.\n\n**Common mistake:** mixing up race-around (JK, repeated toggling) with the invalid state of the SR flip-flop."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A binary counter must count from 0 to 1024 (both included) and then start again. What is the minimum number of flip-flops?",
+      "answer": {
+        "min": 11,
+        "max": 11
+      },
+      "solution": "Number of states $=1024+1=1025$.\n\n$$2^{10}=1024<1025\\le2^{11}=2048$$\n\nSo **11** flip-flops are needed.\n\n**Common mistake:** answering 10. Ten flip-flops give only the values 0 to 1023."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 6-bit word is shifted serially into an empty 6-bit SISO register. Then the word is read serially at the output. The first bit is already visible at the output right after loading. How many clock pulses are needed in total until the last bit is visible?",
+      "answer": {
+        "min": 11,
+        "max": 11
+      },
+      "solution": "- Loading 6 bits serially: 6 pulses. Now the first bit is at the output.\n- The other 5 bits come out with 5 more pulses.\n\nTotal $=n+(n-1)=6+5=11$.\n\n**Common mistake:** answering 12. The first bit needs no extra pulse."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which statements are correct?",
+      "options": [
+        "Every free-running counter is self-starting.",
+        "Every self-starting counter is free-running.",
+        "For the same number of bits, a synchronous counter can normally use a higher clock frequency than a ripple counter.",
+        "Changing the order of two cascaded counters changes the final output frequency."
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **Free-running ⟹ self-starting: true.** All $2^n$ states are in the loop, so any starting state is already in it.\n- **Self-starting ⟹ free-running: false.** Unused states may lead into the loop without being part of it.\n- **Synchronous counters are normally faster: true.** All flip-flops change together. In a ripple counter the delays add up.\n- **Order of cascaded counters changes the final frequency: false.** Mod-$M$ and mod-$N$ in any order divide by $MN$. Only the duty cycle can change.\n\n**Common mistake:** treating \"self-starting\" and \"free-running\" as the same thing."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Two positive-edge D flip-flops share one clock. $D_1=Q_1\\oplus Q_0$ and $D_0=\\bar{Q_1}$. The initial state is $Q_1Q_0=00$. What is the sequence of $Q_1Q_0$?\n\n<svg viewBox=\"0 0 330 160\" width=\"330\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect x=\"85\" y=\"40\" width=\"56\" height=\"68\" fill=\"#cfe0fa\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"113.0\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\"></text><text x=\"89\" y=\"58\" font-size=\"10\" text-anchor=\"start\" fill=\"#111\">D1</text><text x=\"137\" y=\"58\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">Q1</text><text x=\"137\" y=\"98\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">Q1'</text><path d=\"M85 69.0 L93 74.0 L85 79.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><rect x=\"225\" y=\"40\" width=\"56\" height=\"68\" fill=\"#cfe0fa\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"253.0\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\"></text><text x=\"229\" y=\"58\" font-size=\"10\" text-anchor=\"start\" fill=\"#111\">D0</text><text x=\"277\" y=\"58\" font-size=\"10\" text-anchor=\"end\" fill=\"#111\">Q0</text><path d=\"M225 69.0 L233 74.0 L225 79.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><path d=\"M31 39 Q56 39 70 54 Q56 69 31 69 Q41 54 31 39 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M25 39 Q35 54 25 69\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M70 54 L85 54\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M141 54 L152 54 L152 10 L14 10 L14 46 L30 46\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M281 54 L300 54 L300 24 L22 24 L22 62 L30 62\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M141 94 L180 94 L180 54 L225 54\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M20 142 L212 142\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"4\" y=\"136\" font-size=\"11\" text-anchor=\"start\" fill=\"#111\">CLK</text><path d=\"M74 142 L74 74 L85 74\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"74\" cy=\"142\" r=\"2.6\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M212 142 L212 74 L225 74\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/></svg>",
+      "options": [
+        "$00\\to01\\to10\\to00$",
+        "$00\\to01\\to11\\to10\\to00$",
+        "$00\\to10\\to11\\to00$",
+        "$00\\to01\\to11\\to00$"
+      ],
+      "answer": "D",
+      "solution": "For D flip-flops the next state is $D$. Always use the **old** values:\n\n| $Q_1Q_0$ | $D_1=Q_1\\oplus Q_0$ | $D_0=\\bar{Q_1}$ | Next |\n|:-:|:-:|:-:|:-:|\n| 00 | 0 | 1 | 01 |\n| 01 | 1 | 1 | 11 |\n| 11 | 0 | 0 | 00 |\n\nThe loop is $00\\to01\\to11\\to00$, 3 states. (State 10 goes to 10, so the circuit is not self-starting.)\n\n- $00\\to01\\to10\\to00$: from 01, $D_0=\\bar{0}=1$, so the next state cannot be 10.\n- $00\\to01\\to11\\to10\\to00$: from 11 both $D$ inputs are 0, so the next state is 00.\n- $00\\to10\\to11\\to00$: from 00, $D_1=0$, so the next state is 01.\n\n**Common mistake:** using the new $Q_1$ to work out $D_0$ in the same clock pulse."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "An MN flip-flop works like this:\n\n| $M$ | $N$ | $Q_{n+1}$ |\n|:-:|:-:|:-:|\n| 0 | 0 | 1 |\n| 0 | 1 | $Q_n$ |\n| 1 | 0 | $\\bar{Q_n}$ |\n| 1 | 1 | 0 |\n\nIt is built from a JK flip-flop. Which connection is correct?",
+      "options": [
+        "$J=\\bar{N},\\ K=M$",
+        "$J=\\bar{M},\\ K=N$",
+        "$J=\\bar{N},\\ K=\\bar{M}$",
+        "$J=N,\\ K=\\bar{M}$"
+      ],
+      "answer": "A",
+      "solution": "Write the next state separately for the two values of $Q_n$.\n\n- $Q_n=0$: next state is 1, 0, 1, 0 for $MN=00,01,10,11$. This is $\\bar{N}$.\n- $Q_n=1$: next state is 1, 1, 0, 0. This is $\\bar{M}$.\n\n$$Q_{n+1}=\\bar{N}\\bar{Q_n}+\\bar{M}Q_n$$\n\nCompare with $J\\bar{Q_n}+\\bar{K}Q_n$: $J=\\bar{N}$ and $\\bar{K}=\\bar{M}$, so $K=M$.\n\nChecking the others with $MN=01$, which must hold the state:\n\n- $J=\\bar{M},K=N$: gives $J=K=1$, toggle. Wrong.\n- $J=N,K=\\bar{M}$: gives $J=K=1$, toggle. Wrong.\n\nAnd with $MN=00$, which must set:\n\n- $J=\\bar{N},K=\\bar{M}$: gives $J=K=1$, toggle. Wrong.\n\n**Common mistake:** writing $K=\\bar{M}$. The equation contains $\\bar{K}$, not $K$."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 5-bit ripple counter uses flip-flops with a delay of 12 ns each. Its state is decoded by gates with a delay of 20 ns. What is the maximum clock frequency in MHz so that every state is decoded correctly? (one decimal place)",
+      "answer": {
+        "min": 12.5,
+        "max": 12.5
+      },
+      "solution": "In the worst case ($11111\\to00000$) the change passes through all 5 flip-flops, and then through the decoding gates:\n\n$$T\\ge5\\times12+20=80\\text{ ns}$$\n\n$$f_{max}=\\frac{1}{80\\text{ ns}}=12.5\\text{ MHz}$$\n\n**Common mistake:** using $12+20=32$ ns. That is the formula for a synchronous counter."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A synchronous counter with two JK flip-flops goes through $Q_1Q_0$: $00\\to10\\to11\\to00$. State 01 is not used (don't care). Which set of inputs works?",
+      "options": [
+        "$J_1=1,\\ K_1=1,\\ J_0=Q_1,\\ K_0=1$",
+        "$J_1=1,\\ K_1=Q_0,\\ J_0=Q_1,\\ K_0=1$",
+        "$J_1=Q_0,\\ K_1=Q_0,\\ J_0=Q_1,\\ K_0=1$",
+        "$J_1=1,\\ K_1=Q_0,\\ J_0=\\bar{Q_1},\\ K_0=1$"
+      ],
+      "answer": "B",
+      "solution": "Fill in the JK excitation values:\n\n| $Q_1Q_0$ | Next | $J_1$ | $K_1$ | $J_0$ | $K_0$ |\n|:-:|:-:|:-:|:-:|:-:|:-:|\n| 00 | 10 | 1 | X | 0 | X |\n| 10 | 11 | X | 0 | 1 | X |\n| 11 | 00 | X | 1 | X | 1 |\n\n- $J_1$: only 1 and X → $J_1=1$\n- $K_1$: 0 at 10 and 1 at 11 → $K_1=Q_0$\n- $J_0$: 0 at 00 and 1 at 10 → $J_0=Q_1$\n- $K_0$: only 1 and X → $K_0=1$\n\nThe unused state 01 goes to 10, so this counter is also self-starting.\n\n- $J_1=1,K_1=1,\\dots$: from 10, $Q_1$ would toggle to 0. Wrong.\n- $J_1=Q_0,\\dots$: from 00, $Q_1$ would stay 0. Wrong.\n- $J_0=\\bar{Q_1},\\dots$: from 00, $Q_0$ would become 1. Wrong.\n\n**Common mistake:** reading the K columns like the J columns. $1\\to1$ needs $K=0$."
+    },
+    {
+      "no": 10,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 4-bit ripple counter uses **positive**-edge T flip-flops with $T=1$. The clock of each stage after the first is the $Q$ output of the stage before. The present state is $Q_3Q_2Q_1Q_0=0110$. What is the state after 10 clock pulses?",
+      "options": [
+        "0000",
+        "0100",
+        "1100",
+        "1011"
+      ],
+      "answer": "C",
+      "solution": "Positive edge with the clock from $Q$: a stage toggles when the stage before goes $0\\to1$. In a binary sequence this is a borrow, so the counter counts **down**.\n\n$$6-10=-4\\equiv12\\pmod{16}$$\n\n$12=1100$.\n\n- 0000: this is $6+10=16\\equiv0$, the up counter.\n- 0100: this is the size of the difference, without going round modulo 16.\n- 1011: this is one pulse too many (11).\n\n**Common mistake:** thinking \"clock from $Q$ means up\". That is true only for negative-edge flip-flops."
+    },
+    {
+      "no": 11,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A ring counter and a Johnson counter are each built with 5 D flip-flops and correctly initialised. The clock frequency is $f$. Which statements are correct?",
+      "options": [
+        "The ring counter leaves 27 states unused.",
+        "The Johnson counter has 10 states in its counting loop.",
+        "The Johnson counter leaves 27 states unused.",
+        "Every flip-flop output of the Johnson counter has frequency $f/10$ and a duty cycle of 50%."
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **Ring has 27 unused states: true.** It uses $n=5$ states and $2^5-5=27$.\n- **Johnson has 10 states in its loop: true.** $2n=10$.\n- **Johnson has 27 unused states: false.** $2^5-10=22$.\n- **Every Johnson output has frequency $f/10$ and 50% duty cycle: true.** Each flip-flop is 1 for 5 pulses and 0 for 5 pulses.\n\n**Common mistake:** using mod $n$ for both counters."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A Mealy machine detects the pattern 101 with overlap allowed. Its output is 1 when the last three input bits are 101. The input is 1101010110 (left bit first). How many times is the output 1?",
+      "answer": {
+        "min": 3,
+        "max": 3
+      },
+      "solution": "Look at each group of three neighbouring bits of 1 1 0 1 0 1 0 1 1 0:\n\n| Ends at bit | Last three | Output |\n|:-:|:-:|:-:|\n| 3 | 110 | 0 |\n| 4 | 101 | **1** |\n| 5 | 010 | 0 |\n| 6 | 101 | **1** |\n| 7 | 010 | 0 |\n| 8 | 101 | **1** |\n| 9 | 011 | 0 |\n| 10 | 110 | 0 |\n\nThe output is 1 **3** times.\n\n**Common mistake:** answering 2. That is the result without overlap, because the last 1 of a match could then not start the next one."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A Moore machine with one binary input gives output 1 exactly when at least two of the last three input bits are 1. Bits before the start count as 0. What is the minimum number of states?",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "Start with 8 states, one for each value of the last three bits (oldest first). Then merge equivalent states.\n\nTwo states can be equivalent only if they have the same output and, for both inputs, go to equivalent states. The next state depends only on the last two bits.\n\n- 000 and 100: both output 0, and both go to 000 or 001 → **merge**.\n- 011 and 111: both output 1, and both go to 110 or 111 → **merge**.\n- 001 (output 0) and 101 (output 1): different outputs, not equal.\n- 010 (output 0) and 110 (output 1): different outputs, not equal.\n\nNow check states with the same output:\n\n- Output 0: $\\{000,100\\}$, 001, 010. With input 1 they go to 001 (0), 011 (1), 101 (1), so $\\{000,100\\}$ is different. For 001 and 010, try input 0 and then 1: $001\\to010\\to101$ gives output 1, $010\\to100\\to001$ gives 0. Different.\n- Output 1: $\\{011,111\\}$, 101, 110. With input 0 they go to 110 (1), 010 (0), 100 (0), so $\\{011,111\\}$ is different. For 101 and 110, try 0 and then 1: $101\\to010\\to101$ gives 1, $110\\to100\\to001$ gives 0. Different.\n\n$$8-2=6\\text{ states}$$\n\n**Common mistake:** answering 8 (no merging), or 4 by remembering only two bits. In a Moore machine the output must also be fixed by the state."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "In a synchronous circuit all flip-flops have:\n\n- clock-to-Q delay: 3 ns maximum, 1 ns minimum\n- setup time 2 ns, hold time 4 ns\n\nThe logic between flip-flops has a longest path of 15 ns and a shortest path of 2 ns (on a different path). There is no clock skew. Which statements are correct?",
+      "options": [
+        "The circuit works correctly at 40 MHz.",
+        "If only the setup condition is considered, the maximum clock frequency is 50 MHz.",
+        "A slower clock removes the hold time violation.",
+        "Adding 1 ns of delay to the shortest path removes the hold time violation without lowering the maximum frequency."
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "solution": "**Setup** (longest path):\n\n$$T\\ge3+15+2=20\\text{ ns}\\Rightarrow f_{max}=50\\text{ MHz}$$\n\n**Hold** (shortest path):\n\n$$1+2=3\\text{ ns}<4\\text{ ns}$$\n\nSo the hold time is violated by 1 ns.\n\n- **\"Works correctly at 40 MHz\": false.** The setup time is fine at 25 ns, but the hold violation is there at every frequency.\n- **\"Setup time alone allows up to 50 MHz\": true.**\n- **\"A slower clock removes the hold violation\": false.** The hold condition does not contain $T$.\n- **\"1 ns of extra delay on the shortest path is enough\": true.** Then $1+3=4$ ns, equal to the hold time. The path is now only 3 ns long, far below 15 ns, so $f_{max}$ does not change.\n\n**Common mistake:** checking only the setup time."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A synchronous counter must produce the repeating output sequence 5, 2, 7, 2, 5, 0, 2, 1 in binary. The three output bits are taken directly from flip-flop outputs, with no output logic. More flip-flops may be added if needed. What is the minimum total number of flip-flops?",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "The values go up to 7, so 3 flip-flops carry the output.\n\nBut the next state must be decided by the present state alone. The value 2 appears three times and is followed by 7, 5 and 1. The value 5 appears twice and is followed by 2 and 0. So the counter must also remember **which** appearance it is.\n\n- 2 appears 3 times → $\\lceil\\log_2 3\\rceil=2$ extra flip-flops.\n- 5 appears 2 times → 1 extra bit would be enough, and the same 2 can be used.\n\nOne extra flip-flop gives only 2 different states with output 2, but 3 are needed.\n\n$$3+2=5$$\n\n**Common mistake:** answering 3 because the sequence has 8 steps and $\\log_2 8=3$. That works only if output logic is allowed."
+    }
+  ]
+}

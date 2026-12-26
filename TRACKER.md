@@ -36,25 +36,25 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 14 | 2.7 Multiplexers | 94–100 | 02.03 | yes | yes | yes | done |
 | 15 | 2.8 Comparators | 101–102 | 02.03 | yes | yes | yes | done |
 | 16 | 2.9 Hazards (stuck-at faults, path sensitization), chapter summary | 102–104 | 02.03 | yes | yes | yes | done |
-| 17 | 3.1 Basics of sequential circuits | 105–106 | 02.04 | – | – | – | next |
-| 18 | 3.2 Flip-flops, triggering, race around, conversions | 106–120 | 02.04 | – | – | – | todo |
-| 19 | 3.3 Registers | 120–123 | 02.04 | – | – | – | todo |
-| 20 | 3.4 Counters: ripple, synchronous, ring, Johnson; chapter summary | 123–138 | 02.04 | – | – | – | todo |
-| 21 | 4.1–4.4 Number systems and base conversion | 139–145 | 02.05 | – | – | – | todo |
+| 17 | 3.1 Basics of sequential circuits | 105–106 | 02.04 | yes | yes | yes | done |
+| 18 | 3.2 Flip-flops, triggering, race around, conversions | 106–120 | 02.04 | yes | yes | yes | done |
+| 19 | 3.3 Registers | 120–123 | 02.04 | yes | yes | yes | done |
+| 20 | 3.4 Counters: ripple, synchronous, ring, Johnson; chapter summary | 123–138 | 02.04 | yes | yes | yes | done |
+| 21 | 4.1–4.4 Number systems and base conversion | 139–145 | 02.05 | – | – | – | next |
 | 22 | 4.5–4.6 BCD, excess-3, Gray code | 146–154 | 02.05 | – | – | – | todo |
 | 23 | 4.7 Complementary number system | 154–160 | 02.05 | – | – | – | todo |
 | 24 | 4.8 Signed number representation, overflow | 161–172 | 02.05 | – | – | – | todo |
 | 25 | 4.9 Arithmetic operations, Booth's algorithm | 172–190 | 02.05 | – | – | – | todo |
 | 26 | 4.10 Floating-point numbers, IEEE 754, chapter summary | 190–199 | 02.05 | – | – | – | todo |
 
-**Progress: 3 of 5 syllabus topics done (16 of 26 PDF sections).** Next: 02.04 Sequential Circuits, PDF pages 105–138.
+**Progress: 4 of 5 syllabus topics done (20 of 26 PDF sections).** Next: 02.05 Number Representation and Arithmetic, PDF pages 139–199.
 
 ### In the syllabus but missing from this PDF
 
 All five syllabus topics have a chapter. These parts have none and go under "Extra (not in PDF)":
 
 - 02.02: tabular (Quine–McCluskey) method. The PDF has only the prime implicant chart. Added to the notes.
-- 02.04: general design of a sequential circuit as a state machine (Mealy and Moore, sequence detector). The PDF designs only counters.
+- 02.04: general design of a sequential circuit as a state machine (Mealy and Moore, sequence detector). The PDF designs only counters. Added to the notes.
 
 ### Coverage of finished topics
 
@@ -63,6 +63,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 02.01 Boolean Algebra | 1–36, 52–61 | 126 / 126 (second reading done) | precedence, absorption, minterm count of a term, dual–complement link, logic polarity and dual, self-dual functions, more XOR rules, Post's completeness test |
 | 02.02 Minimization | 37–51 | 80 / 80 (second reading done) | tabular (Quine–McCluskey) method, Petrick's method, worked 5-variable map, XOR worst case |
 | 02.03 Combinational Circuits | 62–104 | 182 / 182 (second reading done) | gate-level ripple delay, overflow, active-low decoder, code converters, parity, comparator count, array multiplier, counting 1s, ROM/PLA/PAL, static and dynamic hazards. Stuck-at faults are in the Background section |
+| 02.04 Sequential Circuits | 105–138 | 173 / 173 (second reading done) | NOR and NAND latch, setup and hold time, PISO and universal register, synchronous T counters, mod-N with clear, Mealy and Moore machines, sequence detector, equivalent states, repeated values in a counter |
 
 ### Mistakes found in the PDF (corrected in the notes)
 
@@ -91,6 +92,16 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 100 | PYQ options 3 and 4 are both 2^(n−1) | Misprint; the answer 2^(n−1) is right |
 | 102 | Hazards "can be stuck at 0 or stuck at 1" | Hazards are short glitches; stuck-at is a permanent fault |
 | 104 | Summary: full subtractor borrow A'B + (A⊕B)C | A'B + (A⊕B)'C, as on page 76 |
+| 106 | Clock speed is "directly proportional" to the time of the memory element | The clock **period** grows with that time, so the frequency falls |
+| 106 | Fig. 3.2(a) is called an edge-triggered SR flip-flop | The circuit drawn is level triggered (gated latch) |
+| 107 | Fig. 3.3: the feedback wires are joined to the J and K lines | They must be a separate third input of each NAND gate |
+| 121 | Fig. 3.15: the lower outputs of FF3 and FF4 are labelled Q3 and Q4 | They are the complements Q3' and Q4' |
+| 128 | Fig. 3.19 is captioned "Ripple Up Counter" | It is the down counter |
+| 132 | Q7 state table: 010 → 111 → 000 | 010 → 011 → 000. The answer 110 is right |
+| 132 | Duty cycle is the "function" of one period | The **fraction** of one period |
+| 134 | The ripple counter delay is named T(psyn) | It is the asynchronous delay |
+| 137 | "Given mod-4 ring counter then 2N = 4" | Mod-4 **Johnson** counter |
+| 138 | Summary: "unlocked" flip-flops | Unclocked |
 
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
