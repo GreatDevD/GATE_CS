@@ -1,0 +1,210 @@
+{
+  "title": "Boolean Algebra",
+  "topic": "02.01",
+  "durationMinutes": 40,
+  "instructions": "All 15 questions are GATE-style practice questions, not previous year questions. Questions 1–5 are easy, 6–12 are GATE level and 13–15 are tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 2-input gate has a data input $A$ and a control input $C$. When $C=1$ the output is $\\bar{A}$. When $C=0$ the output is 1 for both values of $A$. Which gate is it?",
+      "options": [
+        "NOR",
+        "NAND",
+        "XOR",
+        "XNOR"
+      ],
+      "answer": "B",
+      "solution": "When $C=0$ the output is stuck at 1, so a 0 on one input must force the output to 1. That is NAND: $\\overline{A\\cdot 0}=1$ and $\\overline{A\\cdot 1}=\\bar{A}$.\n\n- NOR: $C=0$ gives $\\bar{A}$ and $C=1$ gives 0.\n- XOR: $C=0$ gives $A$, so it is never stuck.\n- XNOR: $C=0$ gives $\\bar{A}$ and $C=1$ gives $A$.\n\n**Common mistake:** choosing NOR because it also acts as an inverter. NOR inverts when the control is 0, not 1."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "The output of a chain of 5 identical inverters is connected back to its input. Each inverter has a propagation delay of 4 ns. The frequency of the square wave produced is ______ MHz.",
+      "answer": {
+        "min": 25,
+        "max": 25
+      },
+      "solution": "Five inversions (odd) with feedback make a ring oscillator.\n\n$$T=2\\,n\\,t_{pd}=2\\times 5\\times 4=40\\text{ ns}$$\n\n$$f=\\frac{1}{40\\times 10^{-9}}=25\\text{ MHz}$$\n\n**Common mistake:** using $T=n\\,t_{pd}=20$ ns, which gives 50 MHz. A change must travel round the loop twice for one full period."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The complement of $F=A+\\bar{B}C$ is",
+      "options": [
+        "$A(\\bar{B}+C)$",
+        "$\\bar{A}+B\\bar{C}$",
+        "$\\bar{A}(B+\\bar{C})$",
+        "$\\bar{A}B+\\bar{C}$"
+      ],
+      "answer": "C",
+      "solution": "Swap AND with OR and complement every literal:\n\n$$\\bar{F}=\\overline{A+\\bar{B}C}=\\bar{A}\\cdot\\overline{\\bar{B}C}=\\bar{A}(B+\\bar{C})$$\n\n- $A(\\bar{B}+C)$ is the **dual**: the operators are swapped but the literals are not complemented.\n- $\\bar{A}+B\\bar{C}$ complements the literals but does not swap the operators.\n- $\\bar{A}B+\\bar{C}$ has lost the bracket.\n\n**Common mistake:** giving the dual in place of the complement."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are true?",
+      "options": [
+        "The NAND operation is commutative.",
+        "The NOR operation is associative.",
+        "The XNOR operation is associative.",
+        "$A\\odot B\\odot C=A\\oplus B\\oplus C$"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "- **NAND is commutative: true.** $\\overline{AB}=\\overline{BA}$.\n- **NOR is associative: false.** For $A=0,B=0,C=1$: $\\overline{\\overline{0+0}+1}=0$, but $\\overline{0+\\overline{0+1}}=\\overline{0+0}=1$.\n- **XNOR is associative: true.** Both groupings are 1 exactly when the number of 1s is odd.\n- **$A\\odot B\\odot C=A\\oplus B\\oplus C$: true.** For an odd number of inputs the two are equal. Two complements cancel: $\\overline{\\overline{A\\oplus B}\\oplus C}=A\\oplus B\\oplus C$.\n\n**Common mistake:** rejecting the last statement because XNOR is the complement of XOR. That holds only for an even number of inputs."
+    },
+    {
+      "no": 5,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A Boolean function is called neutral if it has as many minterms as maxterms. The number of neutral functions of 3 variables is ______.",
+      "answer": {
+        "min": 70,
+        "max": 70
+      },
+      "solution": "There are $2^3=8$ rows. A neutral function is 1 in exactly 4 of them.\n\n$$\\binom{8}{4}=70$$\n\n**Common mistake:** answering $2^{2^{3-1}}=16$, which counts self-dual functions, or $2^{8}=256$, which counts all functions."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The simplest sum-of-products form of $F=WX+\\bar{W}Y+XYZ+\\bar{W}X\\bar{Y}$ is",
+      "options": [
+        "$WX+\\bar{W}Y$",
+        "$X+\\bar{W}Y$",
+        "$X+Y$",
+        "$\\bar{W}+XY$"
+      ],
+      "answer": "B",
+      "solution": "Combine the two terms that contain $\\bar{W}$:\n\n$$\\bar{W}Y+\\bar{W}X\\bar{Y}=\\bar{W}(Y+\\bar{Y}X)=\\bar{W}(Y+X)=\\bar{W}Y+\\bar{W}X$$\n\nThen\n\n$$F=WX+\\bar{W}X+\\bar{W}Y+XYZ=X+\\bar{W}Y+XYZ=X+\\bar{W}Y$$\n\nbecause $X$ absorbs $XYZ$.\n\n- $WX+\\bar{W}Y$ misses $W=0,X=1,Y=0$, where the term $\\bar{W}X\\bar{Y}$ is 1.\n- $X+Y$ is wrong at $W=1,X=0,Y=1,Z=1$: $F=0$ but $X+Y=1$.\n- $\\bar{W}+XY$ is wrong at $WXYZ=0000$: $F=0$ but the option gives 1.\n\n**Common mistake:** dropping $XYZ$ by consensus and stopping, without using the redundant literal rule."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 1,
+      "question": "In the switch circuit below, a switch labelled $A$, $B$ or $D$ is closed when that variable is 1. The switch labelled $C'$ is closed when $C=0$. Out of the 16 combinations of $(A,B,C,D)$, the lamp $Y$ is on for ______ combinations.\n\n<svg viewBox=\"0 0 340 175\" width=\"340\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><path d=\"M30 81 L30 35 L60 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M30 89 L30 160 L300 160 L300 95\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M20 81 L40 81\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M25 89 L35 89\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"85\" r=\"10\" fill=\"#fff4c2\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M293.0 78.0 L307.0 92.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M293.0 92.0 L307.0 78.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"322\" y=\"89\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">Y</text><path d=\"M300 75 L300 35 L260 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 35 L60 75 L140 75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M60 35 L75 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"75\" cy=\"35\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"101\" cy=\"35\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M75 35 L98 24\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"88\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">A</text><path d=\"M101 35 L140 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M140 20 L140 50\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M140 20 L160 20\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"160\" cy=\"20\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"20\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M160 20 L183 9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"173\" y=\"35\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">B</text><path d=\"M186 20 L210 20 L210 50 L186 50\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M140 50 L160 50\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"160\" cy=\"50\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"50\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M160 50 L183 39\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"173\" y=\"66\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">C'</text><path d=\"M210 35 L260 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M140 75 L140 100\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M140 100 L160 100\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"160\" cy=\"100\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"100\" r=\"2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M160 100 L183 89\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"173\" y=\"117\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">D</text><path d=\"M186 100 L260 100 L260 35\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "min": 11,
+        "max": 11
+      },
+      "solution": "Parallel branches are OR and series switches are AND:\n\n$$Y=A(B+\\bar{C})+D$$\n\n- $D=1$: the lamp is on for all $2^3=8$ combinations of $A,B,C$.\n- $D=0$: we need $A=1$ and $B+\\bar{C}=1$. Of the 4 values of $(B,C)$ only $(0,1)$ fails, so there are 3.\n\nTotal $=8+3=11$.\n\n**Common mistake:** adding the counts of the two branches, $6+8=14$. The 3 combinations where both branches conduct are then counted twice."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In the Venn diagram below, the function $F(A,B,C)$ is 1 exactly in the regions marked with a dot. $A$ is the most significant bit. The canonical POS form of $F$ is\n\n<svg viewBox=\"0 0 300 250\" width=\"300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect x=\"8\" y=\"8\" width=\"284\" height=\"234\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"118\" cy=\"95\" r=\"58\" fill=\"#cfe0fa\" fill-opacity=\"0.6\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"182\" cy=\"95\" r=\"58\" fill=\"#cfeedd\" fill-opacity=\"0.6\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"58\" fill=\"#ffe3b3\" fill-opacity=\"0.6\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"66\" y=\"45\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">A</text><text x=\"234\" y=\"45\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">B</text><text x=\"150\" y=\"228\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\" font-weight=\"bold\">C</text><circle cx=\"188\" cy=\"133\" r=\"5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"84\" r=\"5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"133\" r=\"5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"115\" r=\"5\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/></svg>",
+      "options": [
+        "$\\Pi M(3,4,5,7)$",
+        "$\\Pi M(0,1,2,5)$",
+        "$\\Pi M(1,2,6)$",
+        "$\\Pi M(0,1,2,6)$"
+      ],
+      "answer": "D",
+      "solution": "Read the marked regions as minterms $ABC$:\n\n- only $A$: $100=m_4$\n- $A$ and $C$, not $B$: $101=m_5$\n- $B$ and $C$, not $A$: $011=m_3$\n- all three: $111=m_7$\n\nSo $F=\\Sigma m(3,4,5,7)$, which is $A\\bar{B}+BC$. The canonical POS uses the missing rows:\n\n$$F=\\Pi M(0,1,2,6)$$\n\n- $\\Pi M(3,4,5,7)$ lists the rows where $F=1$; it is $\\bar{F}$.\n- $\\Pi M(0,1,2,5)$ treats $m_5$ as 0 and $m_6$ as 1: it mixes up the regions $A\\bar{B}C$ and $AB\\bar{C}$.\n- $\\Pi M(1,2,6)$ forgets the region outside all circles, $m_0$.\n\n**Common mistake:** forgetting $m_0$, the area outside the circles."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The circuit below has an AND gate followed by an XOR gate. The functions have four variables:\n\n$$\\begin{aligned}f_1&=\\Sigma m(2,3,6,9,12)\\\\f_3&=\\Sigma m(1,3,10)\\\\f&=\\Sigma m(1,6,10,12)\\end{aligned}$$\n\n<svg viewBox=\"0 0 300 95\" width=\"300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><path d=\"M28 22 L60 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"16\" y=\"26\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">f1</text><path d=\"M28 38 L60 38\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"16\" y=\"42\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">f2</text><path d=\"M60 15 H78 A15 15 0 0 1 78 45 H60 Z\" fill=\"#fbd5db\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M93 30 L130 30 L130 42 L147 42\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"16\" y=\"72\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">f3</text><path d=\"M28 68 L130 68 L130 58 L147 58\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M149 35 Q174 35 188 50 Q174 65 149 65 Q159 50 149 35 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M143 35 Q153 50 143 65\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M188 50 L213 50\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"222\" y=\"54\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">f</text></svg>\n\nWhich of the following can be $f_2$?",
+      "options": [
+        "$\\Sigma m(3,6,12)$",
+        "$\\Sigma m(0,3,6,12,15)$",
+        "$\\Sigma m(6,12)$",
+        "$\\Sigma m(2,3,6,12)$"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "Undo the XOR with the swap rule: $f_1f_2=f\\oplus f_3$. XOR keeps the minterms that are in exactly one list:\n\n$$f\\oplus f_3=\\{1,6,10,12\\}\\oplus\\{1,3,10\\}=\\{3,6,12\\}$$\n\nAND is intersection, so inside $f_1=\\{2,3,6,9,12\\}$, $f_2$ must contain 3, 6, 12 and must not contain 2 or 9. Minterms outside $f_1$ do not matter.\n\n- $\\Sigma m(3,6,12)$: works.\n- $\\Sigma m(0,3,6,12,15)$: works, because 0 and 15 are not in $f_1$.\n- $\\Sigma m(6,12)$: fails, because then minterm 3 of $f_3$ reaches the output.\n- $\\Sigma m(2,3,6,12)$: fails, because 2 would appear in $f$.\n\n**Common mistake:** treating the XOR as OR. With an OR gate, 3 would not be needed in $f_2$."
+    },
+    {
+      "no": 10,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A circuit has 21 two-input XNOR gates in cascade. The first gate has inputs 0 and $X$. Every later gate has the output of the previous gate and $X$ as its inputs. The final output $P$ is\n\n<svg viewBox=\"0 0 360 85\" width=\"360\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><text x=\"10\" y=\"26\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">0</text><path d=\"M18 22 L46 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M25 38 L25 70 L170 70\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"10\" y=\"74\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">X</text><path d=\"M18 70 L25 70\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M25 38 L46 38\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M47 15 Q72 15 86 30 Q72 45 47 45 Q57 30 47 15 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M41 15 Q51 30 41 45\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"89.6\" cy=\"30\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M93.2 30 L125 30 L125 22 L136 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"115\" cy=\"70\" r=\"2.6\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M115 70 L115 38 L136 38\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M137 15 Q162 15 176 30 Q162 45 137 45 Q147 30 137 15 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M131 15 Q141 30 131 45\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"179.6\" cy=\"30\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M183.2 30 L205 30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M205 30 L245 30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M170 70 L245 70\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M245 30 L245 22 L261 22\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M245 70 L245 38 L261 38\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M262 15 Q287 15 301 30 Q287 45 262 45 Q272 30 262 15 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M256 15 Q266 30 256 45\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"304.6\" cy=\"30\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M308.2 30 L323.2 30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"332.2\" y=\"34\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">P</text><text x=\"67\" y=\"10\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">1</text><text x=\"157\" y=\"10\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">2</text><text x=\"282\" y=\"10\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">21</text></svg>",
+      "options": [
+        "0",
+        "1",
+        "$X$",
+        "$\\bar{X}$"
+      ],
+      "answer": "D",
+      "solution": "Find the pattern:\n\n- After gate 1: $0\\odot X=\\bar{X}$\n- After gate 2: $\\bar{X}\\odot X=0$\n- After gate 3: $0\\odot X=\\bar{X}$\n\nThe output is $\\bar{X}$ after an odd number of gates and 0 after an even number. 21 is odd, so $P=\\bar{X}$.\n\n- 0 would be the output for an even number of gates.\n- 1 and $X$ never appear in this chain. $X$ would need the first input to be 1.\n\n**Common mistake:** using the XOR rule $0\\oplus X=X$ for the first gate."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "In the circuit below the NOT, OR and XOR gates have propagation delays of 5 ns, 7 ns and 10 ns. $B=0$ all the time. $A$ has been 0 for a long time and changes to 1 at $t=0$. For $t>0$, the output $Z$ is 0 for a total of ______ ns.\n\n<svg viewBox=\"0 0 320 80\" width=\"320\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><text x=\"10\" y=\"44\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">A</text><path d=\"M18 40 L50 40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"30\" cy=\"40\" r=\"2.6\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M50 30 L68 40 L50 50 Z\" fill=\"#cfe0fa\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"71.6\" cy=\"40\" r=\"3.6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"60\" y=\"22\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">5 ns</text><path d=\"M75.2 40 L120 40 L120 32 L135 32\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"100\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">X</text><text x=\"112\" y=\"62\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">B</text><path d=\"M118 58 L127 58 L127 48 L135 48\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M129 25 Q154 25 168 40 Q154 55 129 55 Q139 40 129 25 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"150\" y=\"18\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">7 ns</text><path d=\"M168 40 L205 40 L205 37 L222 37\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"188\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">W</text><path d=\"M30 40 L30 74 L205 74 L205 53 L222 53\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M225 30 Q250 30 264 45 Q250 60 225 60 Q235 45 225 30 Z\" fill=\"#cfeedd\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M219 30 Q229 45 219 60\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"246\" y=\"22\" font-size=\"11\" text-anchor=\"middle\" fill=\"#111\">10 ns</text><path d=\"M264 45 L282 45\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"290\" y=\"49\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">Z</text></svg>",
+      "answer": {
+        "min": 12,
+        "max": 12
+      },
+      "solution": "**Before $t=0$:** $A=0$, $X=1$, $W=1$, so $Z=1\\oplus 0=1$.\n\n**After $t=0$:**\n\n- $X$ falls at 5 ns.\n- $W=X+0$ falls at $5+7=12$ ns.\n- XOR inputs: from 0 to 12 ns, $W=1$ and $A=1$, so the XOR value is 0. After 12 ns, $W=0$ and $A=1$, so it is 1.\n- The XOR gate shows this 10 ns later: $Z=0$ from 10 ns to 22 ns.\n\nDuration $=22-10=12$ ns.\n\n**Common mistake:** answering 22 ns, the time when $Z$ settles. The delay of the last gate shifts the pulse; it does not change its width."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Only the true inputs $A,B,C,D$ are available (no complements, no constants). The minimum number of 2-input NAND gates needed to realise $F=AB+C\\bar{D}$ is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "Use AND-OR = NAND-NAND:\n\n$$F=\\overline{\\overline{AB}\\cdot\\overline{C\\bar{D}}}$$\n\n- 1 gate for $\\overline{AB}$\n- 1 gate for $\\bar{D}=\\overline{D\\cdot D}$\n- 1 gate for $\\overline{C\\bar{D}}$\n- 1 gate for the output\n\nTotal 4. It cannot be 3: a circuit of three 2-input gates that uses all four inputs must be a tree with each input used once. The NAND trees are $\\overline{\\overline{wx}\\cdot\\overline{yz}}=wx+yz$ and $\\overline{w\\cdot\\overline{x\\cdot\\overline{yz}}}=\\bar{w}+x(\\bar{y}+\\bar{z})$, for any order of the inputs, and neither is $AB+C\\bar{D}$. (Checked by computer search as well.)\n\n**Common mistake:** counting 3 and forgetting the inverter for $D$, or building each AND and OR separately, which uses many more gates."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A function is neutral if it is 1 for exactly half of its input combinations. A function $f$ is self-dual if $f(x_1,\\dots,x_n)=\\overline{f(\\bar{x}_1,\\dots,\\bar{x}_n)}$. The number of 3-variable functions that are neutral but **not** self-dual is ______.",
+      "answer": {
+        "min": 54,
+        "max": 54
+      },
+      "solution": "**Neutral:** choose 4 rows out of 8: $\\binom{8}{4}=70$.\n\n**Self-dual:** rows $i$ and $7-i$ must have opposite values. The pairs are $(0,7),(1,6),(2,5),(3,4)$, with 2 choices each: $2^4=16$.\n\nExactly one row of every pair is 1, so a self-dual function has 4 ones. **Every self-dual function is neutral.** Therefore\n\n$$70-16=54$$\n\n**Common mistake:** assuming neutral and self-dual are the same. For example, $f=\\Sigma m(0,7,1,6)$ is neutral, but rows 0 and 7 are both 1."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Copies of a single gate $f(x,y,z)$ are available. Constants 0 and 1 are **not** available. For which of the following is the gate functionally complete by itself?",
+      "options": [
+        "$\\bar{x}+\\bar{y}z$",
+        "$\\bar{x}(y+\\bar{z})$",
+        "$\\overline{x\\oplus y\\oplus z}$",
+        "$\\bar{x}\\bar{y}+\\bar{y}\\bar{z}+\\bar{z}\\bar{x}$"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "A single gate is complete without constants only if it preserves neither 0 nor 1 and is not self-dual, not monotone and not linear.\n\nAll four options have $f(0,0,0)=1$ and $f(1,1,1)=0$, so none preserves 0 or 1 and none is monotone. Check the other two properties.\n\n- $\\bar{x}+\\bar{y}z$: $f(0,1,0)=1$ and $f(1,0,1)=1$. Opposite inputs give the same output, so it is not self-dual. It is 1 in 5 of 8 rows, and a linear function is 1 in 0, 4 or 8 rows, so it is not linear. **Complete.**\n- $\\bar{x}(y+\\bar{z})$: $f(0,0,1)=0$ and $f(1,1,0)=0$, so not self-dual. It is 1 in 3 rows, so not linear. **Complete.**\n- $\\overline{x\\oplus y\\oplus z}$: it is linear (and self-dual). **Not complete.** Combining linear gates always gives a linear function, so AND can never be made.\n- $\\bar{x}\\bar{y}+\\bar{y}\\bar{z}+\\bar{z}\\bar{x}$: this is the complement of the majority function, and it is self-dual. **Not complete.** Every circuit made from it is self-dual, so AND can never be made.\n\n**Common mistake:** stopping after finding that the gate can act as NOT. All four can: $f(x,x,x)=\\bar{x}$."
+    },
+    {
+      "no": 15,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In positive logic (high voltage = 1), a circuit realises $F=A\\oplus(BC)$. The same circuit is now read in negative logic (high voltage = 0) at all inputs and at the output. The function it realises is",
+      "options": [
+        "$A\\oplus(B+C)$",
+        "$A\\odot(B+C)$",
+        "$A\\odot(BC)$",
+        "$(A\\odot B)+C$"
+      ],
+      "answer": "B",
+      "solution": "Negative logic complements every input and the output, so the new function is\n\n$$G(A,B,C)=\\overline{F(\\bar{A},\\bar{B},\\bar{C})}=\\overline{\\bar{A}\\oplus(\\bar{B}\\bar{C})}$$\n\nThis is the dual of $F$. Now $\\bar{B}\\bar{C}=\\overline{B+C}$, and complementing both inputs of an XOR changes nothing:\n\n$$\\bar{A}\\oplus\\overline{(B+C)}=A\\oplus(B+C)$$\n\n$$G=\\overline{A\\oplus(B+C)}=A\\odot(B+C)$$\n\n- $A\\oplus(B+C)$ forgets to complement the output.\n- $A\\odot(BC)$ is $\\bar{F}$: it forgets to complement the inputs.\n- $(A\\odot B)+C$ has the bracket in the wrong place. At $ABC=001$ it gives 1, but $G=0\\odot 1=0$.\n\n**Common mistake:** changing AND to OR but leaving XOR as it is. The dual of XOR is XNOR."
+    }
+  ]
+}
