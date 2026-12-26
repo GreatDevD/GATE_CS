@@ -1,0 +1,208 @@
+{
+  "title": "ALU Design",
+  "topic": "03.02",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a CPU with a single internal bus, every register R has the control signals $R_{in}$ and $R_{out}$. Which signals must be active, in the same clock cycle, to perform R5 ← R2?",
+      "options": [
+        "$R2_{in}$ and $R5_{out}$",
+        "$R2_{out}$ and $R5_{in}$",
+        "$R2_{out}$ and $R5_{out}$",
+        "$R2_{in}$ and $R5_{in}$"
+      ],
+      "answer": "B",
+      "solution": "The source places its content **on** the bus: $R2_{out}$. The destination loads **from** the bus: $R5_{in}$.\n\n- A performs R2 ← R5.\n- C makes two registers drive the bus together, and none loads it.\n- D makes both registers load, and none drives the bus.\n\n**Common mistake:** reading \"in\" and \"out\" from the side of the bus. They are named from the side of the register."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An 8-bit ALU adds `0x95` and `0x8E`. What are the carry flag C, the 2's complement overflow flag V, the sign flag N and the zero flag Z?",
+      "options": [
+        "C = 1, V = 0, N = 0, Z = 0",
+        "C = 0, V = 1, N = 0, Z = 0",
+        "C = 1, V = 1, N = 1, Z = 0",
+        "C = 1, V = 1, N = 0, Z = 0"
+      ],
+      "answer": "D",
+      "solution": "`0x95 + 0x8E = 0x123`. The 8-bit result is `0x23` = `0010 0011`.\n\n- C = 1, because the sum needs a ninth bit.\n- N = 0 and Z = 0.\n- V = 1: both operands are negative ($-107$ and $-114$) but the result is positive.\n\nA treats overflow as never occurring with a carry. B misses the carry. C takes the ninth bit as the sign.\n\n**Common mistake:** thinking that C and V are the same flag, or that only one of them can be 1."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A system bus has 20 address lines and 16 data lines. Memory is word addressable, and one word is as wide as the data bus. The maximum memory capacity is ______ MB. ($1\\text{ MB} = 2^{20}$ bytes)",
+      "answer": {
+        "min": 2,
+        "max": 2
+      },
+      "solution": "$2^{20}$ addresses, each holding 16 bits = 2 bytes:\n\n$$2^{20} \\times 2 \\text{ bytes} = 2 \\text{ MB}$$\n\n**Common mistake:** answering 1 MB by using the address lines alone. The number of address lines gives the number of locations; the size of each location also matters."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about single-bus and multiple-bus organizations is/are correct?",
+      "options": [
+        "With a single bus, only one transfer can take place at a time",
+        "Attaching more devices to a single bus reduces its propagation delay",
+        "A three-bus data path can complete a register-to-register addition in one cycle",
+        "A multiple-bus organization is cheaper than a single-bus organization"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A is correct.** One bus carries one value at a time.\n- **B is wrong.** More devices make the bus longer and increase its propagation delay.\n- **C is correct.** Both operands and the result travel in the same cycle on separate buses.\n- **D is wrong.** Multiple buses need more wiring and ports, so they cost **more**.\n\n**Common mistake:** assuming the faster organization is better in every respect. Speed is paid for with cost."
+    },
+    {
+      "no": 5,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 32-bit barrel shifter can rotate its input left by any amount from 0 to 31 in one pass. It is built only from 2×1 multiplexers, in stages that rotate by 1, 2, 4, 8 and 16 positions. The number of 2×1 multiplexers needed is ______.",
+      "answer": {
+        "min": 160,
+        "max": 160
+      },
+      "solution": "There are $\\log_2 32 = 5$ stages. Each stage chooses, for every one of the 32 bits, between \"rotated\" and \"not rotated\", which takes 32 multiplexers.\n\n$$32 \\times 5 = 160$$\n\n**Common mistake:** answering $32 \\times 31 = 992$, the cost of building each output bit from a separate 32×1 multiplexer made of 2×1 multiplexers."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 32-bit adder-subtractor is built from 32 full adders in ripple-carry form. An XOR gate on each B input selects addition or subtraction, and the same mode signal feeds the first carry-in. The delays are: XOR gate 1.2 ns; full adder 0.8 ns from any input to carry and 1.0 ns from any input to sum. The 32 result bits then go to a zero detector with a delay of 2 ns.\n\nAll inputs, including the mode signal, are applied at $t = 0$. In the worst case, the zero flag is stable after ______ ns. (Round off to one decimal place.)",
+      "answer": {
+        "min": 29.0,
+        "max": 29.0
+      },
+      "solution": "1. The XOR outputs are ready at 1.2 ns.\n2. The carry passes through 31 full adders: $31 \\times 0.8 = 24.8$ ns, so $C_{31}$ is ready at 26.0 ns.\n3. The last sum bit: $26.0 + 1.0 = 27.0$ ns.\n4. The zero detector: $27.0 + 2.0 = 29.0$ ns.\n\n**Common mistake:** adding 32 carry delays and then a sum delay, which gives 29.8 ns. The last full adder contributes either its carry or its sum, not both one after the other."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Each stage $i$ of an $n$-bit ripple-carry arithmetic unit is a full adder with inputs $A_i$, $Y_i$ and the carry. $Y_i$ is the output of a 4×1 multiplexer with select lines $S_1 S_0$ and data inputs $I_0 = B_i$, $I_1 = \\overline{B_i}$, $I_2 = 0$, $I_3 = 1$. The carry into stage 0 is $C_{in}$. Numbers are in 2's complement.\n\nWhich operations are performed for $(S_1 S_0 C_{in}) = 010$ and $110$, in that order?",
+      "options": [
+        "$A - B$ and $A - 1$",
+        "$A - B - 1$ and $A + 1$",
+        "$A - B - 1$ and $A - 1$",
+        "$A - B$ and $A + 1$"
+      ],
+      "answer": "C",
+      "solution": "The unit computes $D = A + Y + C_{in}$.\n\n- $S_1 S_0 = 01$, $C_{in} = 0$: $Y = \\bar{B} = -B - 1$, so $D = A - B - 1$.\n- $S_1 S_0 = 11$, $C_{in} = 0$: $Y$ is all 1s, which is $-1$, so $D = A - 1$.\n\nA is the result with $C_{in} = 1$ for the first case. B takes all 1s as $+1$. D takes $Y = 0$ with a carry for the second.\n\n**Common mistake:** forgetting that $A - B$ needs $C_{in} = 1$."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A CPU has one internal bus connecting the general registers, MAR, MDR, and the temporary registers Y and Z. The ALU takes one operand from Y and the other from the bus, and its output goes to Z. In one clock cycle:\n\n- one value can be placed on the internal bus and loaded into any number of registers;\n- the ALU can perform an operation and load Z;\n- a memory read, started by loading MAR in the previous cycle, loads MDR directly from the memory bus without using the internal bus.\n\nThe instruction has already been fetched and decoded. What is the minimum number of cycles to execute R1 ← R1 + M[R2]?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": "B",
+      "solution": "| Cycle | Internal bus | Memory |\n|:-:|---|---|\n| 1 | $R2_{out}$, $MAR_{in}$ | |\n| 2 | $R1_{out}$, $Y_{in}$ | MDR ← M[MAR] |\n| 3 | $MDR_{out}$, Add, $Z_{in}$ | |\n| 4 | $Z_{out}$, $R1_{in}$ | |\n\nIt cannot be shorter: loading MAR, reading memory, adding, and writing R1 each need the result of the step before, which already makes 4 cycles.\n\n3 would need two dependent steps in one cycle. 5 comes from leaving the bus idle in cycle 2. 6 adds an idle cycle and a separate cycle to start the read.\n\n**Common mistake:** not using the internal bus while the memory is being read."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "An $n$-bit ALU computes $A - B$ as $A + \\bar{B} + 1$. Let C be the carry out of the most significant bit, exactly as the adder produces it (not inverted). Z, N and V are the zero, sign and 2's complement overflow flags of this result. Which of the following statements is/are correct?",
+      "options": [
+        "$A = B$ if and only if Z = 1",
+        "For unsigned numbers, $A < B$ if and only if C = 0",
+        "For signed numbers, $A < B$ if and only if N = 1",
+        "For signed numbers, $A < B$ if and only if $N \\oplus V = 1$"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A is correct.** The difference is 0 exactly when the operands are equal.\n- **B is correct.** $A + \\bar{B} + 1 = A - B + 2^n$. There is a carry when $A - B \\ge 0$, so C = 0 means a borrow, that is, $A < B$.\n- **C is wrong.** If the subtraction overflows, the sign bit is wrong. For 4 bits, $5 - (-7)$ gives `1100`, so N = 1 although $A > B$.\n- **D is correct.** V = 1 inverts the meaning of the sign bit, so $N \\oplus V$ is the true sign of $A - B$.\n\n**Common mistake:** treating C = 1 as a borrow. That holds only on processors that invert the carry after a subtraction."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 16-bit adder is made of four 4-bit carry look-ahead blocks. The carry ripples from one block to the next. The delays are:\n\n- 1 ns to produce all $G_i$ and $P_i$ from the inputs;\n- 2 ns for a block to produce any of its carries, including its carry-out, once its $G_i$, $P_i$ and block carry-in are ready;\n- 1.5 ns to produce $S_i$ from $P_i$ and $C_i$.\n\nAll inputs and $C_0$ are applied at $t = 0$. All sum bits are stable after ______ ns. (Round off to one decimal place.)",
+      "answer": {
+        "min": 10.5,
+        "max": 10.5
+      },
+      "solution": "| Signal | Ready at |\n|---|---|\n| All $G_i$, $P_i$ | 1 ns |\n| $C_4$ (block 1) | $1 + 2 = 3$ ns |\n| $C_8$ (block 2) | 5 ns |\n| $C_{12}$ (block 3) | 7 ns |\n| $C_{13}, C_{14}, C_{15}$ inside block 4 | 9 ns |\n| $S_{15}$ | $9 + 1.5 = 10.5$ ns |\n\n**Common mistake:** stopping at $C_{12}$ and adding only the sum delay (8.5 ns). The internal carries of the last block still need 2 ns."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In an $n$-bit adder for 2's complement numbers, $C_{n-1}$ is the carry into the sign bit and $C_n$ is the carry out of it. Which expression is 1 exactly when overflow occurs?",
+      "options": [
+        "$C_n \\oplus C_{n-1}$",
+        "$C_n$",
+        "$C_n \\cdot C_{n-1}$",
+        "$\\overline{C_n \\oplus C_{n-1}}$"
+      ],
+      "answer": "A",
+      "solution": "Look at the sign position:\n\n- Two positive numbers: sign bits 0 and 0, so $C_n = 0$. The result looks negative only if $C_{n-1} = 1$.\n- Two negative numbers: sign bits 1 and 1, so $C_n = 1$. The result looks positive only if $C_{n-1} = 0$.\n- Opposite signs: $C_n = C_{n-1}$, and overflow is impossible.\n\nSo overflow occurs exactly when the two carries differ: $C_n \\oplus C_{n-1}$.\n\n$C_n$ alone detects unsigned overflow. $C_n \\cdot C_{n-1}$ is 1 for $-1 + (-1)$, which does not overflow. $\\overline{C_n \\oplus C_{n-1}}$ is the opposite condition.\n\n**Common mistake:** using the final carry alone for signed numbers."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two versions of a CPU differ only in the data path. The clock cycles per instruction, including the fetch, are:\n\n| Instruction type | Share | Single-bus | Three-bus |\n|---|:-:|:-:|:-:|\n| Register ALU | 60% | 6 | 4 |\n| Memory | 40% | 7 | 6 |\n\nThe clock cycle of the three-bus version is 20% longer. The speedup of the three-bus version over the single-bus version is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 1.1,
+        "max": 1.12
+      },
+      "solution": "$$CPI_1 = 0.6 \\times 6 + 0.4 \\times 7 = 6.4, \\qquad CPI_3 = 0.6 \\times 4 + 0.4 \\times 6 = 4.8$$\n\nWith cycle time $t$ and $1.2t$:\n\n$$\\text{Speedup} = \\frac{6.4\\,t}{4.8 \\times 1.2\\,t} = \\frac{6.4}{5.76} \\approx 1.11$$\n\n**Common mistake:** comparing only the cycle counts, which gives 1.33. The longer clock cycle removes much of the gain."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A single-bus data path has general registers R0 to R7 and temporary registers Y and Z. In one clock cycle, one register (a general register or Z) can place its value on the bus. That value can be loaded into any general register, into Y, or into both. In the same cycle the ALU can compute (Y + bus) or (Y − bus), using the old value of Y, and load Z. All loads take effect at the end of the cycle.\n\nThe minimum number of cycles needed for\n\n$$R5 \\leftarrow (R1 + R2) - (R3 + R4)$$\n\nis ______. (Results are modulo $2^n$ in 2's complement, so the expression may be rearranged. R6 and R7 are free for use.)",
+      "answer": {
+        "min": 7,
+        "max": 7
+      },
+      "solution": "Rewrite the expression as $((R1 + R2) - R3) - R4$. Each intermediate result can then go straight from Z to Y.\n\n| Cycle | Signals | Effect |\n|:-:|---|---|\n| 1 | $R1_{out}$, $Y_{in}$ | Y = R1 |\n| 2 | $R2_{out}$, Add, $Z_{in}$ | Z = R1 + R2 |\n| 3 | $Z_{out}$, $Y_{in}$ | Y = R1 + R2 |\n| 4 | $R3_{out}$, Sub, $Z_{in}$ | Z = R1 + R2 − R3 |\n| 5 | $Z_{out}$, $Y_{in}$ | Y = R1 + R2 − R3 |\n| 6 | $R4_{out}$, Sub, $Z_{in}$ | Z = final value |\n| 7 | $Z_{out}$, $R5_{in}$ | R5 = final value |\n\nWhy not fewer: four different registers must be read (4 cycles). The three ALU operations form a chain here, and every result must leave Z over the bus: twice to Y and once to R5 (3 cycles). That makes 7, and a computer search over all possible sequences confirms the minimum.\n\n**Common mistake:** following the brackets. Computing R3 + R4 first and saving it in R6 takes 8 cycles, and three separate 3-cycle additions take 9."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "An 8-bit ALU computes $A - B$ as $A + \\bar{B} + 1$ with A = `0x80` and B = `0x01`. Which of the following statements is/are correct?",
+      "options": [
+        "The 2's complement overflow flag is set",
+        "The carry-out of the adder is 1, so there is no borrow when A and B are unsigned",
+        "Using only the sign flag would wrongly report $A \\ge B$ for signed numbers",
+        "If B were `0x80` instead, the overflow flag would also be set"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solution": "$\\bar{B}$ = `0xFE`, so the sum is `0x80 + 0xFE + 1 = 0x17F`. The result is `0x7F` with carry-out 1. N = 0 and Z = 0.\n\n- **A is correct.** The true value is $-128 - 1 = -129$, below the 8-bit limit of $-128$. Also $C_8 = 1$ and $C_7 = 0$, so V = 1.\n- **B is correct.** Unsigned, $128 - 1 = 127$. The carry-out of 1 means no borrow.\n- **C is correct.** N = 0 suggests $A \\ge B$, but $-128 < 1$. The correct test is $N \\oplus V = 1$.\n- **D is wrong.** With B = `0x80` the result is 0, which is exact, so V = 0.\n\n**Common mistake:** taking the carry-out of 1 as a sign that something went wrong. In a subtraction it is the normal, no-borrow case."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two 4-bit numbers A and B are added by a 4-bit 2's complement adder with carry-in 0. Out of the 256 ordered pairs (A, B), the number of pairs for which **both** the carry-out and the overflow flag are 1 is ______.",
+      "answer": {
+        "min": 36,
+        "max": 36
+      },
+      "solution": "Overflow with carry-out 1 means that both numbers are negative (sign bits 1 and 1) and the result looks positive, so the true sum is below $-8$.\n\nLet $A = -a$ and $B = -b$ with $1 \\le a, b \\le 8$. We need $a + b \\ge 9$.\n\nThere are 64 pairs. For each $a$, $b$ runs from $9 - a$ to 8, which is $a$ values:\n\n$$1 + 2 + \\cdots + 8 = 36$$\n\n**Common mistake:** answering 64, the count of all overflow pairs. The other 28 come from adding two positive numbers with a sum of 8 or more, where the carry-out is 0."
+    }
+  ]
+}

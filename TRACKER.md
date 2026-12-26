@@ -83,19 +83,19 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 1 of 7 syllabus topics done.** Next: 03.02 ALU Design, PDF pages 91–92 and 106–108.
+**Progress: 2 of 7 syllabus topics done.** Next: 03.03 Control Unit Design, PDF pages 33–35, 92–105 and 108–125.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | Instruction Set and Addressing Modes | 1–13, 25–32, 35–89 | 03.01 | yes | yes | yes | done |
-| 2 | ALU Design | 91–92, 106–108 | 03.02 | – | – | – | next (thin in the PDF, see below) |
-| 3 | Control Unit Design | 33–35, 92–125 | 03.03 | – | – | – | todo |
+| 2 | ALU Design | 91–92, 104–108 | 03.02 | yes | yes | yes | done |
+| 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | – | – | – | next |
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | todo |
 | 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | todo |
 | 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | todo |
 | 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
 
-The page ranges of rows 2 to 7 come from the section headings. Confirm them when the topic is read.
+The page ranges of rows 3 to 7 come from the section headings. Confirm them when the topic is read.
 
 ### In the PDF but outside the 2027 syllabus
 
@@ -106,7 +106,7 @@ The page ranges of rows 2 to 7 come from the section headings. Confirm them when
 
 ### Syllabus points missing from the PDF
 
-- **03.02 ALU Design:** only the role of the ALU and its bus connections are covered. The design of the unit itself (adder, subtractor, logic and shift stages) is absent, so it must be added under "Extra (not in PDF)".
+- **03.02 ALU Design:** the PDF has only the role of the ALU and its bus connections. The design of the unit (bit slice, arithmetic unit, adder-subtractor, logic unit, shifter, flags, carry look-ahead, multiply and divide hardware) was added under "Extra (not in PDF)".
 - No other 03.xx topic is missing.
 
 ### 03.01 record
@@ -132,3 +132,18 @@ Corrections to the PDF:
 | 77–78 | Q20 rounds the clock to 0.22 ns: 0.9821 ns, 1018 MIPS, 1374.94 ns | 0.992 ns, 1008 MIPS, 1388.9 ns |
 | 79–80 | Q22: program time 1.24 ns | 1.24 ns is the average for one instruction; the program takes 335000 × 0.5 ns = 167.5 µs |
 | 84 | CMP stores its result in the accumulator | CMP only sets flags |
+
+### 03.02 record
+
+- Every page viewed as an image. Points in the checklist: 60. Covered: 60. These pages have no question on this topic; Q1 to Q3 (pp. 103–104) and the GATE 2013 question (p. 105) are about micro-operations and belong to 03.03.
+- The control unit part of pp. 92 and the fetch cycle on p. 108 are only touched here and must be covered in full in 03.03.
+- Extra points added: everything on the inside of the ALU (see above), Y and Z registers, cycle counts for one, two and three buses.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 92 | A result longer than the register sets overflow to 1 | For unsigned numbers this is the carry flag; overflow is for signed results |
+| 107 | Fig. 3.17: the MUX at ALU input P is wired to bus Q | It takes bus P; otherwise both ALU inputs would get the same operand |
+| 107 | Fig. 3.17: the MDR line to memory points only outward | It works in both directions, since MDR also receives data in a read |
+| 125 | Units must be "converted" in some organized way | Connected (as on p. 106) |
