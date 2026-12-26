@@ -1,0 +1,204 @@
+{
+  "title": "Instruction Pipelining and Hazards",
+  "topic": "03.07",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "NAT",
+      "marks": 1,
+      "question": "The stages of a 5-stage pipeline have delays of 8, 12, 10, 15 and 9 ns. Each pipeline latch adds 1 ns. No stalls occur. The time to execute 200 instructions is ______ ns.",
+      "answer": {
+        "min": 3264,
+        "max": 3264
+      },
+      "solution": "- Cycle time: $15 + 1 = 16$ ns.\n- Cycles: $k + n - 1 = 5 + 200 - 1 = 204$.\n\n$$204 \\times 16 = 3264 \\text{ ns}$$\n\n**Common mistake:** using $n = 200$ cycles (3200 ns) and forgetting the 4 cycles that fill the pipeline."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Consider two instructions in program order:\n\n```text\nI1: SUB R5, R3, R1     ; R5 <- R3 - R1\nI2: ADD R3, R6, R7     ; R3 <- R6 + R7\n```\n\nWhich dependency exists between them, and which technique removes it?",
+      "options": [
+        "True dependency; operand forwarding",
+        "True dependency; register renaming",
+        "Anti dependency; register renaming",
+        "Output dependency; register renaming"
+      ],
+      "answer": "C",
+      "solution": "I1 **reads** R3 and I2 **writes** R3 later. Write after read is an **anti dependency (WAR)**. No value passes from I1 to I2; only the name R3 is reused. Giving I2 another destination register removes it, which is register renaming.\n\n- A and B are wrong because I2 does not read a result of I1.\n- D is wrong because the two destinations, R5 and R3, are different.\n\n**Common mistake:** calling every shared register a true dependency. Check who writes and who reads."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A processor without a pipeline is converted into a 6-stage pipeline with perfectly balanced stages and no latch delay. No stalls occur. The speedup for a program of 50 instructions is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 5.44,
+        "max": 5.46
+      },
+      "solution": "With stage delay $t$, one instruction takes $6t$ without the pipeline.\n\n$$S = \\frac{50 \\times 6t}{(6 + 50 - 1)\\,t} = \\frac{300}{55} \\approx 5.45$$\n\n**Common mistake:** answering 6. That limit is reached only for a very large number of instructions."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following pairs of a hazard and a remedy is/are correct?",
+      "options": [
+        "Structural hazard on a single memory: operand forwarding",
+        "Structural hazard on a single memory: separate instruction and data memories",
+        "Control hazard: delayed branch",
+        "RAW data hazard: operand forwarding"
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "solution": "- **A is wrong.** Forwarding supplies a computed data value early. It cannot make one memory serve two accesses in a cycle.\n- **B is correct.** With separate instruction and data memories, IF and MEM no longer compete.\n- **C is correct.** The compiler fills the slot after the branch with a useful instruction or a NOP.\n- **D is correct.** The result is taken from a pipeline latch before it is written to the register file.\n\n**Common mistake:** treating forwarding as a cure for every hazard. It helps only RAW data hazards."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In an instruction pipeline, 20% of the instructions are branches, and all of them are taken. The target address of a branch is known at the end of the fourth stage, and no instruction is fetched after a branch until then. There are no other stalls. What is the average CPI for a long program?",
+      "options": [
+        "1.4",
+        "1.6",
+        "1.8",
+        "1.2"
+      ],
+      "answer": "B",
+      "solution": "Penalty: $4 - 1 = 3$ cycles.\n\n$$CPI = 1 + 0.2 \\times 3 = 1.6$$\n\n- 1.4 uses a penalty of 2.\n- 1.8 uses a penalty of 4: the branch's own cycle is already in the ideal CPI of 1.\n- 1.2 uses a penalty of 1.\n\n**Common mistake:** taking the stage number itself as the penalty."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A non-pipelined processor runs at 2 GHz and takes 6 cycles per instruction. It is replaced by a pipelined processor running at 1.6 GHz with an ideal CPI of 1. In the pipelined processor:\n\n- 25% of the instructions are loads, and 40% of the loads are followed immediately by an instruction that uses the loaded value, which causes a 1-cycle stall;\n- 15% of the instructions are branches, and 60% of the branches are taken. A taken branch causes 2 stall cycles; a branch that is not taken causes none.\n\nThe speedup for a long program is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 3.74,
+        "max": 3.76
+      },
+      "solution": "- Non-pipelined: $6 \\times 0.5 = 3$ ns per instruction.\n- Load stalls: $0.25 \\times 0.4 \\times 1 = 0.10$.\n- Branch stalls: $0.15 \\times 0.6 \\times 2 = 0.18$.\n- CPI $= 1.28$, cycle $= 1/1.6 = 0.625$ ns, so $1.28 \\times 0.625 = 0.8$ ns per instruction.\n\n$$S = \\frac{3}{0.8} = 3.75$$\n\n**Common mistake:** dividing the CPIs only: $6/1.28 \\approx 4.69$. The pipelined clock is slower, so the cycle times must be included."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The following code runs on a 5-stage pipeline (IF, ID, EX, MEM, WB). Registers are read in ID. Full operand forwarding to the input of EX is available, and a loaded value is available only at the end of MEM.\n\n```text\nI1: LW  R1, 0(R2)\nI2: ADD R3, R1, R4\nI3: SUB R5, R3, R1\nI4: LW  R6, 4(R5)\nI5: ADD R7, R6, R5\n```\n\nHow many clock cycles are needed to complete the code?",
+      "options": [
+        "9",
+        "10",
+        "17",
+        "11"
+      ],
+      "answer": "D",
+      "solution": "| Pair | Dependency | Stalls |\n|---|---|:-:|\n| I1 → I2 | R1, loaded value used by the next instruction | 1 |\n| I2 → I3 | R3, ALU result, forwarded | 0 |\n| I3 → I4 | R5, ALU result, forwarded for the address | 0 |\n| I4 → I5 | R6, loaded value used by the next instruction | 1 |\n\n$$k + n - 1 + \\text{stalls} = 5 + 5 - 1 + 2 = 11$$\n\n9 ignores both load-use stalls and 10 counts only one. 17 is the count without forwarding.\n\n**Common mistake:** believing that full forwarding removes every data stall."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The following code runs on a 5-stage pipeline (IF, ID, EX, MEM, WB) **without** operand forwarding. Registers are read in ID and written in WB. A register written in a cycle can be read in the same cycle. Instructions stay in program order.\n\n```text\nI1: MUL R1, R2, R3\nI2: ADD R4, R5, R6\nI3: SUB R7, R1, R4\nI4: OR  R8, R7, R1\nI5: AND R9, R5, R1\n```\n\nEvery stage takes one cycle for every instruction. The number of clock cycles needed to complete the code is ______.",
+      "answer": {
+        "min": 13,
+        "max": 13
+      },
+      "solution": "| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |\n|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|\n| I1 | IF | ID | EX | ME | WB | | | | | | | | |\n| I2 | | IF | ID | EX | ME | WB | | | | | | | |\n| I3 | | | IF | – | – | ID | EX | ME | WB | | | | |\n| I4 | | | | | | IF | – | – | ID | EX | ME | WB | |\n| I5 | | | | | | | | | IF | ID | EX | ME | WB |\n\n- I3 needs R4 from I2 (its neighbour): 2 stalls. By then R1 is ready too.\n- I4 needs R7 from I3: 2 stalls.\n- I5 needs R1, which was written long ago: no stall.\n\n$$5 + 5 - 1 + 4 = 13$$\n\n**Common mistake:** adding separate stalls for I1 → I3 as well. The stalls for R4 already cover it."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Consider this sequence, where every instruction writes its first register and reads the other two:\n\n```text\nI1: ADD R1, R2, R3\nI2: SUB R2, R1, R4\nI3: MUL R1, R2, R5\nI4: DIV R5, R1, R2\n```\n\nCount every ordered pair (earlier instruction, later instruction) as follows. **RAW:** the later instruction reads a register whose most recent writer is the earlier one. **WAR:** the later instruction writes a register that the earlier one reads. **WAW:** both write the same register.\n\nWhat are the numbers of RAW, WAR and WAW pairs, in that order?",
+      "options": [
+        "4, 3, 1",
+        "3, 3, 1",
+        "5, 3, 1",
+        "4, 2, 1"
+      ],
+      "answer": "A",
+      "solution": "**RAW (4):** I1 → I2 (R1), I2 → I3 (R2), I3 → I4 (R1), I2 → I4 (R2).\n\n**WAR (3):** I1 → I2 (R2: read by I1, written by I2), I2 → I3 (R1), I3 → I4 (R5).\n\n**WAW (1):** I1 → I3 (R1).\n\nI1 → I4 is *not* a RAW pair: I4 reads R1, but I3 has written R1 in between.\n\nB misses the pair I2 → I4. C counts I1 → I4. D misses one WAR pair.\n\n**Common mistake:** looking only at neighbouring instructions, or ignoring a write in between."
+    },
+    {
+      "no": 10,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 6-stage pipeline has stage delays of 5, 9, 6, 8, 7 and 4 ns and latches of 1 ns. A program has 12 instructions, I1 to I12. I3 is its only branch; the branch is taken and its target is I8. The outcome and the target are known at the end of the fifth stage, and nothing is fetched after I3 until then. There are no other stalls. How long does the program take?",
+      "options": [
+        "130 ns",
+        "170 ns",
+        "180 ns",
+        "210 ns"
+      ],
+      "answer": "B",
+      "solution": "- Cycle time: $9 + 1 = 10$ ns.\n- Executed: I1, I2, I3 and I8 to I12, so $n = 8$.\n- Stalls: $5 - 1 = 4$.\n\n$$\\text{cycles} = 6 + 8 - 1 + 4 = 17, \\qquad 17 \\times 10 = 170 \\text{ ns}$$\n\n130 ns forgets the stalls. 180 ns uses 5 stalls. 210 ns counts all 12 instructions.\n\n**Common mistake:** counting I4 to I7, which are skipped."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 4-stage pipeline has stage delays of 4, 6, 10 and 5 ns and negligible latch delay. The 10 ns stage is replaced by two stages of 5 ns each. For a very long program without stalls, by what percentage does the throughput increase?",
+      "options": [
+        "25%",
+        "40%",
+        "66.7%",
+        "100%"
+      ],
+      "answer": "C",
+      "solution": "Throughput is $1/t_p$ for a long program.\n\n- Before: $t_p = 10$ ns.\n- After: the delays are 4, 6, 5, 5, 5, so $t_p = 6$ ns.\n\n$$\\frac{1/6 - 1/10}{1/10} = \\frac{10}{6} - 1 \\approx 66.7\\%$$\n\n100% would need a cycle of 5 ns, but the 6 ns stage is now the slowest. 40% is the reduction of the cycle time, not the rise in throughput. 25% is the increase in the number of stages.\n\n**Common mistake:** assuming that halving the slowest stage halves the cycle time."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "An in-order pipeline has the stages IF, ID, OF, EX and WB. Every stage takes 1 cycle, except EX, which takes 3 cycles for MUL, 5 for DIV and 1 for ADD and SUB. EX handles one instruction at a time. With forwarding, a result can be used by an EX that starts in the next cycle. An instruction that must wait is held in a buffer between the stages.\n\n```text\nI1: MUL R1, R2, R3\nI2: ADD R4, R1, R5\nI3: DIV R6, R4, R7\nI4: SUB R8, R6, R9\n```\n\nWhich of the following statements is/are correct?",
+      "options": [
+        "With forwarding, the code completes in 14 cycles",
+        "If the four instructions had no data dependencies, the code would complete in fewer cycles",
+        "If EX took 1 cycle for every instruction, the code with forwarding would complete in 8 cycles",
+        "Without forwarding, the code would also complete in 14 cycles"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "With forwarding, each EX starts right after the previous one:\n\n| | EX cycles | WB |\n|---|:-:|:-:|\n| I1 | 4–6 | 7 |\n| I2 | 7 | 8 |\n| I3 | 8–12 | 13 |\n| I4 | 13 | 14 |\n\n- **A is correct.** I4 completes in cycle 14.\n- **B is wrong.** There is a single EX unit and the order is fixed, so each instruction waits for the previous EX even when it is independent. The total stays 14.\n- **C is correct.** Without long operations or stalls, $5 + 4 - 1 = 8$.\n- **D is wrong.** Without forwarding, an instruction must wait in OF until the previous WB. That adds cycles.\n\n**Common mistake:** blaming all the waiting on data dependencies. Here the busy EX unit alone gives 14 cycles."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A loop branch at the end of an inner loop is **taken** 5 times and then **not taken** once in every run of the inner loop. The inner loop is run 10 times by an outer loop. The branch is predicted by its own 2-bit saturating counter:\n\n- states 00 and 01 predict \"not taken\"; states 10 and 11 predict \"taken\";\n- a taken branch raises the counter by 1 (up to 11), and a branch that is not taken lowers it by 1 (down to 00).\n\nThe counter starts at 00. Each wrong prediction costs 3 stall cycles, and a correct one costs none. The total number of stall cycles caused by this branch is ______.",
+      "answer": {
+        "min": 36,
+        "max": 36
+      },
+      "solution": "**First run**, T T T T T N:\n\n| Outcome | T | T | T | T | T | N |\n|---|:-:|:-:|:-:|:-:|:-:|:-:|\n| State before | 00 | 01 | 10 | 11 | 11 | 11 |\n| Prediction | N | N | T | T | T | T |\n| Wrong? | yes | yes | | | | yes |\n\nThat is 3 wrong predictions, and the counter ends at 10.\n\n**Each later run** starts at 10, so all five T are predicted correctly, and only the final N is wrong: 1 per run.\n\n$$3 + 9 \\times 1 = 12 \\text{ wrong}, \\qquad 12 \\times 3 = 36 \\text{ cycles}$$\n\n**Common mistake:** assuming that the counter is back at 00 at the start of every run."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The following code runs on a 5-stage pipeline (IF, ID, EX, MEM, WB) with full operand forwarding. The only possible stall is one cycle when an instruction uses the value loaded by the instruction just before it.\n\n```text\nI1: LW   R1, 0(R9)\nI2: ADD  R2, R1, R7\nI3: LW   R1, 4(R9)\nI4: SUB  R4, R1, R2\nI5: LW   R5, 8(R9)\nI6: ADD  R6, R5, R4\nI7: SW   R6, 12(R9)\n```\n\nThe compiler may reorder the instructions as long as the results stay the same, but it **may not change any register name**. The minimum number of clock cycles in which the code can complete is ______.",
+      "answer": {
+        "min": 12,
+        "max": 12
+      },
+      "solution": "**Original order:** load-use stalls at I1–I2, I3–I4 and I5–I6, so $5 + 7 - 1 + 3 = 14$ cycles.\n\n**What limits the order?** I1 and I3 both load into R1. I2 must read the first value, so I2 has to stay between I1 and I3 (I2 → I3 is WAR, I1 → I3 is WAW). I4 must come after I3 and I2, and I6 after I4 and I5.\n\nSo I1, I2, I3, I4 keep their order. Two gaps need filling, I1–I2 and I3–I4. The only instruction that can move freely before I4 is I5. It can fill one gap; I6 and I7 depend on I4.\n\nOne best order is I1, **I5**, I2, I3, (stall), I4, I6, I7:\n\n$$5 + 7 - 1 + 1 = 12$$\n\nIf renaming were allowed (say R8 for the second load), I3 could move up as well, and 11 cycles would be possible.\n\n**Common mistake:** moving I3 before I2 and answering 11. I2 would then add the wrong value of R1."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The logic of a processor takes 45 ns per instruction and can be divided into any number $k$ of equal stages. Every stage adds a latch delay of 5 ns. Because of branches, the average number of stall cycles per instruction is $0.1\\,(k-1)$. For a very long program, the average time per instruction is smallest when $k$ = ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "$$T(k) = \\left(\\frac{45}{k} + 5\\right)\\bigl(1 + 0.1(k-1)\\bigr) = \\left(\\frac{45}{k} + 5\\right)(0.9 + 0.1k)$$\n\nMultiply out:\n\n$$T(k) = \\frac{40.5}{k} + 4.5 + 4.5 + 0.5k = 9 + \\frac{40.5}{k} + 0.5k$$\n\nThe minimum is where $\\dfrac{40.5}{k^2} = 0.5$, so $k^2 = 81$ and $k = 9$. There $T = 9 + 4.5 + 4.5 = 18$ ns.\n\n**Common mistake:** choosing $k$ as large as possible. A shorter cycle is of no use when latch delay and branch stalls grow faster than the gain."
+    }
+  ]
+}

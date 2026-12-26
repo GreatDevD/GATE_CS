@@ -106,19 +106,19 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 3 of 7 syllabus topics done.** Next: 03.07 Instruction Pipelining and Hazards, PDF pages 126–161.
+**Progress: 4 of 7 syllabus topics done.** Next: 03.04 Memory Interfacing and Hierarchy, PDF pages 14–25, 162–174 and 211.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | Instruction Set and Addressing Modes | 1–13, 25–32, 35–89 | 03.01 | yes | yes | yes | done |
 | 2 | ALU Design | 91–92, 104–108 | 03.02 | yes | yes | yes | done |
 | 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | yes | yes | yes | done |
-| 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | next |
-| 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | todo |
+| 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | yes | yes | yes | done |
+| 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | next |
 | 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | todo |
 | 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
 
-The page ranges of rows 4 to 7 come from the section headings. Confirm them when the topic is read.
+The page ranges of rows 5 to 7 come from the section headings. Confirm them when the topic is read.
 
 ### In the PDF but outside the 2027 syllabus
 
@@ -189,3 +189,26 @@ Corrections to the PDF:
 | 114 | Fig. 3.21: the left block is labelled "Control Memory" | Sequencing logic |
 | 116 | Next-address field: log2(cache size) | log2(number of words in the control memory) |
 | 124 | Q10: 32 signals at once in horizontal format | 5 control bits give 5 signals; 32 is the number of codes in vertical format |
+
+### 03.07 record
+
+- Every page viewed as an image. Points in the checklist: 110. Covered: 110. All 20 questions on these pages are answered in the notes. From this chapter on, the number printed on a page is one higher than the PDF page number.
+- Extra points added: stages that take several cycles, 2-bit predictor, collisions in a non-linear pipeline, best number of stages, load-use stall table.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 131 | Q3 is marked (c) 40% increase | (a) 100% increase, as in its own working |
+| 132 | Q4: speedup written as ET(non-pipeline) / ET(non-pipeline) | The denominator is ET(pipeline) |
+| 134 | Q6 divides the 40 ns cycle by 5 and ignores CPI 5.4 | One instruction takes 216 ns; 5 is the maximum speedup for 5 stages |
+| 135 | Q7 table: the first cells of S1 and S2 show I2 | They belong to I1. The total of 13 cycles is right |
+| 137–138 | Splitting memory into code and data memory is called "renaming" | Separate instruction and data memories; register renaming is for WAR and WAW |
+| 140 | Only neighbouring RAW dependencies are "true" dependencies | Every RAW dependency is a true dependency |
+| 143 | The branch penalty of a RISC pipeline is always 1 | Only if the target is known in stage 2; EX gives 2, MEM gives 3 |
+| 143 | Branch prediction buffer, branch target buffer and loop buffer are one thing | Three different buffers |
+| 146 | Third box reads "WAR (write-after-write)" | WAW |
+| 149, 161 | WAR is expanded as write-after-write | Write after read |
+| 150 | I4 may run before I2 in the scheduling example | Only with renaming: I3 writes R4, which I2 reads, and I4 writes R3, which I2 also writes |
+| 153–154 | Q14: 4, 8, 2 | 6, 8, 2; the RAW pairs I2–I0 (A) and I3–I1 (B) are left out |
+| 154 | Q15: the question gives 3 cycles to the third stage, the table to the fourth (MA) | The answer, 14, is the same in both cases |
