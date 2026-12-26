@@ -1,0 +1,208 @@
+{
+  "title": "Number Representation and Arithmetic",
+  "topic": "02.05",
+  "durationMinutes": 45,
+  "instructions": "All 15 questions are GATE-style practice questions, not previous year questions. Questions 1–5 are easy, 6–12 are GATE level and 13–15 are tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What is $(3C7.A)_{16}$ in octal?",
+      "options": [
+        "1707.12",
+        "1707.5",
+        "3307.5",
+        "967.625"
+      ],
+      "answer": "B",
+      "solution": "Write 4 bits for each hexadecimal digit, then make groups of 3 from the point:\n\n$$0011\\,1100\\,0111\\,.\\,1010$$\n\n- Integer: $001\\,111\\,000\\,111$ → 1707\n- Fraction: $101\\,000$ → 5\n\nSo $(1707.5)_8$.\n\n- 1707.12: groups the fraction from the right end ($1\\,010$) instead of from the point.\n- 3307.5: wrong integer groups.\n- 967.625: this is the decimal value.\n\n**Common mistake:** grouping the fraction from the right."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "An 8-bit register holds 10110110. The number is in 2's complement. What is its decimal value?",
+      "answer": {
+        "min": -74,
+        "max": -74
+      },
+      "solution": "The MSB has the weight $-128$:\n\n$$-128+32+16+4+2=-74$$\n\nCheck: the 2's complement is $01001010=74$.\n\n**Common mistake:** 182 (unsigned value), –54 (sign-magnitude) or –73 (1's complement)."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What is the Gray code of $(110110)_2$?",
+      "options": [
+        "100100",
+        "001001",
+        "101100",
+        "101101"
+      ],
+      "answer": "D",
+      "solution": "Keep the first bit, then XOR neighbouring **binary** bits:\n\n- 1\n- $1\\oplus1=0$\n- $1\\oplus0=1$\n- $0\\oplus1=1$\n- $1\\oplus1=0$\n- $1\\oplus0=1$\n\nGray code: 101101.\n\n- 100100: this is the result of the Gray → binary conversion.\n- 001001: this is the 1's complement.\n- 101100: the last XOR is wrong ($1\\oplus0=1$).\n\n**Common mistake:** using the Gray bit just found instead of the binary bit. That is the rule for the other direction."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "What is the minimum number of bits needed to store –65 in 2's complement?",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "With $n$ bits the smallest number is $-2^{n-1}$.\n\n- $n=7$: smallest is $-64$, not enough.\n- $n=8$: smallest is $-128$, enough.\n\nSo **8** bits: $-65=10111111$.\n\n**Common mistake:** answering 7 because 65 needs 7 bits. The sign needs its own place. (For –64, 7 bits would be enough.)"
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of these decimal codes are self-complementing?",
+      "options": [
+        "Excess-3",
+        "8421 (BCD)",
+        "2421",
+        "8 4 –2 –1"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "In a self-complementing code the 1's complement of the code of $d$ is the code of $9-d$. For a weighted code the weights must add up to 9.\n\n- **Excess-3: yes.** 2 is 0101 and 7 is 1010.\n- **8421: no.** The sum of the weights is 15. 2 is 0010, its 1's complement is 1101, an illegal code.\n- **2421: yes.** The sum is $2+4+2+1=9$. 2 is 0010, 7 is 1101.\n- **8 4 –2 –1: yes.** The sum is $8+4-2-1=9$. 2 is 0110, 7 is 1001.\n\n**Common mistake:** thinking that only non-weighted codes can be self-complementing."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In which base $b$ is $(13)_b\\times(13)_b=(202)_b$?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": "C",
+      "solution": "$$(b+3)^2=2b^2+2$$\n\n$$b^2+6b+9=2b^2+2\\ \\Rightarrow\\ b^2-6b-7=0$$\n\n$$(b-7)(b+1)=0\\ \\Rightarrow\\ b=7$$\n\nThe digits 0 to 3 are allowed in base 7. Check: $(13)_7=10$ and $(202)_7=98+2=100$.\n\n- 5: $8^2=64$, but $(202)_5=52$.\n- 6: $9^2=81$, but $(202)_6=74$.\n- 8: $11^2=121$, but $(202)_8=130$.\n\n**Common mistake:** squaring 13 as a decimal number (169)."
+    },
+    {
+      "no": 7,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The 8-bit numbers $A=\\text{0xB5}$ and $B=\\text{0x9E}$ are added in an 8-bit adder. Which statements are correct?",
+      "options": [
+        "As an unsigned sum, the stored 8-bit result is wrong.",
+        "If the numbers are in 2's complement, an overflow occurs.",
+        "The carry into the MSB position is 1.",
+        "Read as a 2's complement number, the stored result is +83."
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "$$\\text{0xB5}+\\text{0x9E}=\\text{0x153}$$\n\nThe stored result is 0x53, and the carry out is 1.\n\n- **Wrong as an unsigned sum: true.** $181+158=339>255$, the stored value is 83.\n- **Signed overflow: true.** $-75+(-98)=-173<-128$. Two negative numbers gave a positive result.\n- **Carry into the MSB is 1: false.** The lower 7 bits give $\\text{0x35}+\\text{0x1E}=\\text{0x53}$, less than 0x80, so this carry is 0. With $C_{out}=1$ the two carries differ, which again shows the overflow.\n- **As a 2's complement number the stored result is +83: true.** 0x53 = 0101 0011.\n\n**Common mistake:** assuming that the carry into the MSB must be 1 because there is a carry out."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The multiplier is the 16-bit 2's complement number 1011 1001 1100 0110. How many additions and subtractions together does Booth's algorithm (one bit per step) need?",
+      "answer": {
+        "min": 7,
+        "max": 7
+      },
+      "solution": "Write a 0 on the right and look for blocks of 1s:\n\n$$1\\,0\\,111\\,00\\,111\\,000\\,11\\,0$$\n\n- 11 (full): 1 subtraction + 1 addition\n- 111 (full): 1 + 1\n- 111 (full): 1 + 1\n- 1 at the MSB (partial): only 1 subtraction\n\nTotal: 4 subtractions + 3 additions = **7**.\n\nSame answer with the other method: count the places where neighbouring bits differ, including the added 0.\n\n**Common mistake:** answering 8. A block that reaches the MSB has no addition."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "What is $-13.625$ in IEEE 754 single precision, written in hexadecimal?",
+      "options": [
+        "0xC15A0000",
+        "0x415A0000",
+        "0xC16D0000",
+        "0xC0DA0000"
+      ],
+      "answer": "A",
+      "solution": "$$13.625=(1101.101)_2=1.101101\\times2^3$$\n\n- $S=1$\n- $E=3+127=130=10000010$\n- $M=101101\\,000\\ldots$\n\n$$1100\\,0001\\,0101\\,1010\\,0000\\ldots$$\n\nSo 0xC15A0000.\n\n- 0x415A0000: the sign bit is 0, this is +13.625.\n- 0xC16D0000: the hidden 1 was stored in the mantissa ($M=1101101\\ldots$).\n- 0xC0DA0000: $E=129$ instead of 130, this is $-6.8125$.\n\n**Common mistake:** storing the leading 1 of $1.101101$ in the mantissa field."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 12-bit floating-point format follows the rules of IEEE 754: 1 sign bit, 4 exponent bits (bias 7) and 7 mantissa bits. What is the largest finite number in decimal?",
+      "answer": {
+        "min": 255,
+        "max": 255
+      },
+      "solution": "The exponent 1111 is kept for ∞ and NaN. The largest usable exponent is $1110=14$:\n\n$$e=14-7=7$$\n\nThe largest mantissa is $1.1111111_2=2-2^{-7}$.\n\n$$(2-2^{-7})\\times2^7=256-1=255$$\n\n**Common mistake:** using $E=15$, which gives 510. That pattern does not stand for a finite number."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 16-bit register holds $X=\\text{0xFF6A}$ in 2's complement. What is $3X$ in 16-bit 2's complement?",
+      "options": [
+        "0xFED4",
+        "0x01C2",
+        "0xFE3E",
+        "0xFDA8"
+      ],
+      "answer": "C",
+      "solution": "$X=\\text{0xFF6A}$. The 2's complement is $\\text{0x0096}=150$, so $X=-150$ and $3X=-450$.\n\n$450=\\text{0x01C2}$, and its 2's complement is 0xFE3E.\n\nDirectly: $2X=\\text{0xFED4}$ (left shift), and $\\text{0xFED4}+\\text{0xFF6A}=\\text{0x1FE3E}$. Drop the carry: 0xFE3E.\n\n- 0xFED4: this is $2X$.\n- 0x01C2: this is $+450$.\n- 0xFDA8: this is $4X=-600$.\n\n**Common mistake:** thinking that the dropped carry is an overflow. $-450$ is well inside the 16-bit range."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The decimal numbers 4786 and 3567 are added in BCD, digit by digit. In how many of the four digit positions is the correction 0110 (add 6) needed?",
+      "answer": {
+        "min": 3,
+        "max": 3
+      },
+      "solution": "From the right, with the carries:\n\n| Position | Sum | Correction? |\n|---|:-:|:-:|\n| ones | 6 + 7 = 13 | yes |\n| tens | 8 + 6 + 1 = 15 | yes |\n| hundreds | 7 + 5 + 1 = 13 | yes |\n| thousands | 4 + 3 + 1 = 8 | no |\n\nSo **3** corrections. The sum is 8353.\n\n**Common mistake:** ignoring the incoming carry when you check whether a digit is above 9."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An 8-bit floating-point format follows the rules of IEEE 754: 1 sign bit, 3 exponent bits (bias 3) and 4 mantissa bits. The exponent 111 is used for ∞ and NaN, and the exponent 000 for zero and denormal numbers.\n\nHow many **different real numbers** can be represented?",
+      "answer": {
+        "min": 223,
+        "max": 223
+      },
+      "solution": "Usable exponents: 000 to 110, that is 7 values. Each one has $2^4=16$ mantissas.\n\n- For one sign: $7\\times16=112$ patterns\n- For both signs: $2\\times112=224$ patterns\n\nAll of them are different numbers, except $+0$ and $-0$, which are the same number:\n\n$$224-1=223$$\n\n∞ and NaN are not real numbers.\n\n**Common mistake:** answering 224 (two zeros counted) or 256 (all patterns)."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "IEEE 754 single precision with rounding to nearest, ties to even, is used. Every operation is rounded to single precision. Let $a=2^{24}$ and $b=1$. Which statements are correct?",
+      "options": [
+        "$(a+b)-a$ gives 0.",
+        "$(a-a)+b$ gives 0.",
+        "$(a+b)+b$ and $a+(b+b)$ give the same result.",
+        "$a\\times b$ gives exactly $a$."
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "Single precision has 24 significant bits. Between $2^{24}$ and $2^{25}$ the gap between neighbours is 2, so $2^{24}+1$ lies exactly in the middle. The tie goes to the even mantissa: $a+b=2^{24}$.\n\n- **$(a+b)-a=0$: true.** $a+b$ is rounded to $a$.\n- **$(a-a)+b=0$: false.** $0+1=1$.\n- **$(a+b)+b=a+(b+b)$: false.** Left: $a+1\\to a$, again $a+1\\to a$. Right: $a+2$ is exact, $2^{24}+2$.\n- **$a\\times b=a$: true.** The product is exact.\n\nThis shows that floating-point addition is not associative.\n\n**Common mistake:** assuming that all integers below $2^{31}$ are exact in single precision. This is sure only up to $2^{24}$."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An 8-bit and a 6-bit number, both in 2's complement, are multiplied. The product is stored in 2's complement. What is the minimum number of bits so that **every** possible product fits?",
+      "answer": {
+        "min": 14,
+        "max": 14
+      },
+      "solution": "Ranges: $-128$ to $127$ and $-32$ to $31$.\n\n- Largest product: $(-128)\\times(-32)=4096$\n- Smallest product: $127\\times(-32)=-4064$\n\nWith $n$ bits the largest number is $2^{n-1}-1$:\n\n- $n=13$: 4095, one too small\n- $n=14$: 8191, enough\n\nSo **14** bits ($8+6$).\n\n**Common mistake:** answering 13 from \"7 + 5 magnitude bits + sign\". Only the single product $(-128)\\times(-32)$ breaks this, but it must fit as well."
+    }
+  ]
+}

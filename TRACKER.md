@@ -40,14 +40,14 @@ One file per syllabus topic, so several PDF sections go into the same file.
 | 18 | 3.2 Flip-flops, triggering, race around, conversions | 106–120 | 02.04 | yes | yes | yes | done |
 | 19 | 3.3 Registers | 120–123 | 02.04 | yes | yes | yes | done |
 | 20 | 3.4 Counters: ripple, synchronous, ring, Johnson; chapter summary | 123–138 | 02.04 | yes | yes | yes | done |
-| 21 | 4.1–4.4 Number systems and base conversion | 139–145 | 02.05 | – | – | – | next |
-| 22 | 4.5–4.6 BCD, excess-3, Gray code | 146–154 | 02.05 | – | – | – | todo |
-| 23 | 4.7 Complementary number system | 154–160 | 02.05 | – | – | – | todo |
-| 24 | 4.8 Signed number representation, overflow | 161–172 | 02.05 | – | – | – | todo |
-| 25 | 4.9 Arithmetic operations, Booth's algorithm | 172–190 | 02.05 | – | – | – | todo |
-| 26 | 4.10 Floating-point numbers, IEEE 754, chapter summary | 190–199 | 02.05 | – | – | – | todo |
+| 21 | 4.1–4.4 Number systems and base conversion | 139–145 | 02.05 | yes | yes | yes | done |
+| 22 | 4.5–4.6 BCD, excess-3, Gray code | 146–154 | 02.05 | yes | yes | yes | done |
+| 23 | 4.7 Complementary number system | 154–160 | 02.05 | yes | yes | yes | done |
+| 24 | 4.8 Signed number representation, overflow | 161–172 | 02.05 | yes | yes | yes | done |
+| 25 | 4.9 Arithmetic operations, Booth's algorithm | 172–190 | 02.05 | yes | yes | yes | done |
+| 26 | 4.10 Floating-point numbers, IEEE 754, chapter summary | 190–199 | 02.05 | yes | yes | yes | done |
 
-**Progress: 4 of 5 syllabus topics done (20 of 26 PDF sections).** Next: 02.05 Number Representation and Arithmetic, PDF pages 139–199.
+**Progress: 5 of 5 syllabus topics done (26 of 26 PDF sections). The subject is complete, all 199 pages are covered.**
 
 ### In the syllabus but missing from this PDF
 
@@ -64,6 +64,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 02.02 Minimization | 37–51 | 80 / 80 (second reading done) | tabular (Quine–McCluskey) method, Petrick's method, worked 5-variable map, XOR worst case |
 | 02.03 Combinational Circuits | 62–104 | 182 / 182 (second reading done) | gate-level ripple delay, overflow, active-low decoder, code converters, parity, comparator count, array multiplier, counting 1s, ROM/PLA/PAL, static and dynamic hazards. Stuck-at faults are in the Background section |
 | 02.04 Sequential Circuits | 105–138 | 173 / 173 (second reading done) | NOR and NAND latch, setup and hold time, PISO and universal register, synchronous T counters, mod-N with clear, Mealy and Moore machines, sequence detector, equivalent states, repeated values in a counter |
+| 02.05 Number Representation and Arithmetic | 139–199 | 284 / 284 (second reading done) | fixed-point fractions, shifts of signed numbers, subtraction overflow, restoring division, radix-4 Booth, IEEE limits and spacing, half and quadruple formats, floating-point addition, multiplication and rounding |
 
 ### Mistakes found in the PDF (corrected in the notes)
 
@@ -102,6 +103,22 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 134 | The ripple counter delay is named T(psyn) | It is the asynchronous delay |
 | 137 | "Given mod-4 ring counter then 2N = 4" | Mod-4 **Johnson** counter |
 | 138 | Summary: "unlocked" flip-flops | Unclocked |
+| 145 | Q10 solution writes (2BAC) with base 2 | Base 16 |
+| 147–148 | Q13, Q14, Q15: "n-bit number in base x", "32 bit decimal number", "10-bit number of base 8" | n-**digit**, 32-**digit**, 10-**digit**. Q14 stops at n ≥ 32 log2 10; the answer is 107 bits |
+| 157, 158, 162 | The end-around carry "is discarded" | It is removed **and added** to the lowest digit, as the working shows |
+| 160 | Radix complement: M + (b − N) = (M − N) + b, and the last line of the box | M + (b^n − N) = (M − N) + b^n; b^n − (b^n + M − N) = N − M |
+| 161 | A number with integer and fraction part is "floating point" | It can also be stored in fixed point |
+| 163 | Signed magnitude is a weighted code | Only its magnitude bits are; the sign bit has no weight |
+| 166 | Q29: n − 1 ≥ 4.5, n ≥ 5.5 | log2 30 = 4.9, so n ≥ 5.9. The answer 6 is right |
+| 169 | Overflow occurs when the sum of two n-digit numbers needs n + 1 digits | True only for unsigned numbers, as page 170 shows |
+| 171 | Case 1: 1000 → 8 | 1000 is −8 in 4-bit 2's complement |
+| 172 | GATE 2008, option 3 printed as A7B7S7 + A7'B7'S7 | A7B7**S7'** + A7'B7'S7 |
+| 178 | Booth for 011110 needs "only 1 addition and 6 shift" | 1 addition, 1 **subtraction** and 6 shifts |
+| 179–180 | Shifts counted as the sum of the exponents (15, 9, 9) | One shift per multiplier bit: 9, 8, 7 (as on page 184) |
+| 180 | −57: 2 additions and 2 subtractions | 1 addition and 2 subtractions |
+| 186 | Q33: 25 − 73 in octal = −48 | −46 (48 is not even an octal number) |
+| 194 | Q39: exponent field 10000101, answer 0x37FF0000 | E = 134 = 10000110, answer 0x437F0000 |
+| 199 | Summary: 8 and 11 bits labelled M, 23 and 52 bits labelled E | E has 8 or 11 bits, M has 23 or 52 bits |
 
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
