@@ -153,7 +153,7 @@ A **buffer** gives output = input. It makes the signal stronger so that it can t
 
 ### Ring oscillator
 
-Connect the output of an **odd** number of inverters back to the input. No stable value exists, so the output keeps switching and gives a square wave. One change must go round the loop twice to complete one period.
+Connect the output of an **odd** number of inverters back to the input. No stable value exists, so the output keeps switching and gives a square wave. A short trigger pulse at $A$ starts it: every change reaches the output after the loop delay, comes back to the input and causes the next change. One change must go round the loop twice to complete one period.
 
 <svg viewBox="0 0 430 290" width="430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M20 40 L60 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M60 30 L78 40 L60 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="81.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M85.2 40 L160 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="107.2" y="32" font-size="13" text-anchor="middle" fill="#111">B</text><text x="68" y="20" font-size="11" text-anchor="middle" fill="#111">t_pd</text><path d="M160 30 L178 40 L160 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="181.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M185.2 40 L260 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="207.2" y="32" font-size="13" text-anchor="middle" fill="#111">C</text><text x="168" y="20" font-size="11" text-anchor="middle" fill="#111">t_pd</text><path d="M260 30 L278 40 L260 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="281.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M285.2 40 L350 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="307.2" y="32" font-size="13" text-anchor="middle" fill="#111">Y</text><text x="268" y="20" font-size="11" text-anchor="middle" fill="#111">t_pd</text><text x="38" y="32" font-size="13" text-anchor="middle" fill="#111">A</text><circle cx="40" cy="40" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><circle cx="330" cy="40" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M40 40 L40 72 L330 72 L330 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="185" y="67" font-size="12" text-anchor="middle" fill="#111">feedback: Y drives A</text><path d="M70 130 L415 130" fill="none" stroke="#111" stroke-width="1"/><path d="M70 130 L112 130 L112 110 L238 110 L238 130 L364 130 L364 110 L415 110" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="62" y="125" font-size="13" text-anchor="end" fill="#111">B</text><path d="M70 180 L415 180" fill="none" stroke="#111" stroke-width="1"/><path d="M70 160 L154 160 L154 180 L280 180 L280 160 L406 160 L406 180 L415 180" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="62" y="175" font-size="13" text-anchor="end" fill="#111">C</text><path d="M70 230 L415 230" fill="none" stroke="#111" stroke-width="1"/><path d="M70 230 L196 230 L196 210 L322 210 L322 230 L415 230" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="62" y="225" font-size="13" text-anchor="end" fill="#111">Y = A</text><path d="M70 232 L70 237" fill="none" stroke="#111" stroke-width="1"/><text x="70" y="250" font-size="11" text-anchor="middle" fill="#111">0</text><path d="M112 232 L112 237" fill="none" stroke="#111" stroke-width="1"/><text x="112" y="250" font-size="11" text-anchor="middle" fill="#111">1</text><path d="M154 232 L154 237" fill="none" stroke="#111" stroke-width="1"/><text x="154" y="250" font-size="11" text-anchor="middle" fill="#111">2</text><path d="M196 232 L196 237" fill="none" stroke="#111" stroke-width="1"/><text x="196" y="250" font-size="11" text-anchor="middle" fill="#111">3</text><path d="M238 232 L238 237" fill="none" stroke="#111" stroke-width="1"/><text x="238" y="250" font-size="11" text-anchor="middle" fill="#111">4</text><path d="M280 232 L280 237" fill="none" stroke="#111" stroke-width="1"/><text x="280" y="250" font-size="11" text-anchor="middle" fill="#111">5</text><path d="M322 232 L322 237" fill="none" stroke="#111" stroke-width="1"/><text x="322" y="250" font-size="11" text-anchor="middle" fill="#111">6</text><path d="M364 232 L364 237" fill="none" stroke="#111" stroke-width="1"/><text x="364" y="250" font-size="11" text-anchor="middle" fill="#111">7</text><path d="M406 232 L406 237" fill="none" stroke="#111" stroke-width="1"/><text x="406" y="250" font-size="11" text-anchor="middle" fill="#111">8</text><text x="240" y="268" font-size="12" text-anchor="middle" fill="#111">time in units of t_pd</text><path d="M112 276 L364 276" fill="none" stroke="#1a56db" stroke-width="1.6"/><text x="238" y="288" font-size="12" text-anchor="middle" fill="#1a56db">period of B = 6 t_pd</text></svg>
 
@@ -375,6 +375,10 @@ NAND and NOR are **universal gates**: each can build any Boolean function withou
 | AND | NAND, then NOT | invert both inputs, then NOR |
 | OR | invert both inputs, then NAND | NOR, then NOT |
 
+| NAND | (itself) | build AND (3 gates), then NOT: 4 gates |
+| NOR | build OR (3 gates), then NOT: 4 gates | (itself) |
+| XOR, XNOR | see the figures below | see the figures below |
+
 **Minimum number of 2-input gates** (only true inputs available):
 
 | Function | NAND | NOR |
@@ -499,6 +503,41 @@ Without the constant it is not: $F(1,1)=1$, so with all inputs 1 every circuit b
 | Linear | $f$ is an XOR of some variables and a constant |
 
 NAND has none of the five, so it is complete alone. $\{\oplus,\ \text{AND}\}$ needs the constant 1.
+
+### Answers to the questions in the PDF
+
+Try each one first, then check. Open questions of the PDF are answered here too.
+
+- **p. 7** · Loop of inverter, buffer, inverter: clock period?
+  - Answer: No oscillation: the number of inversions is even
+- **p. 18** · 30 XOR gates in a chain, all with 1
+  - Answer: $Y=A$
+- **p. 27** · Number of $m$-valued functions of $n$ variables with $k$ values
+  - Answer: $m^{\,k^n}$
+- **p. 27** · Q1: canonical SOP of $p'q+pqr+r'$
+  - Answer: $\Sigma m(0,2,3,4,6,7)$
+- **p. 29** · Venn diagram with $A$ and $B\cap C$ shaded
+  - Answer: $A+BC$
+- **p. 29** · Q2: $(X+Y)(X+Z)$
+  - Answer: $X+YZ$
+- **p. 31** · Q3: circuit with three AND gates and an OR
+  - Answer: $\Sigma m(1,3,5)=\Pi M(0,2,4,6,7)$
+- **p. 31** · Q4: find $f_2$
+  - Answer: $\Sigma m(6,8)$; only 8 is forced, 6 is optional
+- **p. 36** · Q5: simplest SOP
+  - Answer: $AB+BC+CA$
+- **p. 36** · Q6: simplest POS
+  - Answer: $(X+Y)(X+Z)(Y+Z)$
+- **p. 56** · Lamp with two 2-way switches
+  - Answer: XOR (or XNOR, by wiring)
+- **p. 58** · Q11: which gate is universal?
+  - Answer: $\bar{P}+Q$, if the constant 0 is available
+- **p. 59** · Q12: 20 XOR gates in a chain, start 1, shared input $X$
+  - Answer: $1$
+- **p. 59** · Q13: inverter 10 ns, XOR 20 ns, input rises at $t_0$
+  - Answer: Output is 0 from $t_0+20$ to $t_0+30$ ns, else 1
+- **p. 60** · Q14: NOT, AND, XOR of 20 ns each
+  - Answer: High for 40 ns (20 to 60 ns)
 
 ## 13. Common mistakes
 
