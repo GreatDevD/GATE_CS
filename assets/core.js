@@ -38,7 +38,7 @@
     const r = s && m[1].slice(s.slug.length + 1).match(/^(\d\d)((?:-[a-z0-9]+)*)$/);
     if (!r) return null;
     const set = (r[2].match(/-set-(\d+)$/) || [])[1], code = s.no + '.' + r[1], t = findTopic(syl, code);
-    return { kind: 'topic', num: +(set || 1), code, set: +(set || 1), name: (t ? t.name : code) + (set ? ' · Set ' + (+set) : '') };
+    return { kind: 'topic', num: +(set || 1), code, set: +(set || 1), name: /-sample$/.test(r[2]) ? 'Sample test' : (t ? t.name : code) + (set ? ' · Set ' + (+set) : '') };
   }
 
   // ----- Questions -----

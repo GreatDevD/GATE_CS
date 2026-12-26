@@ -258,3 +258,6 @@ select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(
 .shead .tile b,.scard .tile b,.tile b{font:800 14px/1 "Baloo 2",sans-serif}.naside .shead .tile b{font-size:12.5px}
 .nmd h2{color:light-dark(var(--sc,var(--blue)),color-mix(in srgb,var(--sc,var(--blue)) 50%,#fff))}
 nav.top a.on,.tabbar a.on{color:light-dark(var(--tc),color-mix(in srgb,var(--tc) 50%,#fff))}
+
+/* Settings button in the header */
+.gear{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:light-dark(#4338ca,#c4c0ff);flex:none}.gear svg{width:22px;height:22px}.gear.on{background:light-dark(#4338ca,#5b52e8);color:#fff}

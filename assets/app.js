@@ -22,8 +22,71 @@ function toast(m){$('toast').innerHTML=`<div class="toast">${esc(m)}</div>`;clea
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('gate_'+k))??d}catch(e){return d}},
  set(k,v){try{localStorage.setItem('gate_'+k,JSON.stringify(v));return true}catch(e){toast('Could not save: this browser\'s storage is full or blocked. Export your progress.');return false}},
  del(k){try{localStorage.removeItem('gate_'+k)}catch(e){}}};
-let attempts=LS.get('attempts',[]),mist=LS.get('mistakes',{}),pages=LS.get('pages',{}),live=LS.get('live',null);
-const saveMist=()=>LS.set('mistakes',mist);
+// The Google Sheet is the main copy. "attempts" and "marks" are this device's copy of it;
+// "pending" (attempt ids) and "dirty" (mark paths) are what has not reached the sheet yet.
+let attempts=LS.get('attempts',[]),marks=LS.get('marks',{}),pending=LS.get('pending',[]),dirty=LS.get('dirty',[]),live=LS.get('live',null);
+function setMark(path,patch){marks[path]={...marks[path],...patch,t:Date.now()};if(!dirty.includes(path))dirty.push(path);
+ const ok=LS.set('marks',marks)&&LS.set('dirty',dirty);clearTimeout(setMark.t);setMark.t=setTimeout(sync,1500);return ok}
+
+// ===== Google Sheet (URL in config.json) =====
+let SHEET='',syncing=null,syncErr='',syncAt=0;
+const pin=()=>LS.get('pin','');
+async function loadConfig(){try{SHEET=String(JSON.parse(await getText('config.json')).sheetsUrl||'').trim()}catch(e){}}
+// Every request is a POST with the PIN in the body, so the PIN never appears in a URL.
+async function sheetCall(body,tryPin){
+ let r,j;try{r=await fetch(SHEET,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin:tryPin??pin()}),redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(60000)})}catch(e){throw new Error('Could not reach the Google Sheet. Check the internet connection.')}
+ try{j=await r.json()}catch(e){throw new Error('The Google Sheet did not answer correctly. Check the web app deployment.')}
+ if(!j.ok){if(j.code==='bad_pin'&&tryPin==null)LS.del('pin');throw Object.assign(new Error(j.error||'Google Sheet error.'),{code:j.code})}
+ return j}
+const third=m3=>Math.round(m3/3*1e4)/1e4;
+function toSheet(a){const one=a.kind==='topic'?(C.testInfo(a.file,SYL)?.code||a.responses[0].topic):'';
+ return {id:a.id,testId:a.file||'mistake-book',title:a.title,kind:a.kind,subject:one?subjOf(one)?.name||'':'',topic:one?topicName(one):'',topicCode:one,score:a.score,max:a.max,accuracy:a.correct+a.wrong?Math.round(a.correct/(a.correct+a.wrong)*1000)/10:0,correct:a.correct,wrong:a.wrong,skipped:a.skipped,total:a.responses.length,negativeMarks:third(a.responses.reduce((x,r)=>x+Math.min(0,r.m3),0)),timeSec:a.timeSec,durationMin:a.dur||0,autoSubmitted:!!a.auto,startedAt:a.startedAt,submittedAt:a.submittedAt,
+  responses:a.responses.map(r=>{const i=r.k.lastIndexOf('#');return {file:r.k.slice(0,i),no:+r.k.slice(i+1),type:r.type,marks:r.marks,subject:subjOf(r.topic)?.name||'',topic:topicName(r.topic),topicCode:r.topic,selected:r.a==null?'':[].concat(r.a).join(','),correctAnswer:(r.ca||'').replace(/, /g,','),status:r.st,marksAwarded:third(r.m3),markedForReview:!!r.f,timeSpentSec:r.t}})}}
+function fromSheet(a){return {id:a.id,file:a.testId==='mistake-book'?null:a.testId,title:a.title,kind:a.kind,dur:a.durationMin,startedAt:a.startedAt,submittedAt:a.submittedAt,auto:a.autoSubmitted,timeSec:a.timeSec,score:a.score,max:a.max,correct:a.correct,wrong:a.wrong,skipped:a.skipped,
+  responses:a.responses.map(r=>({k:r.file+'#'+r.no,st:r.status,a:r.selected===''?null:r.type==='MSQ'?r.selected.split(','):r.selected,ca:r.correctAnswer,m3:Math.round(r.marksAwarded*3),marks:r.marks,type:r.type,topic:r.topicCode,t:r.timeSpentSec,f:r.markedForReview?1:0}))}}
+// Send what is waiting, then read the sheet. Safe to call at any time.
+function sync(){if(!SHEET||!pin()||!SYL)return Promise.resolve(false);if(syncing)return syncing;
+ return syncing=(async()=>{let changed=false;
+  try{
+   while(pending.length){const id=pending[0],a=attempts.find(x=>x.id===id);if(a){const x=await sheetCall({action:'save',attempt:toSheet(a)});a.no=x.attemptNo;LS.set('attempts',attempts)}
+    pending=pending.filter(x=>x!==id);LS.set('pending',pending);changed=true}
+   while(dirty.length){const L=dirty.slice(0,100).map(p=>[p,marks[p]]);
+    await sheetCall({action:'marks',marks:L.map(([p,m])=>({path:p,read:!!m.read,revise:!!m.revise,mistake:m.mistake||'',mistakeAt:m.mt||0,note:m.note||'',updatedAt:m.t}))});
+    const sent=new Set(L.filter(([p,m])=>marks[p]===m).map(x=>x[0]));dirty=dirty.filter(p=>!sent.has(p));LS.set('dirty',dirty)}
+   const sentIds=new Set(attempts.map(a=>a.id).filter(id=>!pending.includes(id))),j=await sheetCall({action:'load',have:[...sentIds]});
+   const nos=new Map(j.ids),n0=attempts.length,had=new Set(attempts.map(a=>a.id));
+   attempts=attempts.filter(a=>nos.has(a.id)||!sentIds.has(a.id));attempts.forEach(a=>{if(nos.has(a.id))a.no=nos.get(a.id)});
+   const add=j.attempts.filter(a=>!had.has(a.id)&&a.responses.length).map(a=>({...fromSheet(a),no:nos.get(a.id)}));if(add.length||attempts.length!==n0)changed=true;
+   attempts.push(...add);LS.set('attempts',attempts);
+   const M={};for(const m of j.marks)M[m.path]={read:m.read,revise:m.revise,mistake:m.mistake,mt:m.mistakeAt,note:m.note,t:m.updatedAt};
+   for(const p of dirty)M[p]=marks[p];
+   if(Object.keys(M).length!==Object.keys(marks).length||Object.keys(M).some(p=>M[p].t!==marks[p]?.t))changed=true;
+   marks=M;LS.set('marks',marks);syncErr='';syncAt=Date.now()
+  }catch(e){syncErr=e.message;changed=true}
+  finally{syncing=null}
+  const more=!syncErr&&(pending.length||dirty.length);afterSync(changed);return more?sync():!syncErr})()}
+function afterSync(changed){document.querySelectorAll('.syncbox').forEach(e=>e.innerHTML=syncHtml());const s=$('savestate');if(s)s.innerHTML=saveState();
+ if(!changed||taking()||$('ov').innerHTML||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
+ const h=location.hash.slice(2).split('/')[0];if(h==='page')drawPageBtns();else if((h==='result'&&!rv)||['','notes','quick','tests','mocks','mistakes','progress'].includes(h)){const y=scrollY;route().then(()=>scrollTo(0,y))}}
+// One line that says where progress is saved. Shown on Home, Mistake Book, Progress and Settings.
+function syncHtml(){const n=pending.length,w=n?`<b>${pl(n,'attempt')} not saved yet.</b> `:'';
+ if(!SHEET)return `<div class="notice">${w}The Google Sheet is not connected, so progress stays on this device.</div>`;
+ if(!pin())return `<div class="notice bad">${w}Enter the PIN on this device to load and save progress. <a href="#/settings">Enter PIN</a></div>`;
+ if(syncErr)return `<div class="notice bad">${w}${esc(syncErr)} <button class="btn s" data-act="sync">Retry</button></div>`;
+ return `<p class="mut small" style="margin:10px 2px">${syncing||!syncAt?'Reading the Google Sheet…':`Matches the Google Sheet as of ${new Date(syncAt).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}. <button class="lnk" data-act="sync" style="padding:2px">Refresh</button>`}</p>`}
+const syncBox=()=>`<div class="syncbox">${syncHtml()}</div>`;
+function saveState(){if(!rv)return '';if(!pending.includes(rv.a.id))return '<div class="notice">Saved to the Google Sheet.</div>';
+ if(syncing)return '<div class="notice">Saving to the Google Sheet…</div>';
+ return `<div class="notice bad"><b>Not saved yet.</b> This attempt is kept on this device and will be sent ${SHEET?(pin()?'when the site opens next. '+esc(syncErr):'after you enter the PIN.'):'once the Google Sheet is connected.'} ${SHEET?(pin()?'<button class="btn s" data-act="sync">Retry now</button>':'<a href="#/settings">Enter PIN</a>'):''}</div>`}
+
+// ===== Mistake Book, worked out from the attempts plus your own moves (marks) =====
+function mistakes(){const ev=[],meta={},M={};
+ for(const a of attempts)for(const r of a.responses){meta[r.k]=r;if(r.st!=='skipped')ev.push([a.submittedAt,r.k,r.st])}
+ for(const [k,m] of Object.entries(marks))if(m.mistake&&meta[k])ev.push([m.mt||m.t,k,m.mistake]);
+ for(const [t,k,s] of ev.sort((a,b)=>a[0]-b[0])){let m=M[k]=M[k]||{wrong:0,state:'',t:0,topic:meta[k].topic,type:meta[k].type,marks:meta[k].marks};
+  if(s==='wrong'){m.wrong++;m.state='open';m.t=t}else if(s==='correct'){if(m.state==='open'){m.state='fixed';m.t=t}}else{m.state=s;m.t=t}}
+ for(const k in M)if(!M[k].state||M[k].state==='removed')delete M[k];else{M[k].open=M[k].state==='open';M[k].note=marks[k]?.note||''}
+ return M}
 
 // ===== Content index: index.json made at deploy time, or the GitHub file list when that is missing =====
 let SYL=null,IDX=null;
@@ -43,7 +106,7 @@ async function loadIndex(){if(IDX)return IDX;
 const topicName=c=>C.findTopic(SYL,c)?.name||c;
 const subjOf=c=>SYL.find(s=>s.no===String(c).slice(0,2));
 const pageOf=(root,code)=>IDX.page[root+'/'+code];
-const isRead=p=>!!pages[p]?.read;
+const isRead=p=>!!marks[p]?.read;
 
 // ===== Markdown, maths, code, tables, SVG =====
 const CALLS={WARNING:['trap','Exam trap','flame'],CAUTION:['trap','Exam trap','flame'],TIP:['tip','Memory trick','sparkles'],IMPORTANT:['pyq','In the exam','target'],NOTE:['note','Note','bookmark']};
@@ -77,6 +140,7 @@ const SECTIONS=[['notes','Notes','notebook','var(--notes)'],['quick','Quick Revi
 let tick=null,cur=null,rv=null,rvf='all';
 const stop=()=>{clearInterval(tick);tick=null};
 function nav(on){document.body.classList.remove('bare');$('hdr').style.display=$('tabbar').style.display='';calcOpen(false);
+ $('gear').innerHTML=ic('settings');$('gear').className='gear'+(on==='settings'?' on':'');
  $('nav').innerHTML=$('tabs').innerHTML=SECTIONS.map(([k,n,i,c,s])=>`<a href="#/${k}" class="${on===k?'on':''}"${on===k?' aria-current="page"':''} aria-label="${n}" style="--tc:${c}">${ic(i)}${s||n}</a>`).join('')}
 function bare(){document.body.classList.add('bare');$('hdr').style.display=$('tabbar').style.display='none'}
 function err(e){nav('');$('app').innerHTML=`<div class="wrap"><div class="card"><h2>Something went wrong</h2><p class="notice bad">${esc(e.message||e)}</p><div class="row"><button class="btn p" data-act="reload">Reload</button><a class="btn" href="#/">Home</a></div></div></div>`}
@@ -94,6 +158,7 @@ async function route(){stop();closeSheet();const my=++routeN;
   if(p[0]==='result')return await vResult(p[1],my);
   if(p[0]==='mistakes')return vMistakes();
   if(p[0]==='progress')return vProgress();
+  if(p[0]==='settings')return vSettings();
   return vHome();
  }catch(e){if(my===routeN){console.error(e);err(e)}}}
 const taking=()=>!!(cur&&cur.taking&&live);
@@ -102,15 +167,15 @@ addEventListener('hashchange',()=>{if(taking()){if(location.hash!==liveHash()){h
 
 // ===== Home =====
 const scored=()=>attempts.filter(a=>a.kind!=='mistakes');
-function streakOf(){const days=new Set([...attempts.map(a=>ymd(a.submittedAt)),...Object.values(pages).filter(p=>p.read&&p.t).map(p=>ymd(p.t))]);let n=0;const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-const openMist=()=>Object.values(mist).filter(m=>m.open);
+function streakOf(){const days=new Set([...attempts.map(a=>ymd(a.submittedAt)),...Object.values(marks).filter(p=>p.read&&p.t).map(p=>ymd(p.t))]);let n=0;const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+const openMist=()=>Object.values(mistakes()).filter(m=>m.open);
 function vHome(){nav('');document.title='GATE CS 2027';
  const all=SYL.flatMap(s=>s.topics),nP=r=>Object.values(IDX.page).filter(p=>p.root===r),read=nP('notes').filter(p=>isRead(p.path)).length;
  const days=Math.ceil((new Date(CFG.examStart+'T00:00')-Date.now())/864e5),T=IDX.tests.filter(t=>t.kind==='topic'),K=IDX.tests.filter(t=>t.kind==='mock');
  const card=(k,sub)=>{const s=SECTIONS.find(x=>x[0]===k);return `<a class="secc" href="#/${k}" style="--sc:${s[3]}"><span class="ico">${ic(s[2])}</span><span><h3>${s[1]}</h3><p>${sub}</p></span></a>`};
- const last=pages._last,ln=last&&Object.values(IDX.page).find(p=>p.path===last);
+ const last=LS.get('last',''),ln=last&&Object.values(IDX.page).find(p=>p.path===last);
  $('app').innerHTML=hero('','GATE CS 2027','One topic, its questions, then its mistakes.',`<div class="pills">${days>0?`<span>${ic('clock')}${pl(days,'day')} to the exam window</span>`:''}<span>${ic('notebook')}${read} of ${all.length} topics read</span><span>${ic('flame')}${streakOf()} day streak</span></div>`)+
- `<div class="wrap lift">${liveCard()}${ln?`<a class="nextc" href="#/page/${encodeURIComponent(ln.path)}" style="--sc:${col(ln.code.slice(0,2))};margin-bottom:14px"><span class="tile" style="background:#ffffff2e;color:#fff">${ic('book')}</span><span class="tx"><small>Continue ${ln.root==='quick'?'revising':'reading'}</small><b>${esc(ln.topic)}</b><small>${esc(ln.subject)}</small></span>${ic('arrow-right')}</a>`:''}
+ `<div class="wrap lift">${liveCard()}${pending.length||(SHEET&&!pin())||syncErr?`<div class="card" style="margin-top:0;padding:4px 14px">${syncBox()}</div>`:''}${ln?`<a class="nextc" href="#/page/${encodeURIComponent(ln.path)}" style="--sc:${col(ln.code.slice(0,2))};margin-bottom:14px"><span class="tile" style="background:#ffffff2e;color:#fff">${ic('book')}</span><span class="tx"><small>Continue ${ln.root==='quick'?'revising':'reading'}</small><b>${esc(ln.topic)}</b><small>${esc(ln.subject)}</small></span>${ic('arrow-right')}</a>`:''}
  <div class="sec">${card('notes',`${nP('notes').length} of ${all.length} topics added`)}${card('quick',`${nP('quick').length} of ${all.length} topics added`)}${card('tests',pl(T.length,'test'))}${card('mocks',pl(K.length,'mock'))}${card('mistakes',`${openMist().length} to re-attempt`)}${card('progress',pl(scored().length,'attempt'))}</div>
  <div class="shd"><h2>Subjects</h2></div><div class="sgrid">${SYL.map(s=>{const r=s.topics.filter(t=>{const p=pageOf('notes',t.code);return p&&isRead(p.path)}).length;return `<a class="scard" href="#/notes/${s.no}" style="--sc:${col(s.no)}"><span class="row" style="flex-wrap:nowrap;gap:12px"><span class="tile"><b>${esc(s.short)}</b></span><b>${esc(s.name)}</b></span><div class="prog"><i style="width:${r/s.topics.length*100}%"></i></div><span class="mut small">${r} of ${s.topics.length} topics read</span></a>`}).join('')}</div><div style="height:30px"></div></div>`}
 
@@ -122,13 +187,13 @@ const Q={notes:'',quick:'',tests:''};
 function group(root,s,rows,sub,q){const k=root+s.no,open=q||OPEN.has(k);return `<div class="subj${open?' open':''}" style="--sc:${col(s.no)}"><button class="shead" data-act="tog" data-k="${k}" aria-expanded="${!!open}"><span class="tile"><b>${esc(s.short)}</b></span><span class="tx"><b>${esc(s.name)}</b><span class="mut small">${sub}</span></span><span class="chev">${ic('chevron-right')}</span></button>${open?`<div class="sbody">${rows}</div>`:''}</div>`}
 function pageRows(root,curPath){const q=Q[root];
  return SYL.map(s=>{const L=s.topics.filter(t=>matchQ(s,t,q));if(!L.length)return '';const has=s.topics.map(t=>pageOf(root,t.code)).filter(Boolean),r=has.filter(p=>isRead(p.path)).length;
-  return group(root,s,L.map(t=>{const p=pageOf(root,t.code);return p?`<a class="trow${p.path===curPath?' cur':''}" href="#/page/${encodeURIComponent(p.path)}"><span class="no">${t.no}</span><span class="tx"><b>${esc(t.name)}</b></span>${pages[p.path]?.revise?`<span class="rv-t">${ic('star')}</span>`:''}${isRead(p.path)?`<span class="ok-t">${ic('check')}</span>`:''}</a>`:`<div class="trow off"><span class="no">${t.no}</span><span class="tx"><b>${esc(t.name)}</b></span><span class="small">Not added</span></div>`}).join(''),`${has.length} of ${s.topics.length} topics added · ${r} read`,q)}).join('')||'<p class="mut" style="padding:8px">No topic matches.</p>'}
+  return group(root,s,L.map(t=>{const p=pageOf(root,t.code);return p?`<a class="trow${p.path===curPath?' cur':''}" href="#/page/${encodeURIComponent(p.path)}"><span class="no">${t.no}</span><span class="tx"><b>${esc(t.name)}</b></span>${marks[p.path]?.revise?`<span class="rv-t">${ic('star')}</span>`:''}${isRead(p.path)?`<span class="ok-t">${ic('check')}</span>`:''}</a>`:`<div class="trow off"><span class="no">${t.no}</span><span class="tx"><b>${esc(t.name)}</b></span><span class="small">Not added</span></div>`}).join(''),`${has.length} of ${s.topics.length} topics added · ${r} read`,q)}).join('')||'<p class="mut" style="padding:8px">No topic matches.</p>'}
 const srch=(root)=>`<div class="srch">${ic('search')}<input id="q" data-root="${root}" type="search" placeholder="Search topics" aria-label="Search topics" autocomplete="off" value="${esc(Q[root])}"></div>`;
 let listCur='';
 function drawList(){const e=$('list');if(!e)return;const r=e.dataset.root;e.innerHTML=r==='tests'?testRows():pageRows(r,listCur)}
 function vPages(root,no){nav(root);const s=SECTIONS.find(x=>x[0]===root);document.title=s[1]+' · GATE CS 2027';listCur='';Q[root]='';
  if(no)setOpen(root+no,true);
- const P=Object.values(IDX.page).filter(p=>p.root===root),r=P.filter(p=>isRead(p.path)).length,rev=P.filter(p=>pages[p.path]?.revise);
+ const P=Object.values(IDX.page).filter(p=>p.root===root),r=P.filter(p=>isRead(p.path)).length,rev=P.filter(p=>marks[p.path]?.revise);
  $('app').innerHTML=hero(root,s[1],root==='notes'?'Full concept notes for every topic of the syllabus.':'Formulas, facts and traps, for the last days.',`<div class="pills"><span>${ic('check')}${r} read</span><span>${ic('file-text')}${pl(P.length,'page')}</span></div>`)+
  `<div class="wrap lift"><div class="card" style="margin-top:0">${srch(root)}</div>${rev.length?`<details class="card"><summary style="cursor:pointer"><b>Revise later (${rev.length})</b></summary>${rev.map(p=>`<a class="trow" href="#/page/${encodeURIComponent(p.path)}"><span class="tx"><b>${esc(p.topic)}</b><br><span class="mut small">${esc(p.subject)}</span></span></a>`).join('')}</details>`:''}<div id="list" data-root="${root}"></div><div style="height:30px"></div></div>`;
  drawList();if(no){const e=document.querySelector(`[data-k="${CSS.escape(root+no)}"]`);if(e&&no!=='01')e.scrollIntoView({block:'start'})}}
@@ -138,7 +203,7 @@ async function vPage(path,my){const p=Object.values(IDX.page).find(x=>x.path===p
  let {meta,body}=C.frontMatter(await getText(path));if(my!==routeN)return;
  const t=C.findTopic(SYL,p.code),s=subjOf(p.code),name=t?t.name:p.topic;let title=meta.title||name;
  const h1=body.match(/^\s*#\s+(.+)\n/);if(h1){if(!meta.title)title=h1[1].trim();body=body.slice(h1[0].length)}
- curPage=path;pages._last=path;LS.set('pages',pages);setOpen(p.root+p.code.slice(0,2),true);document.title=name+' · GATE CS 2027';
+ curPage=path;LS.set('last',path);setOpen(p.root+p.code.slice(0,2),true);document.title=name+' · GATE CS 2027';
  let n=0;const toc=[],html=md(body,path).replace(/<h2>([\s\S]*?)<\/h2>/g,(m,x)=>{toc.push(x);return `<h2 id="sec-${n++}">${x}</h2>`});
  const seq=SYL.flatMap(x=>x.topics).map(x=>pageOf(p.root,x.code)).filter(Boolean),i=seq.indexOf(p),prev=seq[i-1],next=seq[i+1];
  const o=p.root==='notes'?'quick':'notes',other=pageOf(o,p.code),T=IDX.tests.filter(x=>x.code===p.code);
@@ -153,13 +218,15 @@ async function vPage(path,my){const p=Object.values(IDX.page).find(x=>x.path===p
   drawList();const a=$('naside'),c=a.querySelector('.cur');if(c)a.scrollTop=c.offsetTop-a.clientHeight/2}
  else $('app').innerHTML=`<div class="wrap" style="${sc};padding-top:14px"><a class="btn s" href="#/${p.root}">${ic('arrow-left')}Back</a>${main}</div>`;
  drawPageBtns();scrollTo(0,0)}
-function drawPageBtns(){const e=$('nbtn'),s=pages[curPage]||{};if(!e)return;
+function drawPageBtns(){const e=$('nbtn'),s=marks[curPage]||{};if(!e)return;
  e.innerHTML=`<button class="btn" data-act="pset" data-k="read" aria-pressed="${!!s.read}" style="${s.read?'background:#15803d;border-color:#15803d;color:#fff':''}">${ic('check')}${s.read?'Read':'Mark as read'}</button><button class="btn" data-act="pset" data-k="revise" aria-pressed="${!!s.revise}" style="${s.revise?'border-color:var(--warn);color:var(--warn)':''}">${ic('star')}${s.revise?'In revise list':'Revise later'}</button>`}
 
 // ===== Test lists =====
 const attOf=p=>attempts.filter(a=>a.file===p).sort((a,b)=>b.submittedAt-a.submittedAt);
-function testRow(t){const A=attOf(t.path),best=A.length?Math.max(...A.map(a=>a.score)):0;
- return `<div class="trow">${t.code?`<span class="no">${t.code.slice(3)}</span>`:`<span class="${A.length?'ok-t':'dot'}">${A.length?ic('check'):''}</span>`}<span class="tx"><b>${esc(t.name)}</b>${t.n||A.length?`<br><span class="mut small">${[t.n?`${pl(t.n,'question')} · ${pl(t.marks,'mark')} · ${t.dur} min`:'',A.length?`best ${m2(best)} of ${A[0].max}`:''].filter(Boolean).join(' · ')}</span>`:''}</span>${A.length?`<a class="btn s" href="#/result/${encodeURIComponent(A[0].id)}">Result</a>`:''}<a class="btn s${A.length?'':' p'}" href="#/test/${encodeURIComponent(t.path)}">${A.length?'Retake':'Start'}</a></div>`}
+const stats=A=>({n:A.length,best:Math.max(...A.map(a=>a.score)),last:A[0].score,avg:A.reduce((s,a)=>s+a.score,0)/A.length});
+const statText=A=>{const s=stats(A);return `${pl(s.n,'attempt')} · best ${m2(s.best)} · last ${m2(s.last)} · average ${m2(s.avg)}`};
+function testRow(t){const A=attOf(t.path);
+ return `<div class="trow">${t.code?`<span class="no">${t.code.slice(3)}</span>`:`<span class="${A.length?'ok-t':'dot'}">${A.length?ic('check'):''}</span>`}<span class="tx"><b>${esc(t.name)}</b>${t.n||A.length?`<br><span class="mut small">${[t.n?`${pl(t.n,'question')} · ${pl(t.marks,'mark')} · ${t.dur} min`:'',A.length?statText(A):''].filter(Boolean).join('<br>')}</span>`:''}</span>${A.length?`<a class="btn s" href="#/result/${encodeURIComponent(A[0].id)}">Result</a>`:''}<a class="btn s${A.length?'':' p'}" href="#/test/${encodeURIComponent(t.path)}">${A.length?'Retake':'Start'}</a></div>`}
 const liveCard=()=>live?`<div class="card" style="border:2px solid var(--acc);margin-top:0"><div class="row" style="justify-content:space-between"><span><b>${esc(live.title)}</b><br><span class="mut small">In progress${live.dur?` · ${hms(left())} left`:''}</span></span><a class="btn a" href="${liveHash()}">Resume</a></div></div>`:'';
 function testRows(){const q=Q.tests;return SYL.map(s=>{const L=s.topics.filter(t=>matchQ(s,t,q));if(!L.length)return '';const T=IDX.tests.filter(t=>t.kind==='topic'&&t.code.slice(0,2)===s.no),done=T.filter(t=>attOf(t.path).length).length;
  return group('tests',s,L.map(t=>T.filter(x=>x.code===t.code).map(testRow).join('')||`<div class="trow off"><span class="no">${t.no}</span><span class="tx"><b>${esc(t.name)}</b></span><span class="small">Not added</span></div>`).join(''),`${pl(T.length,'test')} · ${done} done`,q)}).join('')||'<p class="mut" style="padding:8px">No topic matches.</p>'}
@@ -192,6 +259,7 @@ async function vStart(path,my){nav('tests');
   cur={t:{title:live.title,kind:'mistakes',qs},taking:true};live.enteredAt=Date.now();return drawQ()}
  if(live&&live.file!==path){$('app').innerHTML=`<div class="wrap"><div class="card"><h2>Another test is in progress</h2><p>Submit <b>${esc(live.title)}</b> before you start a new one.</p><div class="row"><a class="btn a" href="${liveHash()}">Resume it</a><button class="btn" data-act="discard">Discard it</button></div></div></div>`;return}
  $('app').innerHTML=loading('Loading test…');const t=await loadTest(path);if(my!==routeN)return;
+ if(live&&attempts.some(a=>a.startedAt===live.startedAt&&a.file===path)){live=null;LS.del('live')} // already submitted in another tab
  if(live){cur={t,taking:true};if(live.i>=t.qs.length)live.i=0;live.enteredAt=Date.now();return left()<=0?submit(true):drawQ()}
  nav(t.kind==='mock'?'mocks':'tests');document.title=t.title+' · GATE CS 2027';const A=attOf(path),cnt=C.TYPES.map(y=>[y,t.qs.filter(q=>q.type===y).length]).filter(x=>x[1]);
  $('app').innerHTML=hero(t.kind==='mock'?'mocks':'tests',esc(t.title),t.kind==='mock'?'Full Mock':esc(subjOf(t.code||'')?.name||''),`<div class="pills"><span>${ic('file-text')}${pl(t.qs.length,'question')}</span><span>${ic('target')}${pl(t.marks,'mark')}</span><span>${ic('clock')}${t.dur} minutes</span></div>`)+
@@ -199,7 +267,7 @@ async function vStart(path,my){nav('tests');
  <div style="margin-bottom:12px">${cnt.map(([y,n])=>`<div class="tl"><span><b>${y}</b> · ${pl(n,'question')}<br><span class="mut small">${{MCQ:'One option is correct. Wrong answer: −1/3 for 1 mark, −2/3 for 2 marks.',MSQ:'One or more options are correct. No partial marks, no negative marks.',NAT:'Type a number. No negative marks.'}[y]}</span></span></div>`).join('')}</div>
  <p class="mut small">The timer keeps running if you close the page. Open the test again to resume. It is submitted automatically when time runs out.</p>
  ${t.problems.length?`<div class="notice bad">${pl(t.problems.length,'question')} left out because of errors in the file:<br>${t.problems.slice(0,6).map(esc).join('<br>')}</div>`:''}
- ${A.length?`<p class="small">Attempted ${pl(A.length,'time')}. Best score: <b>${m2(Math.max(...A.map(a=>a.score)))}</b> of ${A[0].max}.</p>`:''}
+ ${A.length?`<p class="small">${statText(A)}, out of ${A[0].max}. You can retake it any number of times.</p>`:''}
  <div class="row"><button class="btn p" data-act="begin"${t.qs.length?'':' disabled'}>${ic('player-play')}Start test</button><a class="btn" href="#/${t.kind==='mock'?'mocks':'tests'}">Back</a></div></div></div>`;
  cur={t,taking:false}}
 function begin(practice){const t=cur.t;live={file:practice?null:t.path,practice:practice||null,title:t.title,dur:practice?0:t.dur,startedAt:Date.now(),ans:{},flag:{},spent:{},seen:{},i:0,enteredAt:Date.now()};
@@ -230,14 +298,12 @@ function askSub(){const n=cur.t.qs.length,a=cur.t.qs.filter((q,i)=>C.answered(q,
  sheet(`<h2>Submit the test?</h2><p>${a} answered, <b>${n-a} not answered</b>, ${f} marked for review.${live.dur?`<br><span class="mut">${hms(left())} left.</span>`:''}</p><div class="row"><button class="btn a" data-act="doSub">Submit</button><button class="btn" data-act="close">Continue test</button></div>`)}
 function submit(auto){closeSheet();stop();if(!live)return;account();const t=cur.t,now=live.dur?Math.min(Date.now(),live.startedAt+live.dur*60000):Date.now();
  let m3=0,n={correct:0,wrong:0,skipped:0};
- const responses=t.qs.map((q,i)=>{const g=C.grade(q,live.ans[i]);n[g.st]++;m3+=g.m3;return {k:q.key,st:g.st,a:g.st==='skipped'?null:live.ans[i],m3:g.m3,marks:q.marks,type:q.type,topic:q.topic,t:Math.round(live.spent[i]||0),f:live.flag[i]?1:0}});
- const a={id:'a'+now.toString(36)+Math.random().toString(36).slice(2,5),file:t.path||null,title:t.title,kind:t.kind,startedAt:live.startedAt,submittedAt:now,auto:!!auto,timeSec:Math.round((now-live.startedAt)/1000),score:Math.round(m3/3*100)/100,max:t.qs.reduce((s,q)=>s+q.marks,0),...n,responses};
- let added=0;t.qs.forEach((q,i)=>{const r=responses[i],m=mist[q.key];
-  if(r.st==='wrong'){if(!m||!m.open)added++;mist[q.key]={...(m||{note:'',wrong:0,addedAt:now}),topic:q.topic,type:q.type,marks:q.marks,open:true,wrong:(m?.wrong||0)+1,t:now}}
-  else if(r.st==='correct'&&m&&m.open)mist[q.key]={...m,open:false,t:now}});
- attempts.push(a);const ok=LS.set('attempts',attempts);saveMist();if(ok){LS.del('live')}live=null;cur=null;
+ const responses=t.qs.map((q,i)=>{const g=C.grade(q,live.ans[i]);n[g.st]++;m3+=g.m3;return {k:q.key,st:g.st,a:g.st==='skipped'?null:live.ans[i],m3:g.m3,marks:q.marks,type:q.type,topic:q.topic,ca:C.ansText(q),t:Math.round(live.spent[i]||0),f:live.flag[i]?1:0}});
+ const a={id:'a'+now.toString(36)+Math.random().toString(36).slice(2,5),file:t.path||null,title:t.title,kind:t.kind,dur:live.dur,startedAt:live.startedAt,submittedAt:now,auto:!!auto,timeSec:Math.round((now-live.startedAt)/1000),score:Math.round(m3/3*100)/100,max:t.qs.reduce((s,q)=>s+q.marks,0),...n,responses};
+ const n0=openMist().length;attempts.push(a);pending.push(a.id);const added=openMist().length-n0;
+ a.no=attOf(a.file).length;if(LS.set('pending',pending)&&LS.set('attempts',attempts))LS.del('live');live=null;cur=null;
  if(auto)toast('Time is up. The test was submitted.');else if(added)toast(`${pl(added,'question')} added to the Mistake Book.`);
- rv={a,by:Object.fromEntries(t.qs.map(q=>[q.key,q]))};rvf='all';history.replaceState(null,'','#/result/'+a.id);drawResult();scrollTo(0,0)}
+ rv={a,by:Object.fromEntries(t.qs.map(q=>[q.key,q]))};rvf='all';history.replaceState(null,'','#/result/'+a.id);sync();drawResult();scrollTo(0,0)}
 
 // ===== Result =====
 async function vResult(id,my){const a=attempts.find(x=>x.id===id);if(!a)throw new Error('This attempt is not saved on this device.');
@@ -248,12 +314,13 @@ function bars(o,name){return Object.entries(o).map(([k,v])=>({k,v,p:acc(v)})).so
 const weakLinks=c=>{const L=[['notes','Notes'],['quick','Quick revision']].map(([r,n])=>{const p=pageOf(r,c);return p?`<a class="btn s" href="#/page/${encodeURIComponent(p.path)}">${n}</a>`:''}).join('');return L?`<span class="row">${L}</span>`:''};
 function weakList(o,minAtt){return Object.entries(o).map(([k,v])=>({k,v,p:acc(v),lost:v.max-v.m3/3})).filter(x=>x.p!==null?x.p<V.weak&&x.v.c+x.v.w>=minAtt:x.v.s&&minAtt===1).sort((a,b)=>b.lost-a.lost)}
 const weakHtml=L=>L.map(x=>`<div class="tl" style="flex-wrap:wrap"><span><b>${esc(topicName(x.k))}</b><br><span class="mut small">${esc(subjOf(x.k)?.name||'')} · ${x.p===null?'not attempted':x.p+'% accuracy'} · ${m2(x.lost)} of ${pl(x.v.max,'mark')} lost</span></span>${weakLinks(x.k)}</div>`).join('');
-function drawResult(){const {a,by}=rv,R=a.responses;nav(a.kind==='mock'?'mocks':a.kind==='mistakes'?'mistakes':'tests');document.title='Result · '+a.title;
+let MB={};
+function drawResult(){MB=mistakes();const {a,by}=rv,R=a.responses;nav(a.kind==='mock'?'mocks':a.kind==='mistakes'?'mistakes':'tests');document.title='Result · '+a.title;
  const att=a.correct+a.wrong,mx=Math.max(1,...R.map(r=>r.t)),neg=R.reduce((s,r)=>s+Math.min(0,r.m3),0)/3,topics=agg(R,r=>r.topic),weak=weakList(topics,1),subs=agg(R,r=>r.topic.slice(0,2));
  const keep=r=>rvf==='all'||r.st===rvf||(rvf==='f'&&r.f);
- $('app').innerHTML=`<section class="hero ${a.kind==='mock'?'mocks':a.kind==='mistakes'?'mistakes':'tests'}"><div class="wrap"><p class="kick">${esc(a.title)} · ${dshort(a.submittedAt)}</p><div class="row" style="align-items:flex-end;gap:10px"><span class="big">${m2(a.score)}</span><span style="font-size:22px;opacity:.9;padding-bottom:8px">of ${a.max}</span></div>
+ $('app').innerHTML=`<section class="hero ${a.kind==='mock'?'mocks':a.kind==='mistakes'?'mistakes':'tests'}"><div class="wrap"><p class="kick">${esc(a.title)}${a.file&&a.no?` · Attempt ${a.no}`:''} · ${dshort(a.submittedAt)}</p><div class="row" style="align-items:flex-end;gap:10px"><span class="big">${m2(a.score)}</span><span style="font-size:22px;opacity:.9;padding-bottom:8px">of ${a.max}</span></div>
  <div class="res"><div><b>${att?Math.round(a.correct/att*100)+'%':'–'}</b>Accuracy</div><div><b>${a.correct}</b>Correct</div><div><b>${a.wrong}</b>Wrong</div><div><b>${a.skipped}</b>Not answered</div><div><b>${m2(neg)}</b>Negative marks</div><div><b>${hms(a.timeSec)}</b>Time taken</div></div></div></section>
- <div class="wrap"><div class="card"><h2>Weak topics</h2>${weak.length?weakHtml(weak):'<p class="mut" style="margin:6px 0 0">None in this test. Topics below 60% accuracy are listed here.</p>'}</div>
+ <div class="wrap"><div id="savestate">${saveState()}</div><div class="card"><h2>Weak topics</h2>${weak.length?weakHtml(weak):'<p class="mut" style="margin:6px 0 0">None in this test. Topics below 60% accuracy are listed here.</p>'}</div>
  ${Object.keys(subs).length>1?`<div class="card"><h2>Subject accuracy</h2>${bars(subs,k=>subjOf(k)?.name||k)}</div>`:''}
  <div class="card"><h2>Question type</h2>${bars(agg(R,r=>r.type),k=>k)}</div>
  <div class="card"><h2>Time per question</h2><p class="mut small" style="margin:2px 0 0">Average ${hms(R.reduce((s,r)=>s+r.t,0)/R.length)}. Green is correct, red is wrong, grey is not answered. Tap a bar to open the question.</p><div class="tq">${R.map((r,i)=>`<a href="#" data-act="goq" data-k="${i}" class="${r.st}" title="Question ${i+1}: ${hms(r.t)}" aria-label="Question ${i+1}, ${hms(r.t)}"><i style="height:${Math.round(r.t/mx*96)}px"></i>${i+1}</a>`).join('')}</div></div>
@@ -264,7 +331,7 @@ const showAns=(q,r)=>r.a==null?'Not answered':Array.isArray(r.a)?[...r.a].sort()
 const qReview=(q,r)=>MD(q.question,q.file)+optHtml(q,r);
 function optHtml(q,r){return (q.type==='NAT'?'':q.options.map((o,k)=>{const L=LET[k],cor=[].concat(q.ans).includes(L),me=r&&[].concat(r.a||[]).includes(L);return `<div class="opt${cor?' ok':me?' no':''}" style="cursor:default"><span class="o${q.type==='MSQ'?' sq':''}">${L}</span>${MD(o,q.file)}</div>`}).join(''))}
 const solution=q=>`<div class="sol"><b>Correct answer: ${esc(C.ansText(q))}</b>${q.solution?MD(q.solution,q.file):'<span class="mut">No solution was added for this question.</span>'}</div>`;
-function solCard(r,i,q){const c=r.st==='correct'?'var(--ok)':r.st==='wrong'?'var(--bad)':'var(--mut)',m=mist[r.k];
+function solCard(r,i,q){const c=r.st==='correct'?'var(--ok)':r.st==='wrong'?'var(--bad)':'var(--mut)',m=MB[r.k];
  return `<article class="card" id="q-${i}"><div class="row" style="gap:6px;margin-bottom:10px"><b>Question ${i+1}</b><span class="chip" style="color:${c}">${r.st==='skipped'?'Not answered':r.st==='correct'?'Correct':'Wrong'} · ${r.m3>0?'+':''}${m2(r.m3/3)}</span><span class="chip">${r.type}</span><span class="chip">${hms(r.t)}</span></div>
  <p class="mut small" style="margin:-4px 0 8px">${esc(topicName(r.topic))}${q&&q.source?' · '+esc(q.source):''}</p>
  ${q?`${qReview(q,r)}<p style="margin:10px 0 0">Your answer: <b>${esc(showAns(q,r))}</b></p>${solution(q)}<button class="lnk" data-act="madd" data-k="${esc(r.k)}"${m&&m.open?' disabled style="color:var(--mut);text-decoration:none"':''}>${m&&m.open?'In the Mistake Book':'Add to the Mistake Book'}</button>`:`<p class="notice bad">This question is no longer on the site, so only your answer is shown: ${esc(showAns(null,r))}</p>`}</article>`}
@@ -272,15 +339,15 @@ function solCard(r,i,q){const c=r.st==='correct'?'var(--ok)':r.st==='wrong'?'var
 // ===== Mistake Book =====
 let mTab='open',mSub='';
 async function vMistakes(){nav('mistakes');document.title='Mistake Book · GATE CS 2027';
- const E=Object.entries(mist).filter(([k,m])=>m.open===(mTab==='open')),subs=[...new Set(E.map(([k,m])=>m.topic.slice(0,2)))].sort();if(mSub&&!subs.includes(mSub))mSub='';
+ const mist=mistakes(),E=Object.entries(mist).filter(([k,m])=>m.open===(mTab==='open')),subs=[...new Set(E.map(([k,m])=>m.topic.slice(0,2)))].sort();if(mSub&&!subs.includes(mSub))mSub='';
  const L=E.filter(([k,m])=>!mSub||m.topic.startsWith(mSub+'.')).sort((a,b)=>b[1].t-a[1].t),nO=openMist().length,nF=Object.keys(mist).length-nO;
- $('app').innerHTML=hero('mistakes','Mistake Book','Every wrong answer lands here. Answer it correctly once and it moves to Fixed.')+`<div class="wrap lift">${liveCard()}<div class="seg"><button class="${mTab==='open'?'on':''}" data-act="mtab" data-k="open">To re-attempt (${nO})</button><button class="${mTab==='fixed'?'on':''}" data-act="mtab" data-k="fixed">Fixed (${nF})</button></div>
+ $('app').innerHTML=hero('mistakes','Mistake Book','Every wrong answer lands here. Answer it correctly once and it moves to Fixed.')+`<div class="wrap lift">${liveCard()}<div class="seg"><button class="${mTab==='open'?'on':''}" data-act="mtab" data-k="open">To re-attempt (${nO})</button><button class="${mTab==='fixed'?'on':''}" data-act="mtab" data-k="fixed">Fixed (${nF})</button></div>${syncBox()}
  ${E.length?`<div class="row" style="margin:14px 0"><select id="msub" aria-label="Subject"><option value="">All subjects</option>${subs.map(s=>`<option value="${s}"${s===mSub?' selected':''}>${esc(subjOf(s)?.name||s)}</option>`).join('')}</select><button class="btn p" data-act="mprac">${ic('player-play')}Re-attempt ${pl(Math.min(L.length,30),'question')}</button></div><div id="ml">${loading('Loading questions…')}</div>`:
  `<div class="card empty"><span class="tile" style="--sc:var(--mist)">${ic('bookmark')}</span><h3>${mTab==='open'?'Nothing to re-attempt':'Nothing fixed yet'}</h3><p class="mut">${mTab==='open'?'Wrong answers from tests and mocks are saved here automatically.':'Questions you answer correctly on a re-attempt move here.'}</p></div>`}</div>`;
  if(!E.length)return;const my=routeN,{by,offline}=await loadKeys(L.map(x=>x[0])),e=$('ml');if(my!==routeN||!e)return;
  if(offline){e.innerHTML=`<p class="notice bad">${esc(offline.message)}</p>`;return}
  mList=L.map(x=>x[0]);
- e.innerHTML=L.map(([k,m],i)=>{const q=by[k];return `<article class="card"><div class="row" style="gap:6px;margin-bottom:8px"><span class="chip">${esc(m.type)}</span><span class="chip">${pl(m.marks,'mark')}</span><span class="chip" style="color:var(--bad)">Wrong ${pl(m.wrong,'time')}</span></div><p class="mut small" style="margin:0 0 8px">${esc(topicName(m.topic))}${q&&q.source?' · '+esc(q.source):''}</p>
+ e.innerHTML=L.map(([k,m],i)=>{const q=by[k];return `<article class="card"><div class="row" style="gap:6px;margin-bottom:8px"><span class="chip">${esc(m.type)}</span><span class="chip">${pl(m.marks,'mark')}</span><span class="chip" style="color:var(--bad)">${m.wrong?`Wrong ${pl(m.wrong,'time')}`:'Added by you'}</span></div><p class="mut small" style="margin:0 0 8px">${esc(topicName(m.topic))}${q&&q.source?' · '+esc(q.source):''}</p>
  ${q?`${MD(q.question,q.file)}<details><summary class="lnk" style="text-decoration:none">Show options and solution</summary>${optHtml(q,null)}${solution(q)}</details>`:'<p class="notice bad">This question is no longer on the site.</p>'}
  <label class="mut small" for="mn${i}" style="display:block;margin-top:10px">My note: what went wrong, and the right idea</label><textarea id="mn${i}" data-note="${esc(k)}">${esc(m.note||'')}</textarea>
  <div class="row"><button class="lnk" data-act="mfix" data-k="${esc(k)}">${m.open?'Move to Fixed':'Move back to re-attempt'}</button><button class="lnk" data-act="mdel" data-k="${esc(k)}" style="color:var(--bad)">Remove</button></div></article>`}).join('')}
@@ -294,27 +361,39 @@ function vProgress(){nav('progress');document.title='Progress · GATE CS 2027';
  const A=scored().sort((a,b)=>a.submittedAt-b.submittedAt),R=A.flatMap(a=>a.responses),c=R.filter(r=>r.st==='correct').length,w=R.filter(r=>r.st==='wrong').length,T=attempts.reduce((s,a)=>s+a.timeSec,0),mk=A.filter(a=>a.kind==='mock');
  const days={};attempts.forEach(a=>{const d=ymd(a.submittedAt);days[d]=(days[d]||0)+1});const last=Array.from({length:28},(_,i)=>{const d=new Date();d.setDate(d.getDate()-27+i);return ymd(d)});
  const weak=weakList(agg(R,r=>r.topic),3).slice(0,8),nT=SYL.reduce((s,x)=>s+x.topics.length,0),read=SYL.flatMap(s=>s.topics).filter(t=>{const p=pageOf('notes',t.code);return p&&isRead(p.path)}).length;
- $('app').innerHTML=hero('progress','Progress','Saved only in this browser. Export a file to back it up or move it.')+`<div class="wrap lift"><div class="stats">
+ $('app').innerHTML=hero('progress','Progress','The same on every device where you enter your PIN.')+`<div class="wrap lift"><div class="stats">
  ${[['Tests taken',A.length],['Accuracy',c+w?Math.round(c/(c+w)*100)+'%':'–'],['Questions answered',c+w],['Topics read',`${read}/${nT}`],['To re-attempt',openMist().length],['Test time',T<3600?Math.round(T/60)+' min':(T/3600).toFixed(1)+' h']].map(([l,v])=>`<div class="stat"><span class="mut small">${l}</span><b>${v}</b></div>`).join('')}</div>
- <div class="card"><h2>Back up or move progress</h2><p class="mut" style="margin:4px 0 12px">The file holds attempts, the Mistake Book with your notes, and reading status. Importing adds to what is already here.</p><div class="row"><button class="btn p" data-act="export">${ic('download')}Export</button><button class="btn" data-act="import">${ic('upload')}Import</button><input type="file" id="imp" accept=".json,application/json" hidden></div></div>
+ ${syncBox()}
  <div class="card"><h2>Weak topics</h2>${weak.length?weakHtml(weak):'<p class="mut" style="margin:6px 0 0">Topics below 60% accuracy appear here after at least 3 answered questions.</p>'}</div>
  <div class="card"><h2>Full mock scores</h2>${mk.length?`<div class="cols">${mk.slice(-30).map(a=>`<div title="${esc(a.title)}"><span class="num">${m2(Math.round(a.score))}</span><i style="height:${Math.round(Math.max(0,a.score/a.max)*100)}%"></i><span class="mut">${esc(a.title.replace('Full Mock ','M'))}</span></div>`).join('')}</div>`:'<p class="mut" style="margin:6px 0 0">Scores appear after the first full mock.</p>'}</div>
  <div class="card"><h2>Subject accuracy</h2>${bars(agg(R,r=>r.topic.slice(0,2)),k=>subjOf(k)?.name||k)}</div>
  <div class="card"><h2>Question type accuracy</h2>${bars(agg(R,r=>r.type),k=>k)}</div>
+ <div class="card"><h2>Every test</h2>${A.length?`<div class="scroll"><table class="tb"><tr><th>Test</th><th>Attempts</th><th>Best</th><th>Last</th><th>Average</th></tr>${[...new Set(A.map(a=>a.file))].reverse().map(f=>{const L=attOf(f),x=stats(L);return `<tr><td><a href="#/result/${encodeURIComponent(L[0].id)}">${esc(L[0].title)}</a><br><span class="mut small">out of ${L[0].max}</span></td><td>${x.n}</td><td>${m2(x.best)}</td><td>${m2(x.last)}</td><td>${m2(x.avg)}</td></tr>`}).join('')}</table></div>`:'<p class="mut" style="margin:6px 0 0">No attempts yet.</p>'}</div>
  <div class="card"><h2>Last 4 weeks</h2><p class="mut small" style="margin:2px 0 8px">Each square is a day. Darker means more tests.</p><div class="days">${last.map(d=>`<i class="${days[d]>1?'l2':days[d]?'l1':''}" title="${d}: ${pl(days[d]||0,'test')}"></i>`).join('')}</div></div>
- <div class="card"><h2>All attempts</h2>${attempts.slice().sort((a,b)=>b.submittedAt-a.submittedAt).slice(0,60).map(a=>`<div class="tl"><span>${esc(a.title)}<br><span class="mut small">${dshort(a.submittedAt)} · ${a.correct} correct · ${a.wrong} wrong · ${a.skipped} not answered · ${hms(a.timeSec)}</span></span><a class="btn s" href="#/result/${encodeURIComponent(a.id)}">${m2(a.score)} / ${a.max}</a></div>`).join('')||'<p class="mut" style="margin:6px 0 0">No attempts yet.</p>'}</div></div>`}
-function exportFile(){const b=new Blob([JSON.stringify({app:'gate-cs',version:1,exportedAt:new Date().toISOString(),attempts,mistakes:mist,pages})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gate-cs-progress-${ymd(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-// Import merges: attempts by id; mistakes and pages keep whichever copy changed last.
+ <div class="card"><h2>All attempts</h2>${attempts.slice().sort((a,b)=>b.submittedAt-a.submittedAt).slice(0,60).map(a=>`<div class="tl"><span>${esc(a.title)}${a.file&&a.no?` <span class="chip">Attempt ${a.no}</span>`:''}${pending.includes(a.id)?' <span class="chip" style="color:var(--bad)">Not saved yet</span>':''}<br><span class="mut small">${dshort(a.submittedAt)} · ${a.correct} correct · ${a.wrong} wrong · ${a.skipped} not answered · ${hms(a.timeSec)}</span></span><a class="btn s" href="#/result/${encodeURIComponent(a.id)}">${m2(a.score)} / ${a.max}</a></div>`).join('')||'<p class="mut" style="margin:6px 0 0">No attempts yet.</p>'}</div></div>`}
+// ===== Settings =====
+function vSettings(){nav('settings');document.title='Settings · GATE CS 2027';
+ $('app').innerHTML=hero('','Settings','Google Sheet connection and backup.')+`<div class="wrap lift"><div class="card" style="margin-top:0"><h2>Google Sheet</h2>${syncBox()}
+ ${!SHEET?'<p class="mut">Add the web app URL to <code>config.json</code>. The steps are in <code>SHEETS_SETUP.md</code>.</p>':pin()?`<p>The PIN is saved on this device.</p><div class="row"><button class="btn p" data-act="ping">Check connection</button><button class="btn" data-act="forget">Forget PIN on this device</button></div>`:
+ `<form id="pinf" autocomplete="off" style="max-width:360px"><label for="pinin"><b>PIN</b></label><p class="mut small" style="margin:2px 0 8px">The one you set in Apps Script. It is asked once on each device.</p><input id="pinin" type="password" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn p" type="submit">Save PIN</button></div></form>`}<div id="pout"></div></div>
+ <div class="card"><h2>Backup file</h2><p class="mut" style="margin:4px 0 12px">A copy of attempts, the Mistake Book and reading status. Importing adds what is missing here and sends it to the sheet.</p><div class="row"><button class="btn" data-act="export">${ic('download')}Export</button><button class="btn" data-act="import">${ic('upload')}Import</button><input type="file" id="imp" accept=".json,application/json" hidden></div></div></div>`}
+async function ping(p){const o=$('pout');o.innerHTML='<p class="mut">Checking…</p>';
+ try{const j=await sheetCall({action:'ping'},p);if(j.app!=='gate-cs')throw new Error('This web app is not the GATE script. Check the URL in config.json.');
+  if(p){LS.set('pin',p);syncErr=''}vSettings();$('pout').innerHTML=`<div class="notice">Connected to the sheet “${esc(j.sheet)}”.</div>`;sync()}
+ catch(e){if(!pin())vSettings();$('pout').innerHTML=`<div class="notice bad">${esc(e.message)}</div>`;$('pinin')?.focus()}}
+document.addEventListener('submit',e=>{if(e.target.id!=='pinf')return;e.preventDefault();const v=$('pinin').value.trim();if(v)ping(v);else $('pout').innerHTML='<div class="notice bad">Type the PIN first.</div>'});
+function exportFile(){const b=new Blob([JSON.stringify({app:'gate-cs',version:2,exportedAt:new Date().toISOString(),attempts,marks})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gate-cs-progress-${ymd(Date.now())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+// Import merges: attempts by id; marks keep whichever copy changed last.
 function importData(j){const num=x=>typeof x==='number'&&Number.isFinite(x),str=x=>typeof x==='string';
  if(!j||j.app!=='gate-cs'||!Array.isArray(j.attempts))throw new Error('This is not a progress file from this site.');
  const okR=r=>r&&str(r.k)&&r.k.includes('#')&&['correct','wrong','skipped'].includes(r.st)&&num(r.m3)&&num(r.marks)&&num(r.t)&&C.TYPES.includes(r.type)&&/^\d\d\.\d\d$/.test(r.topic);
  const okA=a=>a&&str(a.id)&&str(a.title)&&['topic','mock','mistakes'].includes(a.kind)&&(a.file===null||str(a.file))&&['submittedAt','startedAt','timeSec','score','max','correct','wrong','skipped'].every(k=>num(a[k]))&&Array.isArray(a.responses)&&a.responses.length&&a.responses.every(okR);
  const have=new Set(attempts.map(a=>a.id)),add=j.attempts.filter(a=>okA(a)&&!have.has(a.id));
- const A=[...attempts,...add],M={...mist},P={...pages};
- for(const [k,m] of Object.entries(j.mistakes||{}))if(k.includes('#')&&m&&num(m.t)&&num(m.wrong)&&num(m.marks)&&/^\d\d\.\d\d$/.test(m.topic)&&(!M[k]||m.t>M[k].t))M[k]={...m,open:!!m.open,note:str(m.note)?m.note:''};
- for(const [k,p] of Object.entries(j.pages||{}))if(k!=='_last'&&p&&num(p.t)&&(!P[k]||p.t>P[k].t))P[k]={read:!!p.read,revise:!!p.revise,t:p.t};
- if(!(LS.set('attempts',A)&&LS.set('mistakes',M)&&LS.set('pages',P))){LS.set('attempts',attempts);LS.set('mistakes',mist);LS.set('pages',pages);throw new Error('Not enough browser storage for this file. Nothing was changed.')}
- attempts=A;mist=M;pages=P;return add.length}
+ const ids=add.map(a=>a.id),M={...marks},D=[];
+ for(const [k,m] of Object.entries(j.marks||{}))if(m&&num(m.t)&&(!M[k]||m.t>M[k].t)){M[k]={read:!!m.read,revise:!!m.revise,mistake:['open','fixed','removed'].includes(m.mistake)?m.mistake:'',mt:num(m.mt)?m.mt:0,note:str(m.note)?m.note:'',t:m.t};D.push(k)}
+ const A=[...attempts,...add],P=[...pending,...ids],Y=[...new Set([...dirty,...D])];
+ if(!(LS.set('attempts',A)&&LS.set('marks',M)&&LS.set('pending',P)&&LS.set('dirty',Y))){LS.set('attempts',attempts);LS.set('marks',marks);LS.set('pending',pending);LS.set('dirty',dirty);throw new Error('Not enough browser storage for this file. Nothing was changed.')}
+ attempts=A;marks=M;pending=P;dirty=Y;sync();return add.length}
 
 // ===== Calculator =====
 const calc=new GateCalc.Calc();
@@ -346,7 +425,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'reload':location.reload();break;
   case 'tog':setOpen(k,!OPEN.has(k));drawList();document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});break;
   case 'toc':e.preventDefault();$('sec-'+k)?.scrollIntoView({behavior:'smooth'});break;
-  case 'pset':pages[curPage]={...pages[curPage],[k]:!pages[curPage]?.[k],t:Date.now()};LS.set('pages',pages);drawPageBtns();drawList();break;
+  case 'pset':setMark(curPage,{[k]:!marks[curPage]?.[k]});drawPageBtns();drawList();break;
   case 'begin':begin();break;
   case 'discard':sheet(`<h2>Discard this test?</h2><p>Your answers in <b>${esc(live.title)}</b> will be deleted. This cannot be undone.</p><div class="row"><button class="btn a" data-act="doDiscard">Discard</button><button class="btn" data-act="close">Keep it</button></div>`);break;
   case 'doDiscard':live=null;cur=null;LS.del('live');route();break;
@@ -365,26 +444,31 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'ck':calc.press(k);drawCalc();break;
   case 'rvf':{rvf=k;const y=scrollY;drawResult();scrollTo(0,y);break}
   case 'goq':e.preventDefault();if(rvf!=='all'){rvf='all';drawResult()}$('q-'+k)?.scrollIntoView({behavior:'smooth'});break;
-  case 'madd':{const r=rv.a.responses.find(x=>x.k===k),m=mist[k];mist[k]={...(m||{note:'',wrong:0,addedAt:Date.now()}),topic:r.topic,type:r.type,marks:r.marks,open:true,t:Date.now()};if(saveMist()){b.disabled=true;b.textContent='In the Mistake Book';b.style.cssText='color:var(--mut);text-decoration:none'}break}
+  case 'madd':{if(setMark(k,{mistake:'open',mt:Date.now()})){b.disabled=true;b.textContent='In the Mistake Book';b.style.cssText='color:var(--mut);text-decoration:none'}break}
   case 'mtab':mTab=k;vMistakes();break;
   case 'mprac':practise();break;
-  case 'mfix':mist[k]={...mist[k],open:!mist[k].open,t:Date.now()};saveMist();vMistakes();break;
+  case 'mfix':setMark(k,{mistake:mistakes()[k]?.open?'fixed':'open',mt:Date.now()});vMistakes();break;
   case 'mdel':sheet(`<h2>Remove this question?</h2><p>It leaves the Mistake Book, along with your note.</p><div class="row"><button class="btn a" data-act="doDel" data-k="${esc(k)}">Remove</button><button class="btn" data-act="close">Keep it</button></div>`);break;
-  case 'doDel':delete mist[k];saveMist();closeSheet();vMistakes();break;
+  case 'doDel':setMark(k,{mistake:'removed',mt:Date.now(),note:''});closeSheet();vMistakes();break;
+  case 'sync':b.disabled=true;await sync();if(syncErr)toast(syncErr);break;
+  case 'ping':ping();break;
+  case 'forget':LS.del('pin');vSettings();break;
   case 'export':exportFile();break;
   case 'import':$('imp').click();break;
  }});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='q'){Q[t.dataset.root]=t.value.trim().toLowerCase();drawList()}
  else if(t.id==='nat'){const v=setNat(t.value);if(v!==t.value)t.value=v}
- else if(t.dataset.note&&mist[t.dataset.note]){mist[t.dataset.note]={...mist[t.dataset.note],note:t.value,t:Date.now()};clearTimeout(saveMist.t);saveMist.t=setTimeout(saveMist,400)}});
+ else if(t.dataset.note)setMark(t.dataset.note,{note:t.value})});
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='msub'){mSub=t.value;vMistakes()}
- if(t.id==='imp'&&t.files[0]){let m;try{let j;try{j=JSON.parse(await t.files[0].text())}catch(x){throw new Error('This file could not be read.')}const n=importData(j);vProgress();m=`Import finished. ${pl(n,'new attempt')} added.`}catch(x){m=x.message;t.value=''}toast(m)}});
+ if(t.id==='imp'&&t.files[0]){let m;try{let j;try{j=JSON.parse(await t.files[0].text())}catch(x){throw new Error('This file could not be read.')}const n=importData(j);t.value='';m=`Import finished. ${pl(n,'new attempt')} added.`}catch(x){m=x.message;t.value=''}toast(m)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')return closeSheet();if(!taking()||$('ov').innerHTML||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&live.i<cur.t.qs.length-1)moveTo(live.i+1);else if(e.key==='ArrowLeft'&&live.i>0)moveTo(live.i-1)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(saveMist.t)saveMist();if(taking()){account();saveLive()}}else if(taking())live.enteredAt=Date.now()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(taking()){account();saveLive()}}else if(taking())live.enteredAt=Date.now()});
 {let was=wide(),t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(wide()!==was){was=wide();if(!taking()&&location.hash.startsWith('#/page/'))route()}},250)})}
 // Another tab of the site saved something: use the newer copy.
-addEventListener('storage',e=>{if(e.key==='gate_attempts')attempts=LS.get('attempts',[]);if(e.key==='gate_mistakes')mist=LS.get('mistakes',{});if(e.key==='gate_pages')pages=LS.get('pages',{});if(e.key==='gate_live'&&!taking())live=LS.get('live',null)});
-route();
+addEventListener('storage',e=>{const k=(e.key||'').slice(5);if(k==='attempts')attempts=LS.get(k,[]);if(k==='marks')marks=LS.get(k,{});if(k==='pending')pending=LS.get(k,[]);if(k==='dirty')dirty=LS.get(k,[]);if(k==='live'&&!taking())live=LS.get(k,null)});
+addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!taking()&&Date.now()-syncAt>60000)sync()});
+loadConfig().then(route).then(sync);
 }

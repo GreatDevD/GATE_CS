@@ -27,7 +27,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html index.json SYLLABUS.md .nojekyll assets notes quick tests _site/
+          cp -r index.html index.json config.json SYLLABUS.md .nojekyll assets notes quick tests _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
