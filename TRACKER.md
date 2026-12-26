@@ -95,19 +95,19 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 2 of 7 syllabus topics done.** Next: 03.03 Control Unit Design, PDF pages 33–35, 92–105 and 108–125.
+**Progress: 3 of 7 syllabus topics done.** Next: 03.07 Instruction Pipelining and Hazards, PDF pages 126–161.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | Instruction Set and Addressing Modes | 1–13, 25–32, 35–89 | 03.01 | yes | yes | yes | done |
 | 2 | ALU Design | 91–92, 104–108 | 03.02 | yes | yes | yes | done |
-| 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | – | – | – | next |
-| 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | todo |
+| 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | yes | yes | yes | done |
+| 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | next |
 | 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | todo |
 | 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | todo |
 | 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
 
-The page ranges of rows 3 to 7 come from the section headings. Confirm them when the topic is read.
+The page ranges of rows 4 to 7 come from the section headings. Confirm them when the topic is read.
 
 ### In the PDF but outside the 2027 syllabus
 
@@ -159,3 +159,22 @@ Corrections to the PDF:
 | 107 | Fig. 3.17: the MUX at ALU input P is wired to bus Q | It takes bus P; otherwise both ALU inputs would get the same operand |
 | 107 | Fig. 3.17: the MDR line to memory points only outward | It works in both directions, since MDR also receives data in a read |
 | 125 | Units must be "converted" in some organized way | Connected (as on p. 106) |
+
+### 03.03 record
+
+- Every page viewed as an image. Points in the checklist: 143. Covered: 143. All 13 questions on these pages (Q1 to Q10 and 3 PYQs) are answered in the notes.
+- Extra points added: sources of the next micro-address, opcode mapping, address formats, nanoprogramming, hardwired against microprogrammed table.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 33 | Outputs of 7 registers and the memory go to the bus | Six registers (AR, PC, DR, AC, IR, TR) and the memory, as the PDF's own figure on p. 34 shows |
+| 35 | INPR loads the bus and takes data from the bus | INPR takes data from the input device and passes it to AC through the adder and logic circuit |
+| 95 | The fetch micro-program has four micro-instructions | Four micro-operations in three micro-instructions |
+| 96 | Figs. 3.6 and 3.7: MBR and IR hold the same bits as MAR | MAR holds an address; MBR and IR hold the instruction read from it |
+| 98 | Fig. 3.9: the operand goes from MBR to IR | It goes to AC, as in the micro-program below the figure |
+| 113 | The hardwired CPU question is labelled GATE CS 2005 | GATE IT 2005 |
+| 114 | Fig. 3.21: the left block is labelled "Control Memory" | Sequencing logic |
+| 116 | Next-address field: log2(cache size) | log2(number of words in the control memory) |
+| 124 | Q10: 32 signals at once in horizontal format | 5 control bits give 5 signals; 32 is the number of codes in vertical format |

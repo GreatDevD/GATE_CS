@@ -1,0 +1,201 @@
+{
+  "title": "Control Unit Design",
+  "topic": "03.03",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Consider this sequence of micro-operations, performed after an instruction has been fetched into IR:\n\n```text\nMAR <- IR[address]\nMBR <- Memory\nMAR <- MBR\nMBR <- Memory\nAC  <- MBR\n```\n\nWhich operation does it perform?",
+      "options": [
+        "Loading AC with a direct-addressed operand",
+        "Loading AC with a memory-indirect operand",
+        "Loading AC with an immediate operand",
+        "Storing AC at a memory-indirect address"
+      ],
+      "answer": "B",
+      "solution": "The first memory read gives a value that is used as an **address** (MAR ← MBR). The second read gives the operand. That is memory-indirect addressing.\n\n- Direct mode would read memory once.\n- Immediate mode would take the operand from IR and not read memory at all.\n- Storing AC would move AC into MBR and write to memory.\n\n**Common mistake:** counting two memory reads as two operands. The first one only brings a pointer."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A control unit generates 180 control signals. Horizontal micro-programming uses one bit for each signal. Vertical micro-programming uses a single encoded field that selects one of the 180 signals. The number of control-field bits saved per micro-instruction by using the vertical format is ______.",
+      "answer": {
+        "min": 172,
+        "max": 172
+      },
+      "solution": "- Horizontal: 180 bits.\n- Vertical: $\\lceil \\log_2 180 \\rceil = 8$ bits, since $2^7 = 128 < 180 \\le 256$.\n\n$$180 - 8 = 172$$\n\n**Common mistake:** rounding $\\log_2 180 \\approx 7.49$ down to 7."
+    },
+    {
+      "no": 3,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about control units is/are correct?",
+      "options": [
+        "A hardwired control unit is faster than a microprogrammed one built with similar technology",
+        "It is easier to add a new instruction to a hardwired control unit than to a microprogrammed one",
+        "The control memory holds the machine instructions of the running program",
+        "Horizontal micro-instructions do not need a decoder for the control field"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- **A is correct.** The signals come directly from gates, with no memory access in each step.\n- **B is wrong.** Changing a hardwired unit means redesigning its logic. Changing a micro-program means changing the contents of a memory.\n- **C is wrong.** The control memory holds micro-instructions. Machine instructions and data are in main memory.\n- **D is correct.** The horizontal format has one bit per signal, so the bits drive the signals directly.\n\n**Common mistake:** confusing the control memory with main memory."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "The control signals of a processor are divided into five groups of mutually exclusive signals, with 5, 12, 3, 8 and 1 signals. Each group gets its own encoded field of the minimum length needed to give every signal in the group a different code; the group with one signal uses one bit. The total number of control-field bits is ______.",
+      "answer": {
+        "min": 13,
+        "max": 13
+      },
+      "solution": "| Signals | 5 | 12 | 3 | 8 | 1 |\n|---|:-:|:-:|:-:|:-:|:-:|\n| Bits | 3 | 4 | 2 | 3 | 1 |\n\n$$3 + 4 + 2 + 3 + 1 = 13$$\n\n**Common mistake:** adding all signals first. $\\lceil \\log_2 29 \\rceil = 5$ bits would allow only one signal at a time from all the groups together."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a microprogrammed control unit, what do the control address register (CAR) and the control data register (CDR) hold?",
+      "options": [
+        "CAR: address of the next machine instruction; CDR: the machine instruction being executed",
+        "CAR: address of an operand in main memory; CDR: the operand",
+        "CAR: address of a micro-instruction; CDR: the micro-instruction read from control memory",
+        "CAR: the micro-instruction being executed; CDR: address of the next micro-instruction"
+      ],
+      "answer": "C",
+      "solution": "CAR addresses the **control memory**, and CDR receives the **micro-instruction** read from it.\n\n- A describes PC and IR.\n- B describes MAR and MBR.\n- D exchanges the two registers.\n\n**Common mistake:** taking CAR and CDR for MAR and MBR. They play the same roles, but for the control memory."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A horizontal microprogrammed control unit has 80 control signals. Every one of the 90 machine instructions has its own routine of 6 micro-instructions, and all of them share one fetch routine of 4 micro-instructions. No other micro-instructions are stored. Each micro-instruction also has a next-address field that can point to any micro-instruction, and a field that selects one of 8 branch conditions.\n\nThe minimum length of a micro-instruction is ______ bits.",
+      "answer": {
+        "min": 93,
+        "max": 93
+      },
+      "solution": "- Micro-instructions: $90 \\times 6 + 4 = 544$. Address field: $\\lceil \\log_2 544 \\rceil = 10$ bits.\n- Condition field: $\\log_2 8 = 3$ bits.\n- Control field (horizontal): 80 bits.\n\n$$80 + 3 + 10 = 93$$\n\n**Common mistake:** multiplying the fetch routine by the number of instructions, or leaving out the address field (83)."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A hardwired control unit uses the signals P, Q, R and S for three instructions as follows:\n\n| | T1 | T2 | T3 | T4 |\n|---|---|---|---|---|\n| I1 | P, Q | R | P, S | Q |\n| I2 | P, R | P, Q | S | P |\n| I3 | P, S | Q | P, R | Q, R |\n\nWhich expression generates the signal P?",
+      "options": [
+        "$T_1 + T_2 I_2 + T_3 (I_1 + I_3)$",
+        "$T_1 + T_2 I_2 + T_3 (I_1 + I_2) + T_4 I_2$",
+        "$T_1 + T_2 I_2 + T_3 (I_1 + I_3) + T_4 I_3$",
+        "$T_1 + T_2 I_2 + T_3 (I_1 + I_3) + T_4 I_2$"
+      ],
+      "answer": "D",
+      "solution": "Find every cell that contains P:\n\n- T1: I1, I2 and I3, so all instructions. The term is $T_1$.\n- T2: I2.\n- T3: I1 and I3.\n- T4: I2.\n\n$$P = T_1 + T_2 I_2 + T_3 (I_1 + I_3) + T_4 I_2$$\n\nA leaves out T4. B uses I1 and I2 in T3. C uses I3 in T4, where P is absent.\n\n**Common mistake:** stopping after the first few columns. Check every cell of the table."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A control memory has 2048 micro-instructions with a horizontal control field of 64 bits. The 64 signals are divided into mutually exclusive groups of 16, 16, 8 and 24 signals. The control field is replaced by one encoded field per group, each of the minimum length that gives every signal in the group a different code. The other fields do not change.\n\nThe control memory saved is ______ KB. (1 KB = 1024 bytes)",
+      "answer": {
+        "min": 12,
+        "max": 12
+      },
+      "solution": "- Encoded control field: $4 + 4 + 3 + 5 = 16$ bits.\n- Saving per word: $64 - 16 = 48$ bits $= 6$ bytes.\n\n$$2048 \\times 6 = 12288 \\text{ bytes} = 12 \\text{ KB}$$\n\n**Common mistake:** using $\\log_2 24 \\approx 4$. Four bits give only 16 codes, so 24 signals need 5."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "SP points to the last item pushed on a stack that grows towards lower addresses. A CPU performs these micro-operations:\n\n```text\nt1:  MAR <- SP\nt2:  MBR <- Memory ;  SP <- SP + 1\nt3:  PC  <- MBR\n```\n\nWhich operation can this sequence perform?",
+      "options": [
+        "Return from a subroutine",
+        "Call of a subroutine",
+        "Fetch of the next instruction",
+        "Start of interrupt service"
+      ],
+      "answer": "A",
+      "solution": "The word at the top of the stack is read and placed in **PC**, and SP moves up by one. A return address is being popped, which is a return from a subroutine.\n\n- A call does the reverse: it pushes PC (PC → MBR → Memory) and decreases SP.\n- An instruction fetch uses PC as the address and ends in IR.\n- An interrupt start saves PC in memory and loads the routine address into PC.\n\n**Common mistake:** choosing an interrupt whenever PC and memory both appear. Check the direction: here PC is *loaded* from memory."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A microprogrammed control unit has a control memory of 2K words of 32 bits. Every micro-instruction has a field that selects one of 13 branch conditions, a next-address field that can point to any word, and a control field that uses all the remaining bits. (2K = 2048)\n\nWhich of the following statements is/are correct?",
+      "options": [
+        "With a horizontal control field, at most 17 control signals can be active in one micro-instruction",
+        "With one fully encoded control field, up to $2^{17}$ different signals can be named, but only one is active at a time",
+        "With a horizontal control field, up to $2^{17}$ control signals can be active in one micro-instruction",
+        "If the control memory is doubled to 4K words and the word stays 32 bits, the control field has 16 bits"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "Address: $\\log_2 2048 = 11$ bits. Condition: $\\lceil \\log_2 13 \\rceil = 4$ bits. Control field: $32 - 11 - 4 = 17$ bits.\n\n- **A is correct.** In horizontal format, 17 bits are 17 signals, and all can be active together.\n- **B is correct.** 17 bits give $2^{17}$ codes, and one encoded field activates one signal at a time.\n- **C is wrong.** $2^{17}$ is the number of codes, not the number of signals active together.\n- **D is correct.** 4K words need 12 address bits, which leaves $32 - 12 - 4 = 16$ bits.\n\n**Common mistake:** mixing the two formats: $n$ bits mean $n$ signals in horizontal and up to $2^n$ codes in vertical."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Three control units with the same function are built in similar technology: hardwired (H), horizontal microprogrammed (Z) and vertical microprogrammed (V). What is their order from the fastest to the slowest?",
+      "options": [
+        "Z, H, V",
+        "H, Z, V",
+        "H, V, Z",
+        "V, Z, H"
+      ],
+      "answer": "B",
+      "solution": "- H needs only gate delays.\n- Z must read the control memory in every step.\n- V must read the control memory **and** decode the control field. It may also need more micro-instructions, because fewer signals can be active together.\n\nSo the order is H, Z, V.\n\n**Common mistake:** thinking that a shorter word makes vertical control faster. The short word saves memory, but the decoder adds delay."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "In a microprogrammed CPU, every instruction starts with a common fetch routine of 3 micro-instructions. The execution routines are:\n\n| Instruction class | Share of executed instructions | Micro-instructions |\n|---|:-:|:-:|\n| Register | 50% | 2 |\n| Memory | 30% | 5 |\n| Branch | 20% | 4 |\n\nOne micro-instruction takes 15 ns. The average time to execute an instruction is ______ ns. (Round off to one decimal place.)",
+      "answer": {
+        "min": 94.5,
+        "max": 94.5
+      },
+      "solution": "Average number of micro-instructions:\n\n$$3 + 0.5(2) + 0.3(5) + 0.2(4) = 3 + 1.0 + 1.5 + 0.8 = 6.3$$\n\n$$6.3 \\times 15 = 94.5 \\text{ ns}$$\n\n**Common mistake:** leaving out the fetch routine, which gives 49.5 ns. Every instruction runs it."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A microprogrammed control unit multiplies the 8-bit unsigned numbers in M and Q with the micro-program below. Each line is one micro-instruction and takes one clock cycle. A micro-instruction with a branch performs its operation and its branch in the same cycle.\n\n```text\n0:  A <- 0, C <- 0, COUNT <- 8\n1:  if Q0 = 0 go to 3\n2:  C,A <- A + M\n3:  shift C,A,Q right by 1;  COUNT <- COUNT - 1\n4:  if COUNT != 0 go to 1\n5:  go to FETCH\n```\n\nIf Q initially contains `1011 0101`, the number of clock cycles taken by this micro-program is ______.",
+      "answer": {
+        "min": 31,
+        "max": 31
+      },
+      "solution": "- Line 0 runs once: 1 cycle.\n- Lines 1, 3 and 4 run once for each of the 8 bits: $8 \\times 3 = 24$ cycles.\n- Line 2 runs only when the tested bit is 1. `1011 0101` has five 1s: 5 cycles.\n- Line 5 runs once: 1 cycle.\n\n$$1 + 24 + 5 + 1 = 31$$\n\n**Common mistake:** charging the addition for every bit, which gives 34 cycles."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A control memory holds 4096 horizontal micro-instructions of 120 bits each. Only 200 different bit patterns occur among them. The memory is replaced by two levels:\n\n- a first memory that stores, for each of the 4096 micro-instructions, only the number of its pattern, using the minimum number of bits;\n- a second memory that stores each of the 200 different patterns once.\n\nThe total storage falls by ______ percent. (Round off to one decimal place.)",
+      "answer": {
+        "min": 88.4,
+        "max": 88.5
+      },
+      "solution": "- Original: $4096 \\times 120 = 491520$ bits.\n- First memory: $\\lceil \\log_2 200 \\rceil = 8$ bits per entry, $4096 \\times 8 = 32768$ bits.\n- Second memory: $200 \\times 120 = 24000$ bits.\n- New total: $56768$ bits.\n\n$$\\frac{491520 - 56768}{491520} \\times 100 \\approx 88.45\\%$$\n\nThis two-level scheme is called nanoprogramming. Its price is a second memory access for every micro-instruction.\n\n**Common mistake:** forgetting the second memory (93.3%) or the first one (95.1%)."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A control unit has eight control signals, a to h. The micro-instructions activate only these sets of signals:\n\n| Micro-instruction | Active signals |\n|:-:|---|\n| m1 | a, b, c |\n| m2 | a, d, e |\n| m3 | b, f |\n| m4 | d, g, h |\n| m5 | c, e, h |\n\nThe signals are to be divided into groups so that no two signals in the same group are ever active in the same micro-instruction. Each group of $k$ signals gets an encoded field of $\\lceil \\log_2 (k + 1) \\rceil$ bits, because one code must mean \"no signal\". The minimum total number of control-field bits is ______.",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "Signals that appear in the same row cannot share a group.\n\nSince a, b and c are all active in m1, at least **three** groups are needed. A field of 1, 2 or 3 bits can hold 1, 3 or 7 signals.\n\n**Can 5 bits be enough?** The possible splits are:\n\n- $1 + 2 + 2$ bits: at most $1 + 3 + 3 = 7$ signals, but there are 8.\n- $1 + 1 + 1 + 2$ and $1+1+1+1+1$ bits: at most 6 signals.\n- $1 + 1 + 3$ bits: the 3-bit group would need at least 6 signals. That is impossible: at most one of a, b, c and at most one of d, g, h can be in it, which leaves at most $1 + 1 + 2 = 4$ signals.\n\n**6 bits are enough**, with three 2-bit fields:\n\n- {a, h}, {b, e, g}, {c, d, f}\n\nNo row contains two signals of the same group. So the minimum is 6.\n\n**Common mistake:** using $\\lceil \\log_2 k \\rceil$. A group of 2 would then get 1 bit, with no code left for \"no signal\"."
+    }
+  ]
+}
