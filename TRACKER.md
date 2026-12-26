@@ -61,3 +61,53 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 56 | NOT switch circuit has no series resistor | A resistor is needed, or the closed switch shorts the battery |
 | 58 | Gate P' + Q is universal | True only if the constant 0 is available |
 | 60 | Q13: the input edge is labelled t1 | It should be t0 |
+
+## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
+
+**Progress: 1 of 7 syllabus topics done.** Next: 03.02 ALU Design, PDF pages 91–92 and 106–108.
+
+| PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
+|:-:|---|---|:-:|:-:|:-:|:-:|---|
+| 1 | Instruction Set and Addressing Modes | 10–13, 25–32, 37–89 | 03.01 | yes | yes | yes | done |
+| 2 | ALU Design | 91–92, 106–108 | 03.02 | – | – | – | next (thin in the PDF, see below) |
+| 3 | Control Unit Design | 33–35, 92–125 | 03.03 | – | – | – | todo |
+| 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | – | – | – | todo |
+| 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | todo |
+| 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | todo |
+| 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
+
+The page ranges of rows 2 to 7 come from the section headings. Confirm them when the topic is read.
+
+### Skipped: not in the 2027 syllabus
+
+| PDF pages | Content |
+|---|---|
+| 1–10 | Architecture vs organisation, Von Neumann and Harvard, Flynn's classification, SMP |
+| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing (secondary storage was removed from COA) |
+
+### Syllabus points missing from the PDF
+
+- **03.02 ALU Design:** only the role of the ALU and its bus connections are covered. The design of the unit itself (adder, subtractor, logic and shift stages) is absent, so it must be added under "Extra (not in PDF)".
+- No other 03.xx topic is missing.
+
+### 03.01 record
+
+- Points in the checklist: 62. Covered: 61. Skipped: 1 (default storage class of C variables, p. 46; it belongs to 04.01 Programming in C).
+- CPU time, CPI, MIPS and Amdahl's law (pp. 70–80) are not named in the syllabus. They are kept in 03.01 as supporting material because pipelining and memory performance use them.
+- Extra points added: stack code from postfix, reach of a branch offset, struct member access.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 28 | Q15: content written big endian and read little endian is always different | It is the same if the byte sequence is a palindrome, so "may be the same or different" |
+| 50 | `char a[10]`, then reads `a[10]` | Valid indexes are 0 to 9 |
+| 51 | Post-increment example ends with r1 = a[1] | r1 = a[0]; r0 then points to a[1] |
+| 51 | Fig. 2.25 is captioned post-increment | Post-decrement |
+| 60 | Position-independent code is best supported by base register mode | PC-relative mode |
+| 61 | The value 400 is stored in an 8-bit address field | 8 bits hold at most 255; the method is unaffected |
+| 66 | Q12 heading gives 20 | −20, as in its own working |
+| 73–74 | Amdahl's F is a fraction of instructions | A fraction of execution time; equal only if all instructions take the same time. Q17 rounds to 1.154, not 1.153 |
+| 77–78 | Q20 rounds the clock to 0.22 ns: 0.9821 ns, 1018 MIPS, 1374.94 ns | 0.992 ns, 1008 MIPS, 1388.9 ns |
+| 79–80 | Q22: program time 1.24 ns | 1.24 ns is the average for one instruction; the program takes 335000 × 0.5 ns = 167.5 µs |
+| 84 | CMP stores its result in the accumulator | CMP only sets flags |

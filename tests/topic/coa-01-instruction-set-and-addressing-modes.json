@@ -1,0 +1,210 @@
+{
+  "title": "Instruction Set and Addressing Modes",
+  "topic": "03.01",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Match each use with the most suitable addressing mode.\n\n| Use | Addressing mode |\n|---|---|\n| P. Reading `*ptr` in C | 1. Immediate |\n| Q. The constant in `x = 25` | 2. PC-relative |\n| R. Reading `a[i]` for an arbitrary `i` | 3. Indirect |\n| S. A loop branch in code that must run at any load address | 4. Indexed |",
+      "options": [
+        "P-1, Q-3, R-4, S-2",
+        "P-4, Q-1, R-3, S-2",
+        "P-3, Q-1, R-4, S-2",
+        "P-3, Q-2, R-4, S-1"
+      ],
+      "answer": "C",
+      "solution": "- `*ptr`: the variable holds the address of the data, so **indirect** (P-3).\n- The constant 25 is stored in the instruction itself, so **immediate** (Q-1).\n- `a[i]` needs base + index, so **indexed** (R-4).\n- The distance from the branch to its target does not change when the code moves, so **PC-relative** (S-2).\n\nA gives the constant an indirect mode, B makes the pointer indexed and the array indirect, and D gives the relocatable branch an immediate mode.\n\n**Common mistake:** choosing indexed mode for a pointer. A pointer variable already holds the full address; no index is added."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A processor has 200 distinct instructions and 40 general-purpose registers. Its main memory is 256 MB and is **word addressable** with 32-bit words ($1\\text{ MB} = 2^{20}$ bytes). A one-word instruction holds an opcode, one register operand and one direct memory operand. The minimum number of bits needed for this instruction is ______.",
+      "answer": {
+        "min": 40,
+        "max": 40
+      },
+      "solution": "Take the ceiling for each field separately.\n\n- Opcode: $\\lceil \\log_2 200 \\rceil = 8$ bits\n- Register: $\\lceil \\log_2 40 \\rceil = 6$ bits\n- Memory: $2^{28}$ bytes $/\\,2^2$ bytes per word $= 2^{26}$ words, so 26 bits\n\n$$8 + 6 + 26 = 40$$\n\n**Common mistake:** using 28 address bits, which would be right only for byte-addressable memory. That gives 42."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A processor runs at 2.5 GHz. In a program, 50% of the executed instructions take 1 clock cycle, 20% take 4 cycles, 20% take 2 cycles and 10% take 3 cycles. The MIPS rating of the processor for this program is ______.",
+      "answer": {
+        "min": 1250,
+        "max": 1250
+      },
+      "solution": "$$CPI = 0.5(1) + 0.2(4) + 0.2(2) + 0.1(3) = 2.0$$\n\n$$\\text{MIPS} = \\frac{f}{CPI \\times 10^6} = \\frac{2.5 \\times 10^9}{2.0 \\times 10^6} = 1250$$\n\n**Common mistake:** taking the plain average $(1+4+2+3)/4 = 2.5$, which ignores how often each type occurs and gives 1000."
+    },
+    {
+      "no": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A **little-endian**, byte-addressable machine stores the 32-bit value `0x4A6F9C21` at address `0x1000`. It then loads a 16-bit value from address `0x1002`. What value is loaded?",
+      "options": [
+        "`0x6F4A`",
+        "`0x4A6F`",
+        "`0x9C21`",
+        "`0x219C`"
+      ],
+      "answer": "B",
+      "solution": "Little endian puts the least significant byte at the lowest address:\n\n| Address | 1000 | 1001 | 1002 | 1003 |\n|---|:-:|:-:|:-:|:-:|\n| Byte | 21 | 9C | 6F | 4A |\n\nThe 16-bit load reads `6F` (least significant) and `4A` (most significant), so the value is `0x4A6F`.\n\n- `0x6F4A` forgets that the load is little endian too.\n- `0x9C21` is the value at address `0x1000`.\n- `0x219C` is what a big-endian load from `0x1000` would return.\n\n**Common mistake:** laying out the bytes correctly and then reading them back in big-endian order."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about a load-store (RISC) processor is/are correct?",
+      "options": [
+        "Only load and store instructions access data memory",
+        "A fixed instruction length makes instruction fetch and decode simpler",
+        "With 8 global registers and 8 circularly overlapped windows, each having 6 IN, 10 local and 6 OUT registers, the processor has 136 registers in total",
+        "It needs a microprogrammed control unit because its instructions are simple"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solution": "- **A is correct.** This is the definition of a load-store machine; ALU instructions use registers only.\n- **B is correct.** With a fixed length, the next instruction's address and the field positions are known before decoding.\n- **C is correct.** Each common group is shared by two neighbouring windows, so count it once: $g + w(l + c) = 8 + 8(10 + 6) = 136$.\n- **D is wrong.** A small set of simple instructions suits a **hardwired** control unit. Microprogrammed control is typical of CISC.\n\n**Common mistake:** counting both IN and OUT for every window in C, which gives $8 + 8 \\times 22 = 184$."
+    },
+    {
+      "no": 6,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Five instructions are stored one after another in **byte-addressable** memory, starting at address 1000:\n\n| Instruction | Length (bytes) |\n|---|:-:|\n| I1 | 4 |\n| I2 | 2 |\n| I3 | 6 |\n| I4 | 4 |\n| I5: branch to I2 | 4 |\n\nI5 uses PC-relative addressing, with the offset counted in bytes. The PC holds the address of the next sequential instruction when the target is computed. What offset is stored in I5?",
+      "options": [
+        "$-16$",
+        "$-12$",
+        "$-20$",
+        "$+16$"
+      ],
+      "answer": "A",
+      "solution": "Starting addresses: I1 = 1000, I2 = 1004, I3 = 1006, I4 = 1012, I5 = 1016. After I5 is fetched, PC = 1020.\n\n$$\\text{offset} = 1004 - 1020 = -16$$\n\n- $-12$ uses the address of I5 itself (1016) as the PC.\n- $-20$ branches to I1 (1000) instead of I2.\n- $+16$ has the wrong sign; the branch goes backwards.\n\n**Common mistake:** subtracting from the branch's own address. The PC has already moved past the branch."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Memory is **word addressable**. A two-word instruction is stored at addresses 300 and 301. The first word has the opcode and mode, and the second word (the address field) contains 450. Register R1 contains 120. Some memory contents are $M[120] = 600$, $M[450] = 700$, $M[570] = 880$ and $M[700] = 910$.\n\nWhat are the **effective addresses** in direct, memory indirect, PC-relative and indexed (index register R1) modes, in that order? The PC holds the address of the next instruction during execution.",
+      "options": [
+        "450, 700, 750, 570",
+        "450, 880, 752, 570",
+        "700, 910, 752, 600",
+        "450, 700, 752, 570"
+      ],
+      "answer": "D",
+      "solution": "After both words are fetched, PC = 302.\n\n| Mode | Effective address |\n|---|---|\n| Direct | 450 |\n| Memory indirect | $M[450] = 700$ |\n| PC-relative | $302 + 450 = 752$ |\n| Indexed | $450 + 120 = 570$ |\n\nA uses PC = 300. B gives 880 for the indirect mode, but 880 is $M[570]$. C gives the *operand* for direct mode (700) and the *operand* for register indirect mode (600) in place of the indexed address.\n\n**Common mistake:** confusing the effective address with the operand. In direct mode the EA is 450 and the operand is 700."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A machine has fixed 16-bit instructions and 16 registers. An operand is always a register. Using an expanding opcode, the instruction set must include\n\n- 14 three-address instructions,\n- 28 two-address instructions, and\n- 16 zero-address instructions.\n\nThe maximum number of one-address instructions that can also be supported is ______.",
+      "answer": {
+        "min": 63,
+        "max": 63
+      },
+      "solution": "Each register field needs 4 bits. Work from the most operand bits to the fewest.\n\n| Type | Prefixes available | Used | Free |\n|---|---|:-:|:-:|\n| 3-address (4-bit opcode) | $2^4 = 16$ | 14 | 2 |\n| 2-address (8-bit opcode) | $2 \\times 16 = 32$ | 28 | 4 |\n| 1-address (12-bit opcode) | $4 \\times 16 = 64$ | $x$ | $64 - x$ |\n| 0-address (16-bit opcode) | $(64 - x) \\times 16$ | 16 | |\n\nWe need $(64 - x) \\times 16 \\ge 16$, so $x \\le 63$.\n\nCheck by counting patterns: $14 \\cdot 2^{12} + 28 \\cdot 2^8 + 63 \\cdot 2^4 + 16 = 65536 = 2^{16}$.\n\n**Common mistake:** answering 64. That leaves no prefix for the zero-address instructions."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Consider the instruction\n\n`ADD @500, (R2)+`\n\nwhich performs $M[M[500]] \\leftarrow M[M[500]] + M[R2]$ and then increments R2. The instruction is two words long, and memory delivers one word per reference. All operands and pointers are one word. The effective address of the destination is computed once and reused for the write.\n\nHow many memory references are made in fetching and executing this instruction?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": "C",
+      "solution": "| Step | References |\n|---|:-:|\n| Fetch the two instruction words | 2 |\n| Read the pointer $M[500]$ | 1 |\n| Read the destination operand | 1 |\n| Read the source operand $M[R2]$ | 1 |\n| Write the result | 1 |\n| **Total** | **6** |\n\nIncrementing R2 is a register operation and needs no memory reference.\n\n- 4 leaves out the instruction fetch.\n- 5 counts only one fetch reference for the two-word instruction.\n- 7 reads the pointer again for the write, which the question rules out.\n\n**Common mistake:** counting only operand references and forgetting the words of the instruction itself."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about addressing modes is/are correct?",
+      "options": [
+        "A PC-relative branch works without change if the whole program is loaded at a different address",
+        "After the instruction is fetched, memory indirect mode needs exactly one memory reference to obtain the operand",
+        "In immediate mode with a $k$-bit field, the largest unsigned constant is $2^k - 1$",
+        "In indexed mode, reading `a[i]` requires reading the elements `a[0]` to `a[i-1]` first"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A is correct.** The branch and its target move by the same amount, so the stored offset stays valid.\n- **B is wrong.** Memory indirect needs **two** references: one for the address and one for the operand. Register indirect needs only one.\n- **C is correct.** The constant sits in the field, so $k$ bits give $0$ to $2^k - 1$.\n- **D is wrong.** The hardware computes base + scaled index, so `a[i]` is one access at a computed address. The earlier elements are not read. Stepping element by element describes auto-indexed access.\n\n**Common mistake:** treating register indirect and memory indirect as equally expensive."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "An 8-bit register R contains `1011 0110` and the carry flag CY is 1. These instructions are executed in order, each shifting or rotating by one position:\n\n```text\nRCR R      ; rotate right through carry\nSAR R      ; arithmetic shift right, the bit shifted out goes to CY\nINC R      ; does not affect CY\n```\n\nWhat are the final contents of R (in hexadecimal) and CY?",
+      "options": [
+        "R = `EE`, CY = 0",
+        "R = `EE`, CY = 1",
+        "R = `6E`, CY = 1",
+        "R = `2E`, CY = 1"
+      ],
+      "answer": "B",
+      "solution": "| Step | R | CY |\n|---|---|:-:|\n| Start | `1011 0110` | 1 |\n| RCR: old CY enters the MSB, LSB 0 goes to CY | `1101 1011` | 0 |\n| SAR: the MSB is copied, LSB 1 goes to CY | `1110 1101` | 1 |\n| INC | `1110 1110` | 1 |\n\nR = `EE`, CY = 1.\n\n- A lets INC clear the carry.\n- C uses a logical shift right in place of SAR: `0110 1101` + 1 = `6E`.\n- D uses a plain rotate (ROR) first: `0101 1011`, then `0010 1101`, then `2E`.\n\n**Common mistake:** putting the LSB, not the old carry, into the MSB during RCR."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A program spends 60% of its execution time in floating-point instructions. Only the floating-point unit is improved. For the whole program to run exactly 2 times faster, the floating-point instructions must become ______ times faster.",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "Amdahl's law with $F = 0.6$:\n\n$$\\frac{1}{0.4 + \\frac{0.6}{S}} = 2 \\;\\Rightarrow\\; 0.4 + \\frac{0.6}{S} = 0.5 \\;\\Rightarrow\\; S = \\frac{0.6}{0.1} = 6$$\n\nThe best possible overall speedup is $1/0.4 = 2.5$, so a target of 2 is reachable.\n\n**Common mistake:** answering $2/0.6 \\approx 3.33$ by scaling in proportion. The 40% that is not improved still takes its full time."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A load-store processor runs a program with this mix:\n\n| Type | Share of instructions | CPI |\n|---|:-:|:-:|\n| ALU | 45% | 1 |\n| Load | 25% | 5 |\n| Store | 10% | 4 |\n| Branch | 20% | 3 |\n\nDesigners add a register-memory ALU instruction with CPI 4. Each new instruction replaces one load and one ALU instruction. It is used for 40% of the original ALU instructions. The change makes the clock cycle time 10% longer. Nothing else changes.\n\nThe speedup of the new design over the old one is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 1.04,
+        "max": 1.06
+      },
+      "solution": "Work per 100 original instructions.\n\n**Old cycles:** $45(1) + 25(5) + 10(4) + 20(3) = 270$\n\n**New design:** $0.4 \\times 45 = 18$ load + ALU pairs are replaced.\n\n| Type | Count | CPI | Cycles |\n|---|:-:|:-:|:-:|\n| ALU | $45 - 18 = 27$ | 1 | 27 |\n| Load | $25 - 18 = 7$ | 5 | 35 |\n| Register-memory | 18 | 4 | 72 |\n| Store | 10 | 4 | 40 |\n| Branch | 20 | 3 | 60 |\n| **Total** | **82** | | **234** |\n\nWith clock period $t$ before and $1.1t$ after:\n\n$$\\text{Speedup} = \\frac{270\\,t}{234 \\times 1.1\\,t} = \\frac{270}{257.4} \\approx 1.05$$\n\n**Common mistake:** comparing average CPI alone. The new CPI is $234/82 \\approx 2.85$, higher than the old 2.70, yet the program is faster because it executes fewer instructions. Always compare $IC \\times CPI \\times t$."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The statement $X = (A + B) \\times (C - D)$ is compiled for three machines. All variables are in memory. Opcodes are 8 bits, memory addresses are 16 bits and register numbers are 4 bits. Instructions have no other fields and are packed without padding.\n\n- **Stack machine:** PUSH and POP with a memory address; ADD, SUB, MUL with no address. The operand stack is held in CPU registers.\n- **Accumulator machine:** LOAD, STORE, ADD, SUB, MUL, each with one memory address. One temporary memory location T may be used.\n- **Load-store machine:** LOAD and STORE with one register and one memory address; ADD, SUB, MUL with three registers.\n\nEach program uses the fewest possible instructions, with no algebraic rewriting. Which of the following statements is/are correct?",
+      "options": [
+        "The load-store program has the smallest code size",
+        "The stack program is 144 bits long",
+        "The stack program makes fewer data memory references than the load-store program",
+        "The accumulator program is 168 bits long and makes 7 data memory references"
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "solution": "| Stack | Accumulator | Load-store |\n|---|---|---|\n| `PUSH A` | `LOAD C` | `LOAD R1, A` |\n| `PUSH B` | `SUB D` | `LOAD R2, B` |\n| `ADD` | `STORE T` | `LOAD R3, C` |\n| `PUSH C` | `LOAD A` | `LOAD R4, D` |\n| `PUSH D` | `ADD B` | `ADD R1, R1, R2` |\n| `SUB` | `MUL T` | `SUB R3, R3, R4` |\n| `MUL` | `STORE X` | `MUL R1, R1, R3` |\n| `POP X` | | `STORE X, R1` |\n\n| Machine | Code size (bits) | Data memory references |\n|---|---|:-:|\n| Stack | $5 \\times 24 + 3 \\times 8 = 144$ | 5 |\n| Accumulator | $7 \\times 24 = 168$ | 7 |\n| Load-store | $5 \\times 28 + 3 \\times 20 = 200$ | 5 |\n\n- **A is wrong.** The load-store program is the longest, 200 bits.\n- **B is correct.** 144 bits.\n- **C is wrong.** Both make 5 data references.\n- **D is correct.** 168 bits, and each of its 7 instructions refers to memory once.\n\n**Common mistake:** forgetting that PUSH and POP carry a memory address even on a \"0-address\" machine."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Memory is word addressable and initially contains:\n\n| Address | 100 | 101 | 102 | 103 | 104 | 105 | 106 |\n|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|\n| Content | 3 | 5 | 7 | 2 | 4 | 6 | 9 |\n\nThe following program is executed:\n\n```text\n      MOV  R1, #100\n      MOV  R2, #5\n      MOV  R0, #0\nL:    ADD  R0, (R1)+      ; R0 <- R0 + M[R1], then R1 <- R1 + 1\n      MOV  1(R1), R0      ; M[R1 + 1] <- R0\n      DEC  R2             ; sets the zero flag when R2 becomes 0\n      BNZ  L              ; branch to L if the zero flag is not set\n      HALT\n```\n\nThe value in R0 when the program halts is ______.",
+      "answer": {
+        "min": 30,
+        "max": 30
+      },
+      "solution": "In each pass the store uses the **already incremented** R1, so it writes two locations beyond the word just read. Later passes read these changed values.\n\n| Pass | Address read | Value read | R0 | R1 after | Store |\n|:-:|:-:|:-:|:-:|:-:|---|\n| 1 | 100 | 3 | 3 | 101 | $M[102] = 3$ |\n| 2 | 101 | 5 | 8 | 102 | $M[103] = 8$ |\n| 3 | 102 | 3 (changed) | 11 | 103 | $M[104] = 11$ |\n| 4 | 103 | 8 (changed) | 19 | 104 | $M[105] = 19$ |\n| 5 | 104 | 11 (changed) | 30 | 105 | $M[106] = 30$ |\n\nR0 = 30.\n\n**Common mistake:** adding the original contents, $3 + 5 + 7 + 2 + 4 = 21$, and missing that the store overwrites words that are read later."
+    }
+  ]
+}
