@@ -1,0 +1,204 @@
+{
+  "title": "IO Interface",
+  "topic": "03.06",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A processor uses isolated (I/O mapped) I/O. The address 0x40 is placed on the common address bus. How do the memory and the I/O interface know which of them must respond?",
+      "options": [
+        "From the value of the address",
+        "From separate memory and I/O control signals",
+        "From separate address buses",
+        "From an interrupt sent by the device"
+      ],
+      "answer": "B",
+      "solution": "In isolated I/O the address bus is shared and the same address can exist in memory and in I/O. Separate control signals (memory read/write, I/O read/write) select one of them.\n\n- A describes memory mapped I/O.\n- C needs two buses, but the question says the bus is common.\n- D: interrupts ask for service; they do not select an address space.\n\n**Common mistake:** choosing the address. The address decides only in memory mapped I/O."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A device sends an interrupt while the CPU is in the middle of an instruction. Which of the following happens FIRST?",
+      "options": [
+        "The PSW and PC are pushed on the stack",
+        "The PC is loaded with the address of the ISR",
+        "The current instruction is completed",
+        "The saved PSW and PC are restored"
+      ],
+      "answer": "C",
+      "solution": "The CPU checks for interrupts at the end of the instruction cycle. So the current instruction is completed first. Then PSW and PC are saved, the ISR address is loaded, and the ISR runs.\n\n- A comes after the instruction is complete.\n- B comes after the status is saved.\n- D is the last step.\n\n**Common mistake:** thinking that the PC is saved immediately. The CPU does not stop inside an instruction for a device interrupt."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "An asynchronous serial line works at 9600 bits per second. Each character has 1 start bit, 8 data bits, 1 parity bit and 2 stop bits. The maximum number of characters transmitted per second is ______.",
+      "answer": {
+        "min": 800,
+        "max": 800
+      },
+      "solution": "Bits per character: $1 + 8 + 1 + 2 = 12$. Characters per second: $9600/12 = 800$.\n\n**Common mistake:** dividing by 8, which gives 1200. Start, parity and stop bits also take time on the line."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Several devices are connected to a CPU by a daisy chain of the interrupt acknowledge line. Which of the following statements is/are TRUE?",
+      "options": [
+        "The device closest to the CPU on the acknowledge line has the highest priority",
+        "The CPU reads the status register of each device to find the source",
+        "The device that accepts the acknowledge sends its vector address to the CPU",
+        "Every device passes the acknowledge to the next device, even if it made the request"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A is true.** The acknowledge reaches the first device first.\n- B is false. The CPU sends one acknowledge, and the chain finds the device in hardware.\n- **C is true.** The requesting device keeps the acknowledge and puts its vector address on the data bus.\n- D is false. A device passes the acknowledge on only if it did **not** make the request.\n\n**Common mistake:** mixing up daisy chaining (hardware) and polling (software)."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In which DMA mode is the CPU never blocked by the DMA transfer?",
+      "options": [
+        "Burst mode",
+        "Cycle stealing mode",
+        "Block transfer mode",
+        "Interleaving (transparent) mode"
+      ],
+      "answer": "D",
+      "solution": "In interleaving (transparent) mode the DMA controller uses the bus only when the CPU does not need it.\n\n- Burst mode blocks the CPU for a whole block.\n- Cycle stealing blocks it for one cycle per word.\n- Block transfer is another name for burst mode.\n\n**Common mistake:** choosing cycle stealing. It blocks the CPU only for a short time, but not for zero time."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A processor runs at 8 MHz. A DMA controller moves 4 bytes from a device to memory in each stolen cycle. If 0.25% of the processor cycles are stolen, the data transfer rate of the device is ______ kilobits per second. (1 kilobit = 1000 bits)",
+      "answer": {
+        "min": 640,
+        "max": 640
+      },
+      "solution": "Stolen cycles per second: $8 \\times 10^6 \\times 0.0025 = 20000$.\n\nEach moves $4 \\times 8 = 32$ bits: $20000 \\times 32 = 640000$ bits/s $= 640$ kilobits/s.\n\n**Common mistake:** forgetting the factor 8 (80), or using 25% or 0.25 for 0.25%."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A DMA controller has a 12-bit data count register that counts 32-bit words. One use of the register can transfer up to $2^{12}$ words. A file of 1000 KB (1 KB = 1024 bytes) is moved from a disk to main memory. The minimum number of times the DMA controller must take control of the system bus is ______.",
+      "answer": {
+        "min": 63,
+        "max": 63
+      },
+      "solution": "One transfer: $2^{12} \\times 4 = 16384$ bytes = 16 KB.\n\n$1000/16 = 62.5$, so 63 transfers are needed.\n\n**Common mistake:** treating the count as bytes, which gives 250, or rounding 62.5 down. The last half block still needs the bus."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A CPU can check a device by polling or by interrupts.\n\n- Polling: the CPU polls 200 times per second. Each poll takes 30 µs. For each event found, processing takes 100 µs more.\n- Interrupts: each event costs 250 µs in all, including the processing.\n\nInterrupts use less CPU time than polling when the number of events per second is less than ______.",
+      "answer": {
+        "min": 40,
+        "max": 40
+      },
+      "solution": "With $r$ events per second:\n\n- Polling: $200 \\times 30 + 100r = 6000 + 100r$ µs\n- Interrupts: $250r$ µs\n\n$$250r < 6000 + 100r \\Rightarrow r < 40$$\n\n**Common mistake:** counting a poll only when an event is found. The CPU pays for all 200 polls every second."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "An interrupt service routine moves 400 words from a device to memory. It executes 2 initialisation instructions of 1 cycle each. Then a loop runs 400 times. Each pass has one load and one store (3 cycles each) and three other instructions (1 cycle each).\n\nA DMA controller needs 50 cycles for set-up and overheads, and then 2 cycles per word. The speedup of the DMA method over the program is closest to",
+      "options": [
+        "2.36",
+        "4.24",
+        "4.50",
+        "9.00"
+      ],
+      "answer": "B",
+      "solution": "Program: $2 + 400 \\times (3 + 3 + 1 + 1 + 1) = 3602$ cycles.\n\nDMA: $50 + 400 \\times 2 = 850$ cycles.\n\nSpeedup: $3602/850 = 4.24$\n\n- 2.36 counts every instruction as 1 cycle: $2002/850$.\n- 4.50 ignores the 50 set-up cycles: $3602/800$.\n- 9.00 compares 9 cycles per pass with 1 cycle per word.\n\n**Common mistake:** leaving out the set-up cycles of the DMA controller."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements is/are TRUE?",
+      "options": [
+        "A vectored interrupt usually lets the CPU start the ISR sooner than a non-vectored interrupt",
+        "A maskable interrupt can be ignored by the CPU for some time",
+        "A page fault is an external interrupt",
+        "A DMA request can be granted before the current instruction is complete"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A is true.** The vector gives the ISR address directly. Without it, a default routine must find the source first.\n- **B is true.** The CPU can delay or reject a maskable interrupt.\n- C is false. A page fault comes from the instruction being executed, so it is internal.\n- **D is true.** A DMA transfer does not change the CPU registers, so it is enough to wait for the current bus cycle.\n\n**Common mistake:** marking C because the page comes from the disk. The disk interrupt that comes later is external, but the page fault itself is internal."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A device sends data at $4 \\times 10^6$ bytes per second to a DMA controller. When 8 bytes are ready, the controller takes the bus for 0.5 µs and moves them to memory. The device does not prepare new data during this transfer. The percentage of time for which the CPU is blocked is ______.",
+      "answer": {
+        "min": 20,
+        "max": 20
+      },
+      "solution": "Preparation: $T_P = 8/(4 \\times 10^6) = 2$ µs. Transfer: $T_T = 0.5$ µs.\n\nThe device stops during the transfer, so one round takes $2 + 0.5$ µs:\n\n$$\\frac{0.5}{2.5} \\times 100 = 20\\%$$\n\n**Common mistake:** $0.5/2 = 25\\%$. That is correct only if the device prepares data during the transfer."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A block is read from a disk into memory using DMA. Which of the following statements is/are correct?",
+      "options": [
+        "The CPU and the DMA controller drive the system bus at the same time",
+        "The DMA controller generates the memory address of each word",
+        "The CPU can be informed by one interrupt after the whole block is moved",
+        "Each word is first copied into a CPU register"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is false. Only one of them can be the bus master at a time.\n- **B is true.** The controller generates the address and increases it after each transfer.\n- **C is true.** One interrupt at the end of the block is enough.\n- D is false. The data goes directly between the device and memory.\n\n**Common mistake:** marking D. Data passes through CPU registers only in programmed and interrupt driven I/O."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A device uses interrupt driven I/O and sends one byte per interrupt. For each interrupt the CPU spends 2 µs on overhead and 3 µs on the service. At least 60% of the CPU time must stay free for other programs. The maximum data rate of the device is ______ kilobytes per second. (1 kilobyte = 1000 bytes)",
+      "answer": {
+        "min": 80,
+        "max": 80
+      },
+      "solution": "At most 40% of each second can be used for interrupts: $0.4$ s.\n\nOne interrupt costs $2 + 3 = 5$ µs.\n\n$$\\frac{0.4}{5 \\times 10^{-6}} = 80000 \\text{ interrupts/s} = 80000 \\text{ bytes/s} = 80 \\text{ KB/s}$$\n\n**Common mistake:** using 60% for the interrupts (120), or leaving out the overhead (133.3)."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A disk rotates at 6000 rpm and has 256 sectors per track with 512 bytes per sector. While it reads a track, each 8-byte word is sent to memory by cycle stealing, using one memory cycle of 50 ns. The disk keeps rotating and reading during the transfers. The percentage of memory cycles taken from the CPU while a track is read is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 8.18,
+        "max": 8.2
+      },
+      "solution": "Rotation: $60/6000 = 10$ ms. One track: $256 \\times 512 = 131072$ bytes $= 16384$ words.\n\nTime taken from the CPU: $16384 \\times 50$ ns $= 0.8192$ ms.\n\n$$\\frac{0.8192}{10} \\times 100 = 8.19\\%$$\n\n**Common mistake:** adding the transfer time to the 10 ms. The disk does not stop, so the total time stays 10 ms."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Devices D1, D2, D3 and D4 are connected in a daisy chain in this order, and D1 is closest to the CPU. A device that did not make a request passes the acknowledge to the next device in 15 ns. A device that made the request needs 40 ns to put its vector address on the bus after the acknowledge reaches it. The ISR of each device takes 200 ns after its vector address is ready.\n\nD2 and D4 request at the same time. The CPU sends the acknowledge at $t = 0$. When an ISR ends, the CPU immediately sends a new acknowledge if a request is pending. No other delay exists, and there are no new requests. The time at which the ISR of D4 **starts** is $t =$ ______ ns.",
+      "answer": {
+        "min": 340,
+        "max": 340
+      },
+      "solution": "**D2 first** (it is closer to the CPU). The acknowledge passes D1: 15 ns. D2 gives its vector: 40 ns. The ISR of D2 runs from 55 ns to 255 ns.\n\n**Then D4.** A new acknowledge at 255 ns passes D1, D2 and D3: $3 \\times 15 = 45$ ns. D2 now has no request, so it also passes the acknowledge. D4 gives its vector: 40 ns.\n\n$$255 + 45 + 40 = 340 \\text{ ns}$$\n\n**Common mistake:** starting the second acknowledge from D2, which gives 325 or less. Every acknowledge starts again from the CPU."
+    }
+  ]
+}

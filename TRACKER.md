@@ -123,7 +123,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 6 of 7 syllabus topics done.** Next: 03.06 IO Interface, PDF pages 227–247.
+**Progress: 7 of 7 syllabus topics done.** Remaining work: solutions for the PYQs page (03.08), and full question text with solutions in 03.01, 03.02, 03.03, 03.04 and 03.07, which have only answer tables.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
@@ -133,9 +133,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | yes | yes | yes | done |
 | 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | yes | yes | yes | done |
 | 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | yes | yes | yes | done |
-| 7 | IO Interface | 227–247 | 03.06 | – | – | – | next |
-
-The page range of row 7 comes from the section headings. Confirm it when the topic is read.
+| 7 | IO Interface | 227–247 (disk: 212–227) | 03.06 | yes | yes | yes | done |
 
 ### PYQs page (03.08)
 
@@ -152,7 +150,7 @@ Left for other subjects: paging, TLB and disk scheduling (Operating Systems, exc
 | PDF pages | Content | Where it goes |
 |---|---|---|
 | 1–10, 35 | Architecture and organisation, Von Neumann and Harvard, Flynn's classification, SMP | Background section of 03.01 (done) |
-| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing | Background section of 03.06 (todo) |
+| 212–227, disk part of 246 | Magnetic disk: structure, capacity, access time, addressing | Background section of 03.06 (done) |
 
 ### Syllabus points missing from the PDF
 
@@ -278,3 +276,23 @@ Corrections to the PDF:
 | 201–202 | Q17: 3 conflict, 4 capacity | 1 conflict, 6 capacity by the standard method; the PDF's split is also shown |
 | 208 | Q20: Max(20 ns, 2502) | max(20, 250/2) = 125 ns |
 | 209 | Exclusion: L1 content is "not necessarily" in L2 | That is non-inclusive; exclusive means never in both |
+
+### 03.06 record
+
+- Every page viewed as an image (212–247). Points in the checklist: 142. Covered: 142. All 21 questions of the chapter are written in full with solutions, including the 9 disk questions.
+- Extra points added: when a DMA request is granted, one interrupt per DMA block, CPU fraction for polling and interrupts, nested interrupts, synchronous and asynchronous I/O calls, handshaking, blocked time when the device keeps preparing data.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 215 | Note: capacity = surfaces × tracks × sector capacity | Also multiply by sectors per track |
+| 219 | Q3: transfer rate of all 32 surfaces together; latency 8.4 ms | One head at a time gives 0.437 MB/s; 3200 rpm gives 9.375 ms. The option (d) is kept |
+| 226 | Q5 says "Q3" and 3250 | Q4 and 4250 |
+| 227 | GATE 2009 and 2013: addresses missing | ⟨400,16,29⟩ and ⟨1200,9,40⟩, from the original papers |
+| 228 | Scanner listed as an output device | Input device |
+| 231–233 | Q6, Q8: "synchronous" with start and stop bits | Asynchronous |
+| 237 | Software interrupt as the example of non-vectored | Not a rule; often vectored |
+| 241 | The CPU gives address and count after HOLD | Normally before the transfer starts |
+| 242 | GATE 2005: "one byte word" | One 4 byte word |
+| 243–244 | Q13: one machine cycle moves 64 words, 1.024 ms | One word per cycle gives 65.536 ms; both are shown |
