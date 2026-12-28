@@ -59,6 +59,7 @@ Test slug: `coa` · Short name: `COA`
 | 03.05 | Cache Memory Mapping | Memory interfacing and hierarchy: cache memory mapping |
 | 03.06 | IO Interface | I/O interface (interrupt and DMA) |
 | 03.07 | Instruction Pipelining and Hazards | Instruction pipelining, pipeline hazards |
+| 03.08 | PYQs | Previous year questions of this subject, with year |
 
 ## 04 Programming and Data Structures
 

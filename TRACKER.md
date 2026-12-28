@@ -137,6 +137,16 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 The page ranges of rows 6 and 7 come from the section headings. Confirm them when the topic is read.
 
+### PYQs page (03.08)
+
+177 questions from the 25 GATE CSE papers of 2007 to 2026 in the owner's Drive (3_GATE_2027 → Papers → CS). **Solutions: not written yet.**
+
+| 03.01 | 03.02 | 03.03 | 03.04 | 03.05 | 03.06 | 03.07 | Magnetic disk | Minimum registers |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 26 | 12 | 5 | 24 | 39 | 15 | 37 | 13 | 6 |
+
+Left for other subjects: paging, TLB and disk scheduling (Operating Systems, except 2013 Q52 and 2018 Q53, which are on the page), number systems and floating point, plain decoders, multiplexers and counters (Digital Logic). COA questions of 2025 and 2026 are on the page, so they are no longer unseen for mocks.
+
 ### In the PDF but outside the 2027 syllabus
 
 | PDF pages | Content | Where it goes |
