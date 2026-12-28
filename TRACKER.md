@@ -9,7 +9,7 @@ Status: `done`, `next`, `todo`, `skip` (not in the 2027 syllabus). Page numbers 
 2. Look at every page as an image, not only as extracted text.
 3. Write a checklist of points with page numbers, then check each point against the finished notes. Look again at any page without a point.
 4. After writing, go through the pages a **second time** and add whatever is missing. Record points covered / total here.
-5. Answer the source's own questions, also the ones it leaves open.
+5. Answer the source's own questions, also the ones it leaves open. Write the **full question** first (all data, options, figure or table), then the step-by-step solution in a `<details>` block. An answer without its question is useless to a reader who has only the site. The same holds for solved examples.
 6. Content outside the 2027 syllabus goes in a short section "Background: outside the 2027 syllabus" at the end of the nearest topic. It gets no test questions.
 7. Points missing from the PDF go under "Extra (not in PDF)". Correct the PDF's mistakes and record them here.
 8. Another chat may push at the same time: keep both changes, and check with `git diff --stat origin/main HEAD` that only your own files change.

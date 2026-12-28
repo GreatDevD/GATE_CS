@@ -701,13 +701,15 @@ A full adder turns 3 lines of equal weight into a 2-bit number, so it reduces th
 
 ### Example 1 (easy): number of decoders
 
-How many 2×4 decoders with enable make one 4×16 decoder, without other gates?
+**Question:** How many 2×4 decoders with enable make one 4×16 decoder, without other gates?
 
-Last level: $16/4=4$. They need 4 enables, so $4/4=1$ more. Total **5**, in 2 levels.
+**Solution:** Last level: $16/4=4$. They need 4 enables, so $4/4=1$ more. Total **5**, in 2 levels.
 
 ### Example 2 (GATE level): read a MUX circuit
 
-A 4×1 MUX has $S_1=P$, $S_0=Q$, $I_0=R$, $I_1=\bar{R}$, $I_2=\bar{R}$, $I_3=R$. Find $F$.
+**Question:** A 4×1 MUX has $S_1=P$, $S_0=Q$, $I_0=R$, $I_1=\bar{R}$, $I_2=\bar{R}$, $I_3=R$. Find $F$.
+
+**Solution:**
 
 $$F=\bar{P}\bar{Q}R+\bar{P}Q\bar{R}+P\bar{Q}\bar{R}+PQR$$
 
@@ -715,60 +717,383 @@ This is 1 for 001, 010, 100, 111, so $F=P\oplus Q\oplus R$.
 
 ### Example 3 (GATE level): ripple adder timing
 
-A 4-bit ripple adder has full adders with carry delay 6 ns and sum delay 8 ns. When is the result ready?
+**Question:** A 4-bit ripple adder has full adders with carry delay 6 ns and sum delay 8 ns. When is the result ready?
 
-The carry into the last stage is ready at $3\times6=18$ ns. The last sum needs 8 ns and the last carry 6 ns, so $T=18+8=26$ ns.
+**Solution:** The carry into the last stage is ready at $3\times6=18$ ns. The last sum needs 8 ns and the last carry 6 ns, so $T=18+8=26$ ns.
 
 ### Example 4 (GATE level): enable as an input
 
-Two 1×2 decoders. The first has input $A$ and $E=1$. Its output 0 drives the **enable** of the second, whose input is $B$. Find output 1 of the second decoder.
+**Question:** Two 1×2 decoders. The first has input $A$ and $E=1$. Its output 0 drives the **enable** of the second, whose input is $B$. Find output 1 of the second decoder.
 
-Output 0 of the first is $\bar{A}$. Output 1 of the second is $E\cdot B=\bar{A}B$. This is the borrow of $A-B$.
+**Solution:** Output 0 of the first is $\bar{A}$. Output 1 of the second is $E\cdot B=\bar{A}B$. This is the borrow of $A-B$.
 
 ### Example 5 (GATE level): remove a hazard
 
-$F=\bar{X}Z+XY$. Which single-variable change can make a glitch?
+**Question:** $F=\bar{X}Z+XY$. Which single-variable change can make a glitch?
 
-The 1s of $\bar{X}Z$ are 001, 011 and of $XY$ are 110, 111. Adjacent 1s in different groups: 011 and 111, with $Y=Z=1$ and $X$ changing. Add the term $YZ$.
+**Solution:** The 1s of $\bar{X}Z$ are 001, 011 and of $XY$ are 110, 111. Adjacent 1s in different groups: 011 and 111, with $Y=Z=1$ and $X$ changing. Add the term $YZ$.
 
-### Answers to the questions in the PDF
+## Questions from the PDF, with solutions
 
-Try each one first, then check. Page numbers are PDF page numbers (the printed number is one more).
+Every question of the PDF is here, in its own order where possible. Try it first, then open the solution. Page numbers are PDF page numbers.
 
-- **p. 71** · GATE CSE 2007: AND and OR gates in the 4-bit look-ahead carry generator
-  - Answer: 10 AND, 4 OR
-- **p. 72** · Q1: $25+13$ and $679.6+536.8$ in BCD
-  - Answer: $0011\,1000$ (38, no correction); 1216.4 (all four digit sums need +6)
-- **p. 87** · Does a decoder plus MUX always reduce the connections?
-  - Answer: No. Connections are $2^d+2^{n-d}$: fewest for an equal split, then they grow again
-- **p. 87** · Two 1×2 decoders: $X$ is the input of the first, $E=1$; $O_0$ drives the input and $O_1$ the enable of the second; its $O_0$ is ORed with $X$
-  - Answer: second $O_0=\overline{\bar{X}}\cdot X=X$, so $F=X+X=X$
-- **p. 88** · Q1: 3×8 decoder from 1×2 decoders
-  - Answer: 7 decoders, 3 levels
-- **p. 88** · Q2: big decoder from smaller ones
-  - Answer: the general rule in section 11
-- **p. 89** · 7×128 decoder from 1×2 decoders
-  - Answer: 7 levels, $64+32+16+8+4+2+1=127$ decoders
-- **p. 90** · Q3: 4×16 from two 3×8
-  - Answer: the figure in section 11, with the inverter on the 0–7 decoder
-- **p. 92** · Q1: addresses that enable the device
-  - Answer: $3\times1\times2\times2=12$
-- **p. 97** · Q1: 4×1 MUX with $I_0=I_1=X$, $I_2=Y$, $I_3=\bar{Y}$, $S_1=\bar{Y}$, $S_0=Z$, $E=\bar{Z}$
-  - Answer: $\bar{Z}(XY+\bar{Y}Z)=XY\bar{Z}$
-- **p. 97** · Q2: $\Sigma m(2,3,5,6,7)$ with $S_1=B$, $S_0=C$
-  - Answer: $I_0=0$, $I_1=A$, $I_2=1$, $I_3=1$
-- **p. 98** · Three 2×1 MUXes with selects $X_1,X_2,X_1$
-  - Answer: $f=X_1X_2+\bar{X_1}\bar{X_2}=X_1\odot X_2$
-- **p. 98** · Q3: 8×1 MUX from 2×1
-  - Answer: 7 MUXes, 3 levels
-- **p. 99** · Q1: $A\oplus B\oplus C$ with a MUX
-  - Answer: 1 on $D_1,D_2,D_4,D_7$ and 0 on the others
-- **p. 100** · GATE CSE 2007: smallest MUX for any $n$-variable function with one inverter
-  - Answer: $2^{n-1}$ to 1
-- **p. 102** · Two 2×1 MUXes: first $I_0=A$, $I_1=1$, select $B$; second $I_0$ = first output, $I_1=B$, select $C$
-  - Answer: $F=\bar{C}(A+B)+BC=\Sigma m(2,3,4,6,7)=B+A\bar{C}$
-- **p. 103** · Q1: is $C$ stuck at 0 in $f=AB+C$?
-  - Answer: test with $ABC=001,011,101$; see the last section
+**Question 1** · PDF p. 71 · GATE CSE 2007
+
+In a look-ahead carry generator, for the inputs $A_i$, $B_i$:
+
+- carry propagate $P_i=A_i\oplus B_i$, carry generate $G_i=A_iB_i$
+- sum $S_i=P_i\oplus C_i$, carry $C_{i+1}=G_i+P_iC_i$, with input carry $C_0$
+
+The generator is a two-level circuit. All $P_i$ and $G_i$ are already available. How many AND gates and OR gates does it need for a 4-bit adder with the outputs $S_3,S_2,S_1,S_0$ and $C_4$?
+
+Options:
+
+- (1) 6, 3
+- (2) 10, 4
+- (3) 6, 4
+- (4) 10, 5
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Open every carry fully:
+
+- $C_1=G_0+P_0C_0$ → 1 AND, 1 OR
+- $C_2=G_1+P_1G_0+P_1P_0C_0$ → 2 AND, 1 OR
+- $C_3=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_0$ → 3 AND, 1 OR
+- $C_4$ in the same way → 4 AND, 1 OR
+
+AND: $1+2+3+4=10$. OR: 4. **Option 2: 10 AND and 4 OR.**
+
+</details>
+
+---
+
+**Question 2** · PDF p. 72 · Q1
+
+Add in 8421 (BCD) code: (a) $25+13$ (b) $679.6+536.8$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $0010\,0101+0001\,0011=0011\,1000$. Both digit sums are at most 9 and there is no carry, so nothing is corrected: **38**.
+
+**(b)** Digit sums without correction, each with the carry from the right:
+
+- $6+8=14>9$ → add 6: digit 4, carry 1
+- $9+6+1=16>9$ → digit 6, carry 1
+- $7+3+1=11>9$ → digit 1, carry 1
+- $6+5+1=12>9$ → digit 2, carry 1
+
+Result $0001\,0010\,0001\,0110.0100=$ **1216.4**
+
+</details>
+
+---
+
+**Question 3** · PDF p. 87 · Rack Your Brain
+
+A function of $n$ variables is made with one big decoder. If a part of the variables is moved from the decoder to a multiplexer, the number of connections becomes smaller. Does adding a decoder and a MUX **always** decrease the number of connections?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**No.** With $d$ variables on the decoder and $n-d$ on the MUX:
+
+$$\text{connections}=2^d+2^{n-d}$$
+
+This is smallest for an equal split, $d=n/2$, and then grows again. For $n=10$: $d=10$ gives 1025, $d=5$ gives 64, but $d=3$ gives 136.
+
+</details>
+
+---
+
+**Question 4** · PDF p. 87 · Rack Your Brain
+
+Two 1×2 decoders with enable are connected as shown. Find the Boolean expression of $F$.
+
+<svg viewBox="0 0 320 135" width="320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="60" y="50" width="62" height="60" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="91.0" y="85.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><text x="65" y="68" font-size="10" text-anchor="start" fill="#111">I</text><text x="65" y="100" font-size="10" text-anchor="start" fill="#111">E</text><text x="117" y="68" font-size="10" text-anchor="end" fill="#111">O0</text><text x="117" y="100" font-size="10" text-anchor="end" fill="#111">O1</text><rect x="160" y="50" width="62" height="60" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="191.0" y="85.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><text x="165" y="68" font-size="10" text-anchor="start" fill="#111">I</text><text x="165" y="100" font-size="10" text-anchor="start" fill="#111">E</text><text x="217" y="68" font-size="10" text-anchor="end" fill="#111">O0</text><text x="217" y="100" font-size="10" text-anchor="end" fill="#111">O1</text><text x="12" y="68" font-size="13" text-anchor="middle" fill="#111">X</text><path d="M20 64 L60 64" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="38" cy="64" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M38 64 L38 20 L248 20" fill="none" stroke="#111" stroke-width="1.6"/><text x="12" y="100" font-size="13" text-anchor="middle" fill="#111">1</text><path d="M20 96 L60 96" fill="none" stroke="#111" stroke-width="1.6"/><path d="M122 64 L160 64" fill="none" stroke="#111" stroke-width="1.6"/><path d="M122 96 L160 96" fill="none" stroke="#111" stroke-width="1.6"/><path d="M222 64 L236 64 L236 36 L248 36" fill="none" stroke="#111" stroke-width="1.6"/><path d="M222 96 L236 96" fill="none" stroke="#111" stroke-width="1.6"/><path d="M242 13 Q267 13 281 28 Q267 43 242 43 Q252 28 242 13 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M281 28 L300 28" fill="none" stroke="#111" stroke-width="1.6"/><text x="309" y="32" font-size="13" text-anchor="middle" fill="#111">F</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Outputs of a 1×2 decoder with input $I$: $O_0=\bar{I}E$ and $O_1=IE$.
+
+- First decoder ($I=X$, $E=1$): $O_0=\bar{X}$, $O_1=X$
+- Second decoder ($I=\bar{X}$, $E=X$): $O_0=\overline{\bar{X}}\cdot X=X$
+
+$F=X+X$, so **$F=X$**.
+
+</details>
+
+---
+
+**Question 5** · PDF p. 88 · Q1
+
+Build a 3×8 decoder from 1×2 decoders with enable. How many are needed?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+<svg viewBox="0 0 340 250" width="340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="50" y="105" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="70.0" y="127.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M40 113 L50 113" fill="none" stroke="#111" stroke-width="1.6"/><text x="37" y="117" font-size="10" text-anchor="end" fill="#111">I2</text><path d="M36 131 L50 131" fill="none" stroke="#111" stroke-width="1.6"/><text x="33" y="135" font-size="10" text-anchor="end" fill="#111">E</text><rect x="145" y="45" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="165.0" y="67.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M135 53 L145 53" fill="none" stroke="#111" stroke-width="1.6"/><text x="132" y="57" font-size="10" text-anchor="end" fill="#111">I1</text><path d="M90 113 L112 113 L112 71 L145 71" fill="none" stroke="#111" stroke-width="1.6"/><rect x="240" y="18" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="260.0" y="40.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M230 26 L240 26" fill="none" stroke="#111" stroke-width="1.6"/><text x="227" y="30" font-size="10" text-anchor="end" fill="#111">I0</text><path d="M185 53 L207 53 L207 44 L240 44" fill="none" stroke="#111" stroke-width="1.6"/><path d="M280 26 L300 26" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="30" font-size="11" text-anchor="start" fill="#111">O0</text><path d="M280 44 L300 44" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="48" font-size="11" text-anchor="start" fill="#111">O1</text><rect x="240" y="78" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="260.0" y="100.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M230 86 L240 86" fill="none" stroke="#111" stroke-width="1.6"/><text x="227" y="90" font-size="10" text-anchor="end" fill="#111">I0</text><path d="M185 71 L207 71 L207 104 L240 104" fill="none" stroke="#111" stroke-width="1.6"/><path d="M280 86 L300 86" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="90" font-size="11" text-anchor="start" fill="#111">O2</text><path d="M280 104 L300 104" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="108" font-size="11" text-anchor="start" fill="#111">O3</text><rect x="145" y="165" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="165.0" y="187.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M135 173 L145 173" fill="none" stroke="#111" stroke-width="1.6"/><text x="132" y="177" font-size="10" text-anchor="end" fill="#111">I1</text><path d="M90 131 L112 131 L112 191 L145 191" fill="none" stroke="#111" stroke-width="1.6"/><rect x="240" y="138" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="260.0" y="160.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M230 146 L240 146" fill="none" stroke="#111" stroke-width="1.6"/><text x="227" y="150" font-size="10" text-anchor="end" fill="#111">I0</text><path d="M185 173 L207 173 L207 164 L240 164" fill="none" stroke="#111" stroke-width="1.6"/><path d="M280 146 L300 146" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="150" font-size="11" text-anchor="start" fill="#111">O4</text><path d="M280 164 L300 164" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="168" font-size="11" text-anchor="start" fill="#111">O5</text><rect x="240" y="198" width="40" height="34" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="260.0" y="220.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">1×2</text><path d="M230 206 L240 206" fill="none" stroke="#111" stroke-width="1.6"/><text x="227" y="210" font-size="10" text-anchor="end" fill="#111">I0</text><path d="M185 191 L207 191 L207 224 L240 224" fill="none" stroke="#111" stroke-width="1.6"/><path d="M280 206 L300 206" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="210" font-size="11" text-anchor="start" fill="#111">O6</text><path d="M280 224 L300 224" fill="none" stroke="#111" stroke-width="1.6"/><text x="304" y="228" font-size="11" text-anchor="start" fill="#111">O7</text></svg>
+
+$I_2$ (MSB) goes to the first level, $I_1$ to the second and $I_0$ to the third. The outputs of a level drive the enables of the next one.
+
+**Answer:** **$1+2+4=7$ decoders in 3 levels.**
+
+</details>
+
+---
+
+**Question 6** · PDF p. 88 · Q2
+
+Build an $m\times2^m$ decoder from $n\times2^n$ decoders with enable. How many levels and how many decoders are needed?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Count from the output side. The big decoder has $M=2^m$ outputs, the small one $N=2^n$.
+
+- Last level: $M/N$ decoders. Each needs one enable line.
+- Level before: $M/N^2$ decoders for these lines, and so on until one decoder is left.
+
+$$\text{levels }k=\left\lceil\frac{m}{n}\right\rceil$$
+
+$$\text{decoders}=\sum_{i=1}^{k}\left\lceil\frac{M}{N^i}\right\rceil$$
+
+Example, 4×16 from 2×4: $16/4+4/4=4+1=5$ decoders in 2 levels.
+
+</details>
+
+---
+
+**Question 7** · PDF p. 89 · Rack Your Brain
+
+How many levels are needed to build a 7×128 decoder from 1×2 decoders? How many decoders are needed in total?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Levels: $\log_2128=7$.
+
+Decoders: $64+32+16+8+4+2+1=127$.
+
+**7 levels, 127 decoders.**
+
+</details>
+
+---
+
+**Question 8** · PDF p. 90 · Q3
+
+Build a 4×16 decoder from two 3×8 decoders with enable.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+<svg viewBox="0 0 300 210" width="300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="120" y="15" width="70" height="80" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="155.0" y="60.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">3×8</text><path d="M100 29 L120 29" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="33" font-size="11" text-anchor="end" fill="#111">I2</text><path d="M100 45 L120 45" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="49" font-size="11" text-anchor="end" fill="#111">I1</text><path d="M100 61 L120 61" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="65" font-size="11" text-anchor="end" fill="#111">I0</text><text x="126" y="87" font-size="11" text-anchor="start" fill="#111">E</text><path d="M190 55 L215 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M215 55 L208 51 L208 59 Z" fill="#111" stroke="#111" stroke-width="1"/><text x="220" y="59" font-size="12" text-anchor="start" fill="#111">O0 – O7</text><rect x="120" y="115" width="70" height="80" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="155.0" y="160.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">3×8</text><path d="M100 129 L120 129" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="133" font-size="11" text-anchor="end" fill="#111">I2</text><path d="M100 145 L120 145" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="149" font-size="11" text-anchor="end" fill="#111">I1</text><path d="M100 161 L120 161" fill="none" stroke="#111" stroke-width="1.6"/><text x="96" y="165" font-size="11" text-anchor="end" fill="#111">I0</text><text x="126" y="187" font-size="11" text-anchor="start" fill="#111">E</text><path d="M190 155 L215 155" fill="none" stroke="#111" stroke-width="1.6"/><path d="M215 155 L208 151 L208 159 Z" fill="#111" stroke="#111" stroke-width="1"/><text x="220" y="159" font-size="12" text-anchor="start" fill="#111">O8 – O15</text><text x="12" y="120" font-size="13" text-anchor="middle" fill="#111">I3</text><path d="M22 116 L40 116" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="40" cy="116" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M40 116 L40 83 L60 83" fill="none" stroke="#111" stroke-width="1.6"/><path d="M60 73 L78 83 L60 93 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="81.6" cy="83" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M85.2 83 L120 83" fill="none" stroke="#111" stroke-width="1.6"/><path d="M40 116 L40 183 L120 183" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+
+$I_2,I_1,I_0$ go to both decoders. The MSB $I_3$ chooses one of them:
+
+- $I_3=0$: the decoder with outputs 0–7 must be on, so its enable is $\bar{I_3}$ (inverter).
+- $I_3=1$: the decoder with outputs 8–15 is on, so its enable is $I_3$.
+
+(The figure in the PDF has the inverter on the wrong one.)
+
+</details>
+
+---
+
+**Question 9** · PDF p. 92 · Q1
+
+A device is enabled by 8 address bits as shown. For how many addresses is the device enabled?
+
+<svg viewBox="0 0 320 235" width="320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M36 24 L63 24" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="28" font-size="12" text-anchor="end" fill="#111">A7</text><path d="M36 40 L63 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="44" font-size="12" text-anchor="end" fill="#111">A6</text><path d="M57 17 Q82 17 96 32 Q82 47 57 47 Q67 32 57 17 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M96 32 L135 32 L135 86 L170 86" fill="none" stroke="#111" stroke-width="1.6"/><path d="M36 78 L63 78" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="82" font-size="12" text-anchor="end" fill="#111">A5</text><path d="M36 94 L63 94" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="98" font-size="12" text-anchor="end" fill="#111">A4</text><path d="M57 71 Q82 71 96 86 Q82 101 57 101 Q67 86 57 71 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><circle cx="99.6" cy="86" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M103.2 86 L122 86 L122 100 L170 100" fill="none" stroke="#111" stroke-width="1.6"/><path d="M36 132 L56 132" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="136" font-size="12" text-anchor="end" fill="#111">A3</text><path d="M36 148 L56 148" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="152" font-size="12" text-anchor="end" fill="#111">A2</text><path d="M57 125 Q82 125 96 140 Q82 155 57 155 Q67 140 57 125 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M51 125 Q61 140 51 155" fill="none" stroke="#111" stroke-width="1.6"/><path d="M96 140 L122 140 L122 118 L170 118" fill="none" stroke="#111" stroke-width="1.6"/><path d="M36 186 L56 186" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="190" font-size="12" text-anchor="end" fill="#111">A1</text><path d="M36 202 L56 202" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="206" font-size="12" text-anchor="end" fill="#111">A0</text><path d="M57 179 Q82 179 96 194 Q82 209 57 209 Q67 194 57 179 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M51 179 Q61 194 51 209" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="99.6" cy="194" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M103.2 194 L135 194 L135 132 L170 132" fill="none" stroke="#111" stroke-width="1.6"/><path d="M170 74 H190 A35 35 0 0 1 190 144 H170 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M225 109 L250 109" fill="none" stroke="#111" stroke-width="1.6"/><rect x="250" y="84" width="58" height="50" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="279.0" y="114.0" font-size="11" text-anchor="middle" fill="#111" font-weight="bold">Device</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+All four gates must give 1:
+
+- $A_7+A_6=1$: 3 ways
+- $\overline{A_5+A_4}=1$: 1 way (00)
+- $A_3\oplus A_2=1$: 2 ways
+- $A_1\odot A_0=1$: 2 ways
+
+**Answer:** **$3\times1\times2\times2=12$ addresses.**
+
+</details>
+
+---
+
+**Question 10** · PDF p. 97 · Q1
+
+A 4×1 MUX with enable is connected like this:
+
+- $I_0=I_1=X$, $I_2=Y$, $I_3=\bar{Y}$
+- $S_1=\bar{Y}$, $S_0=Z$, $E=\bar{Z}$
+
+<svg viewBox="0 0 300 185" width="300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="120" y="14" width="80" height="118" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="160.0" y="70.5" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">4×1</text><text x="160.0" y="85.5" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">MUX</text><path d="M90 30 L120 30" fill="none" stroke="#111" stroke-width="1.6"/><text x="84" y="34" font-size="12" text-anchor="end" fill="#111">X</text><text x="125" y="34" font-size="10" text-anchor="start" fill="#111">I0</text><path d="M90 52 L120 52" fill="none" stroke="#111" stroke-width="1.6"/><text x="84" y="56" font-size="12" text-anchor="end" fill="#111">X</text><text x="125" y="56" font-size="10" text-anchor="start" fill="#111">I1</text><path d="M90 74 L120 74" fill="none" stroke="#111" stroke-width="1.6"/><text x="84" y="78" font-size="12" text-anchor="end" fill="#111">Y</text><text x="125" y="78" font-size="10" text-anchor="start" fill="#111">I2</text><path d="M90 96 L120 96" fill="none" stroke="#111" stroke-width="1.6"/><text x="84" y="100" font-size="12" text-anchor="end" fill="#111">Y'</text><text x="125" y="100" font-size="10" text-anchor="start" fill="#111">I3</text><path d="M90 118 L120 118" fill="none" stroke="#111" stroke-width="1.6"/><text x="84" y="122" font-size="12" text-anchor="end" fill="#111">Z'</text><text x="125" y="122" font-size="10" text-anchor="start" fill="#111">E</text><path d="M200 70 L245 70" fill="none" stroke="#111" stroke-width="1.6"/><text x="256" y="74" font-size="13" text-anchor="middle" fill="#111">f</text><path d="M160 132 L160 155" fill="none" stroke="#111" stroke-width="1.6"/><text x="160" y="170" font-size="12" text-anchor="middle" fill="#111">Y'</text><text x="160" y="127" font-size="10" text-anchor="middle" fill="#111">S1</text><path d="M185 132 L185 155" fill="none" stroke="#111" stroke-width="1.6"/><text x="185" y="170" font-size="12" text-anchor="middle" fill="#111">Z</text><text x="185" y="127" font-size="10" text-anchor="middle" fill="#111">S0</text></svg>
+
+Find the output $f$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$f=E(\bar{S_1}\bar{S_0}I_0+\bar{S_1}S_0I_1$ $+S_1\bar{S_0}I_2+S_1S_0I_3)$
+
+Put in the values ($\bar{S_1}=Y$):
+
+- $Y\bar{Z}X+YZX=XY$
+- $\bar{Y}\bar{Z}Y=0$
+- $\bar{Y}Z\bar{Y}=\bar{Y}Z$
+
+$f=\bar{Z}(XY+\bar{Y}Z)$, and $\bar{Z}Z=0$. **$f=XY\bar{Z}$**
+
+</details>
+
+---
+
+**Question 11** · PDF p. 97 · Q2
+
+Implement $F(A,B,C)=\Sigma m(2,3,5,6,7)$ with one 4×1 MUX, with $S_1=B$ and $S_0=C$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+For each value of $BC$ look at $A=0$ and $A=1$:
+
+| $BC$ | Minterms ($A=0$, $A=1$) | In $F$? | Input |
+|:-:|:-:|:-:|:-:|
+| 00 | 0, 4 | no, no | $I_0=0$ |
+| 01 | 1, 5 | no, yes | $I_1=A$ |
+| 10 | 2, 6 | yes, yes | $I_2=1$ |
+| 11 | 3, 7 | yes, yes | $I_3=1$ |
+
+</details>
+
+---
+
+**Question 12** · PDF p. 98 · Rack Your Brain
+
+Three 2×1 MUXes are connected as shown. The select lines are $X_1$, $X_2$ and $X_1$. Find $f$.
+
+<svg viewBox="0 0 330 135" width="330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="40" y="14" width="44" height="64" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="62.0" y="51.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="44" y="32" font-size="10" text-anchor="start" fill="#111">I0</text><text x="44" y="68" font-size="10" text-anchor="start" fill="#111">I1</text><rect x="130" y="14" width="44" height="64" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="152.0" y="51.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="134" y="32" font-size="10" text-anchor="start" fill="#111">I0</text><text x="134" y="68" font-size="10" text-anchor="start" fill="#111">I1</text><rect x="220" y="14" width="44" height="64" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="242.0" y="51.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="224" y="32" font-size="10" text-anchor="start" fill="#111">I0</text><text x="224" y="68" font-size="10" text-anchor="start" fill="#111">I1</text><text x="10" y="32" font-size="13" text-anchor="middle" fill="#111">1</text><path d="M17 28 L40 28" fill="none" stroke="#111" stroke-width="1.6"/><text x="10" y="68" font-size="13" text-anchor="middle" fill="#111">0</text><path d="M17 64 L40 64" fill="none" stroke="#111" stroke-width="1.6"/><path d="M84 28 L130 28" fill="none" stroke="#111" stroke-width="1.6"/><path d="M174 28 L220 28" fill="none" stroke="#111" stroke-width="1.6"/><path d="M264 46 L300 46" fill="none" stroke="#111" stroke-width="1.6"/><text x="310" y="50" font-size="13" text-anchor="middle" fill="#111">f</text><path d="M62 78 L62 112" fill="none" stroke="#111" stroke-width="1.6"/><text x="62" y="127" font-size="12" text-anchor="middle" fill="#111">X1</text><path d="M152 78 L152 112" fill="none" stroke="#111" stroke-width="1.6"/><text x="152" y="127" font-size="12" text-anchor="middle" fill="#111">X2</text><path d="M242 78 L242 112" fill="none" stroke="#111" stroke-width="1.6"/><text x="242" y="127" font-size="12" text-anchor="middle" fill="#111">X1</text><circle cx="62" cy="96" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M62 96 L112 96 L112 64 L130 64" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="152" cy="96" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M152 96 L202 96 L202 64 L220 64" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- First MUX ($I_0=1$, $I_1=0$, select $X_1$): $\bar{X_1}$
+- Second MUX ($I_0=\bar{X_1}$, $I_1=X_1$, select $X_2$): $\bar{X_2}\bar{X_1}+X_2X_1=X_1\odot X_2$
+- Third MUX ($I_0=X_1\odot X_2$, $I_1=X_2$, select $X_1$): $\bar{X_1}(X_1\odot X_2)+X_1X_2$
+
+For $X_1=0$, $X_1\odot X_2=\bar{X_2}$. So
+
+**Answer:** **$f=\bar{X_1}\bar{X_2}+X_1X_2=X_1\odot X_2$**
+
+</details>
+
+---
+
+**Question 13** · PDF p. 98 · Q3
+
+Build an 8×1 MUX from 2×1 MUXes. How many are needed, and which input is chosen for $S_2S_1S_0=011$?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Level 1: 4 MUXes with select $S_0$ for the pairs $I_0I_1$, $I_2I_3$, $I_4I_5$, $I_6I_7$
+- Level 2: 2 MUXes with select $S_1$
+- Level 3: 1 MUX with select $S_2$
+
+**Answer:** **$4+2+1=7$ MUXes in 3 levels.**
+
+For 011: $S_0=1$ passes $I_1,I_3,I_5,I_7$. $S_1=1$ passes $I_3$ and $I_7$. $S_2=0$ passes **$I_3$**.
+
+</details>
+
+---
+
+**Question 14** · PDF p. 99 · Q1
+
+Implement $F=A\oplus B\oplus C$ with a multiplexer.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Take an 8×1 MUX with $S_2S_1S_0=ABC$. The data input $D_i$ is the value of $F$ in row $i$.
+
+$F=1$ for an odd number of 1s: 001, 010, 100, 111.
+
+**Answer:** **$D_1=D_2=D_4=D_7=1$ and $D_0=D_3=D_5=D_6=0$.**
+
+</details>
+
+---
+
+**Question 15** · PDF p. 100 · GATE CSE 2007
+
+Only one multiplexer and one inverter may be used to implement **any** Boolean function of $n$ variables. What is the minimum size of the multiplexer?
+
+Options:
+
+- (1) $2^n$ to 1
+- (2) $2^{n+1}$ to 1
+- (3) $2^{n-1}$ to 1
+- (4) $2^{n-2}$ to 1
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Put $n-1$ variables on the select lines. For each of their $2^{n-1}$ combinations, $F$ depends only on the last variable $x$. It is one of $0,\ 1,\ x,\ \bar{x}$.
+
+The inverter makes $\bar{x}$ once for all inputs. **Option 3: $2^{n-1}$ to 1.**
+
+A $2^{n-2}$ to 1 MUX would need functions of two variables at its inputs, which one inverter cannot make in general.
+
+</details>
+
+---
+
+**Question 16** · PDF p. 102 · Rack Your Brain
+
+Two 2×1 MUXes are connected as shown. Write $F(A,B,C)$ in canonical SOP form.
+
+<svg viewBox="0 0 290 135" width="290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="45" y="14" width="44" height="64" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="67.0" y="51.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="49" y="32" font-size="10" text-anchor="start" fill="#111">I0</text><text x="49" y="68" font-size="10" text-anchor="start" fill="#111">I1</text><rect x="150" y="14" width="44" height="64" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="172.0" y="51.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="154" y="32" font-size="10" text-anchor="start" fill="#111">I0</text><text x="154" y="68" font-size="10" text-anchor="start" fill="#111">I1</text><text x="12" y="32" font-size="13" text-anchor="middle" fill="#111">A</text><path d="M20 28 L45 28" fill="none" stroke="#111" stroke-width="1.6"/><text x="12" y="68" font-size="13" text-anchor="middle" fill="#111">1</text><path d="M20 64 L45 64" fill="none" stroke="#111" stroke-width="1.6"/><path d="M89 28 L150 28" fill="none" stroke="#111" stroke-width="1.6"/><text x="118" y="22" font-size="11" text-anchor="middle" fill="#111">g</text><path d="M194 46 L235 46" fill="none" stroke="#111" stroke-width="1.6"/><text x="246" y="50" font-size="13" text-anchor="middle" fill="#111">F</text><path d="M67 78 L67 112" fill="none" stroke="#111" stroke-width="1.6"/><text x="67" y="127" font-size="12" text-anchor="middle" fill="#111">B</text><path d="M172 78 L172 112" fill="none" stroke="#111" stroke-width="1.6"/><text x="172" y="127" font-size="12" text-anchor="middle" fill="#111">C</text><circle cx="67" cy="96" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M67 96 L125 96 L125 64 L150 64" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- First MUX ($I_0=A$, $I_1=1$, select $B$): $g=\bar{B}A+B=A+B$
+- Second MUX ($I_0=g$, $I_1=B$, select $C$): $F=\bar{C}(A+B)+CB$
+
+Rows with $C=0$ and $A+B=1$: 2, 4, 6. Rows with $C=1$ and $B=1$: 3, 7.
+
+**Answer:** **$F=\Sigma m(2,3,4,6,7)$**, in minimal form $B+A\bar{C}$.
+
+</details>
+
+---
+
+**Question 17** · PDF p. 103 · Q1
+
+In the circuit $f=AB+C$ the line $C$ may be stuck at 0 (s-a-0). Which test inputs show this fault?
+
+<svg viewBox="0 0 290 115" width="290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M36 27 L60 27" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="31" font-size="12" text-anchor="end" fill="#111">A</text><path d="M36 43 L60 43" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="47" font-size="12" text-anchor="end" fill="#111">B</text><path d="M60 20 H78 A15 15 0 0 1 78 50 H60 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M93 35 L130 35 L130 52 L158 52" fill="none" stroke="#111" stroke-width="1.6"/><path d="M36 85 L130 85 L130 68 L158 68" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="89" font-size="12" text-anchor="end" fill="#111">C</text><text x="80" y="90" font-size="14" text-anchor="middle" fill="#c5221f">✕</text><text x="80" y="106" font-size="11" text-anchor="middle" fill="#c5221f">s-a-0 ?</text><path d="M152 45 Q177 45 191 60 Q177 75 152 75 Q162 60 152 45 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M191 60 L230 60" fill="none" stroke="#111" stroke-width="1.6"/><text x="240" y="64" font-size="13" text-anchor="middle" fill="#111">f</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- To see $C$ at the output, the other input of the OR gate must be 0: $AB=0$.
+- To see "stuck at 0", put the opposite value on the line: $C=1$.
+
+**Test vectors: $ABC=001,\ 011,\ 101$.**
+
+Good circuit: $f=1$. If $C$ is stuck at 0: $f=0$. One of these vectors is enough.
+
+</details>
+
+---
 
 ## 19. Common mistakes
 

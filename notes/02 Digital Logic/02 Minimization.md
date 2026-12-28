@@ -382,15 +382,15 @@ $$F=\bar{C}\bar{E}+\bar{A}CE$$
 
 ### Example 1 (easy): read a group
 
-In a 4-variable map a group has cells 1, 3, 9, 11. Write the term.
+**Question:** In a 4-variable map a group has cells 1, 3, 9, 11. Write the term.
 
-In binary: 0001, 0011, 1001, 1011. $B=0$ and $D=1$ stay the same. The term is $\bar{B}D$. It is a quad that wraps from top to bottom.
+**Solution:** In binary: 0001, 0011, 1001, 1011. $B=0$ and $D=1$ stay the same. The term is $\bar{B}D$. It is a quad that wraps from top to bottom.
 
 ### Example 2 (easy): expression to minimal SOP
 
-Minimize $F=\bar{A}B+ABC+\bar{A}\bar{B}\bar{C}$.
+**Question:** Minimize $F=\bar{A}B+ABC+\bar{A}\bar{B}\bar{C}$.
 
-Cells: $\bar{A}B$ → 2, 3; $ABC$ → 7; $\bar{A}\bar{B}\bar{C}$ → 0. So $F=\Sigma m(0,2,3,7)$.
+**Solution:** Cells: $\bar{A}B$ → 2, 3; $ABC$ → 7; $\bar{A}\bar{B}\bar{C}$ → 0. So $F=\Sigma m(0,2,3,7)$.
 
 Pairs: (0,2) → $\bar{A}\bar{C}$, (2,3) → $\bar{A}B$, (3,7) → $BC$. Cell 0 and cell 7 make the first and last essential, and together they cover everything.
 
@@ -400,7 +400,9 @@ The term $\bar{A}B$ is the consensus term from topic 02.01.
 
 ### Example 3 (GATE level): PIs and EPIs
 
-Find the number of PIs and EPIs of $F(A,B,C,D)=\Sigma m(4,5,6,7,8,10,11,15)$.
+**Question:** Find the number of PIs and EPIs of $F(A,B,C,D)=\Sigma m(4,5,6,7,8,10,11,15)$.
+
+**Solution:**
 
 - Quad 4, 5, 6, 7 → $\bar{A}B$
 - Pairs not inside the quad: (7,15) → $BCD$, (8,10) → $A\bar{B}\bar{D}$, (10,11) → $A\bar{B}C$, (11,15) → $ACD$
@@ -411,9 +413,9 @@ The two left cells 11 and 15 are both in $ACD$, so the minimal SOP is $\bar{A}B+
 
 ### Example 4 (GATE level): SOP and POS with don't cares
 
-$F(W,X,Y,Z)=\Sigma m(1,3,7,11,15)+\Sigma d(0,2,5)$.
+**Question:** Find the minimal SOP and the minimal POS of $F(W,X,Y,Z)=\Sigma m(1,3,7,11,15)+\Sigma d(0,2,5)$.
 
-**SOP:** $YZ$ covers 3, 7, 11, 15 and is essential. Cell 1 is left. Use 0, 1, 2, 3 → $\bar{W}\bar{X}$, or 1, 3, 5, 7 → $\bar{W}Z$. Both give 4 literals, so there are 2 minimal SOPs.
+**Solution:** **SOP:** $YZ$ covers 3, 7, 11, 15 and is essential. Cell 1 is left. Use 0, 1, 2, 3 → $\bar{W}\bar{X}$, or 1, 3, 5, 7 → $\bar{W}Z$. Both give 4 literals, so there are 2 minimal SOPs.
 
 **POS:** the zeros are 4, 6, 8, 9, 10, 12, 13, 14. All cells with $Z=0$ are 0 or X → $(Z)$. Cells 8, 9, 12, 13 → $(\bar{W}+Y)$.
 
@@ -421,38 +423,322 @@ $$F=Z(\bar{W}+Y)\quad(3\text{ literals})$$
 
 The POS is cheaper. As a function it equals $\bar{W}Z+YZ$, so it agrees with the second SOP but not with the first one: $\bar{W}\bar{X}+YZ$ is 1 at the don't cares 0 and 2.
 
-### Answers to the questions in the PDF
+## Questions from the PDF, with solutions
 
-Try each one first, then check. All answers were checked by a program.
+Every question of the PDF is here, in its own order where possible. Try it first, then open the solution. Page numbers are PDF page numbers.
 
-- **p. 38–39** · 2-variable map, $F$ = 1 for 00 and 01
-  - Answer: $\bar{A}$, by SOP and by POS
-- **p. 40** · $\Sigma m(0,1,2,4,5)$
-  - Answer: $\bar{B}+\bar{A}\bar{C}$
-- **p. 40** · $\Pi M(3,6,7)$
-  - Answer: $(\bar{B}+\bar{C})(\bar{A}+\bar{B})$
-- **p. 40–41** · $F(y,z,w,x)=\Sigma m(1,4,5,7,9,13,14,15)$
-  - Answer: $\bar{w}x+xz+\bar{w}\bar{y}z+wyz$ (10 literals)
-- **p. 43** · Map of Fig. 1.47
-  - Answer: 5 PIs, 4 EPIs; the four corners are redundant
-- **p. 43** · Count PIs and EPIs (left open in the PDF)
-  - Answer: **6 PIs, 2 EPIs** ($\bar{B}\bar{D}$, $BC$)
-- **p. 44** · $F(y,z,w,x)=\Sigma m(3,4,5,7,9,13,14,15)$
-  - Answer: 5 PIs, 4 EPIs; $xz$ is redundant
-- **p. 46** · Q7: $\Sigma m(1,2,5,12)+\Sigma d(0,7,8,10,13,15)$
-  - Answer: $\bar{y}\bar{w}+\bar{x}\bar{z}w$ and either $x\bar{z}\bar{w}$ or $xy\bar{z}$ (8 literals)
-- **p. 47** · $\Sigma m(0,2,4,5,6,7,8,10,13,15)$
-  - Answer: $\bar{B}\bar{D}+BD$ and either $\bar{A}B$ or $\bar{A}\bar{D}$: 2 answers
-- **p. 48** · Q8: $\Sigma m(0,4,5,10,11,13,15)$
-  - Answer: 2 EPIs, 3 minimal SOPs
-- **p. 49** · VEM of $f(x,y,z)=\Sigma m(1,2,3,5,6)$, $z$ entered
-  - Answer: cells 00, 01, 10, 11 hold $z,\ 1,\ z,\ \bar{z}$
-- **p. 50** · Q9: VEM with $D$, $\bar{D}$ and a don't care
-  - Answer: $\bar{X}Y+\bar{X}D+X\bar{Z}\bar{D}$
-- **p. 51** · Q10: minimal POS
-  - Answer: $(p+q)(r+s)(\bar{p}+\bar{q})(\bar{r}+\bar{s})$ (8 literals)
-- **p. 51** · GATE 2003: literals in POS and SOP
-  - Answer: (9, 8) for the map as printed; the PDF gives (9, 10)
+**Question 1** · PDF p. 38–39 · Example
+
+Find the simplest SOP and the simplest POS for this truth table with a 2-variable K-map.
+
+| $A$ | $B$ | $F$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**SOP:** the two 1s (cells 0, 1) form a pair. $B$ changes, $A=0$ stays: $F=\bar{A}$.
+
+**POS:** the two 0s (cells 2, 3) form a pair. $B$ changes, $A=1$ stays, and in POS a 1 is written complemented: $F=\bar{A}$.
+
+Both give **$F=\bar{A}$**.
+
+</details>
+
+---
+
+**Question 2** · PDF p. 40 · Example
+
+Minimize $F(A,B,C)=\Sigma m(0,1,2,4,5)$.
+
+<svg viewBox="0 0 236 124" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">BC</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">A</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">0</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">1</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Quad 0, 1, 4, 5: only $B=0$ stays → $\bar{B}$
+- Cell 2 is left. Pair 0, 2: $A=0$, $C=0$ stay → $\bar{A}\bar{C}$
+
+**Answer:** **$F=\bar{B}+\bar{A}\bar{C}$**
+
+</details>
+
+---
+
+**Question 3** · PDF p. 40 · Example
+
+Minimize $F(A,B,C)=\Pi M(3,6,7)$ as a POS.
+
+<svg viewBox="0 0 236 124" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">BC</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">A</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">0</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">1</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="152.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Group the **zeros**. In POS a 0 is written as the variable, a 1 as its complement.
+
+- Pair 3, 7: $B=1$, $C=1$ stay → $(\bar{B}+\bar{C})$
+- Pair 6, 7: $A=1$, $B=1$ stay → $(\bar{A}+\bar{B})$
+
+**Answer:** **$F=(\bar{B}+\bar{C})(\bar{A}+\bar{B})$**
+
+</details>
+
+---
+
+**Question 4** · PDF p. 40–41 · Example
+
+Minimize $F(y,z,w,x)=\Sigma m(1,4,5,7,9,13,14,15)$. How many literals does the minimal SOP have?
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">wx</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">yz</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="108.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Quad 5, 7, 13, 15 → $xz$ (2 literals)
+- Quad 1, 5, 9, 13 → $\bar{w}x$ (2)
+- Cell 4: pair 4, 5 → $\bar{w}\bar{y}z$ (3)
+- Cell 14: pair 14, 15 → $wyz$ (3)
+
+**Answer:** **$F=\bar{w}x+xz+\bar{w}\bar{y}z+wyz$, 10 literals.** Using two pairs instead of the quad 1, 5, 9, 13 would give 14 literals, so take the biggest groups first.
+
+</details>
+
+---
+
+**Question 5** · PDF p. 43 · Example (Fig. 1.47)
+
+Find the number of prime implicants (PIs) and essential prime implicants (EPIs).
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CD</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">AB</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="64.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="152.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Four corners 0, 2, 8, 10 → $\bar{B}\bar{D}$
+- Pairs (0,1), (2,6), (8,12), (10,11)
+
+**5 PIs.** Cells 1, 6, 12 and 11 are each covered by only one PI, so the four pairs are essential: **4 EPIs.** The four pairs already cover the corners, so the quad is redundant.
+
+</details>
+
+---
+
+**Question 6** · PDF p. 43 · Rack Your Brain
+
+Find the number of prime implicants and essential prime implicants.
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CD</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">AB</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The 1s are $\Sigma m(0,1,2,5,6,7,8,10,14,15)$. The prime implicants are:
+
+- 0, 2, 8, 10 → $\bar{B}\bar{D}$
+- 6, 7, 14, 15 → $BC$
+- 2, 6, 10, 14 → $C\bar{D}$
+- 0, 1 → $\bar{A}\bar{B}\bar{C}$
+- 1, 5 → $\bar{A}\bar{C}D$
+- 5, 7 → $\bar{A}BD$
+
+That is **6 PIs**. Cell 8 is only in $\bar{B}\bar{D}$ and cell 15 only in $BC$. All other cells are in two or more PIs. So there are **2 EPIs**.
+
+</details>
+
+---
+
+**Question 7** · PDF p. 44 · Example
+
+For $F(y,z,w,x)=\Sigma m(3,4,5,7,9,13,14,15)$ find the PIs, the EPIs and the minimal SOP.
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">wx</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">yz</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="152.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="108.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+| PI | Cells | Essential? |
+|---|---|---|
+| $\bar{w}\bar{y}z$ | 4, 5 | yes, 4 |
+| $wx\bar{y}$ | 3, 7 | yes, 3 |
+| $wyz$ | 14, 15 | yes, 14 |
+| $\bar{w}xy$ | 9, 13 | yes, 9 |
+| $xz$ | 5, 7, 13, 15 | no |
+
+**5 PIs, 4 EPIs.** The EPIs cover all cells, so the quad is redundant:
+
+**Answer:** **$F=\bar{w}\bar{y}z+wx\bar{y}+wyz+\bar{w}xy$**
+
+</details>
+
+---
+
+**Question 8** · PDF p. 46 · Q7
+
+Minimize $F(x,y,z,w)=\Sigma m(1,2,5,12)+\Sigma d(0,7,8,10,13,15)$.
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">zw</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">xy</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="64.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Cell 2: quad 0, 2, 8, 10 → $\bar{y}\bar{w}$
+- Cells 1 and 5: pair 1, 5 → $\bar{x}\bar{z}w$ covers both at once
+- Cell 12: pair 8, 12 → $x\bar{z}\bar{w}$, or pair 12, 13 → $xy\bar{z}$
+
+**Answer:** **$F=\bar{y}\bar{w}+\bar{x}\bar{z}w+x\bar{z}\bar{w}$ or $F=\bar{y}\bar{w}+\bar{x}\bar{z}w+xy\bar{z}$, 8 literals each.**
+
+Taking the quad 5, 7, 13, 15 ($yw$) for cell 5 leaves cell 1 alone and needs a fourth term: 10 literals, not minimal.
+
+</details>
+
+---
+
+**Question 9** · PDF p. 47 · Example
+
+How many minimal SOP expressions does this map have?
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CD</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">AB</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- $\bar{B}\bar{D}$ (0, 2, 8, 10) is essential because of 8 and 10.
+- $BD$ (5, 7, 13, 15) is essential because of 13 and 15.
+- Cells 4 and 6 are left. Both are covered by $\bar{A}B$ (4, 5, 6, 7) and also by $\bar{A}\bar{D}$ (0, 2, 4, 6).
+
+**2 minimal SOPs:** $\bar{B}\bar{D}+BD+\bar{A}B$ and $\bar{B}\bar{D}+BD+\bar{A}\bar{D}$
+
+</details>
+
+---
+
+**Question 10** · PDF p. 48 · Q8
+
+Find the number of minimal SOPs of this map. ($AB$ is on top, $CD$ on the left.)
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">AB</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CD</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The 1s are $\Sigma m(0,4,5,10,11,13,15)$. All PIs are pairs:
+
+- $P$ = (0,4) → $\bar{A}\bar{C}\bar{D}$, **essential** for 0
+- $Q$ = (4,5) → $\bar{A}B\bar{C}$
+- $R$ = (5,13) → $B\bar{C}D$
+- $S$ = (13,15) → $ABD$
+- $T$ = (15,11) → $ACD$
+- $V$ = (10,11) → $A\bar{B}C$, **essential** for 10
+
+$P$ and $V$ cover 0, 4, 10, 11. Cells 5, 13, 15 are left. Two more pairs are enough: $R+S$, $R+T$ or $Q+S$.
+
+**3 minimal SOPs:** $P+V+R+S$, $P+V+R+T$, $P+V+Q+S$
+
+</details>
+
+---
+
+**Question 11** · PDF p. 49 · Example
+
+Draw the variable entered map (VEM) of $f(x,y,z)=\Sigma m(1,2,3,5,6)$ with $z$ as the entered variable.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Take the rows in pairs with the same $x,y$ and compare $f$ with $z$:
+
+| $x$ | $y$ | $f$ for $z=0$, $z=1$ | Cell |
+|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0, 1 | $z$ |
+| 0 | 1 | 1, 1 | 1 |
+| 1 | 0 | 0, 1 | $z$ |
+| 1 | 1 | 1, 0 | $\bar{z}$ |
+
+</details>
+
+---
+
+**Question 12** · PDF p. 50 · Q9
+
+Find the minimal expression for this VEM. ($XY$ is on top, $Z$ on the left, $\phi$ is a don't care.)
+
+<svg viewBox="0 0 236 124" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">XY</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">Z</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">0</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">1</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="152.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D'</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D'</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">D</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">φ</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**Step 1:** set $D$ and $\bar{D}$ to 0. Only the column $XY=01$ is 1 → $\bar{X}Y$
+
+**Step 2, for $D$:** cells with $D$ are 1, the 1s already used become don't cares. Columns 00 and 01 together → $\bar{X}$, so the term is $\bar{X}D$
+
+**Step 3, for $\bar{D}$:** cells $XY=11$ and $10$ with $Z=0$ → $X\bar{Z}$, so the term is $X\bar{Z}\bar{D}$
+
+**Answer:** **$F=\bar{X}Y+\bar{X}D+X\bar{Z}\bar{D}$**
+
+</details>
+
+---
+
+**Question 13** · PDF p. 51 · Q10
+
+Find the minimal POS of $f(p,q,r,s)=\Pi M(0,1,2,3,4,7,$ $8,11,12,13,14,15)$.
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">rs</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">pq</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="152.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="64.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="108.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="152.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Group the zeros into four quads:
+
+- 0, 1, 2, 3 ($p=0,q=0$) → $(p+q)$
+- 12, 13, 14, 15 ($p=1,q=1$) → $(\bar{p}+\bar{q})$
+- 0, 4, 8, 12 ($r=0,s=0$) → $(r+s)$
+- 3, 7, 11, 15 ($r=1,s=1$) → $(\bar{r}+\bar{s})$
+
+All four are essential.
+
+**Answer:** **$f=(p+q)(r+s)(\bar{p}+\bar{q})(\bar{r}+\bar{s})$, 8 literals.** It equals $(p\oplus q)(r\oplus s)$.
+
+</details>
+
+---
+
+**Question 14** · PDF p. 51 · GATE CSE 2003
+
+The literal count of an expression is the number of literals that appear in it, each time counted. For example, $xy+x\bar{z}$ has the count 4. What are the minimum literal counts of the POS and the SOP of this map? (X = don't care)
+
+<svg viewBox="0 0 236 192" width="236" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M18 16 L44 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="41" y="20" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">zw</text><text x="16" y="37" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">xy</text><text x="66.0" y="34" font-size="12" text-anchor="middle" fill="#111">00</text><text x="110.0" y="34" font-size="12" text-anchor="middle" fill="#111">01</text><text x="154.0" y="34" font-size="12" text-anchor="middle" fill="#111">11</text><text x="198.0" y="34" font-size="12" text-anchor="middle" fill="#111">10</text><text x="29" y="62.0" font-size="12" text-anchor="middle" fill="#111">00</text><text x="29" y="96.0" font-size="12" text-anchor="middle" fill="#111">01</text><text x="29" y="130.0" font-size="12" text-anchor="middle" fill="#111">11</text><text x="29" y="164.0" font-size="12" text-anchor="middle" fill="#111">10</text><path d="M44 40 L220 40" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 74 L220 74" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 108 L220 108" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 142 L220 142" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 176 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M44 40 L44 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M88 40 L88 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M132 40 L132 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M176 40 L176 176" fill="none" stroke="#111" stroke-width="1.2"/><path d="M220 40 L220 176" fill="none" stroke="#111" stroke-width="1.2"/><text x="84" y="70" font-size="8.5" text-anchor="end" fill="#777">0</text><text x="64.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="128" y="70" font-size="8.5" text-anchor="end" fill="#777">1</text><text x="108.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="70" font-size="8.5" text-anchor="end" fill="#777">3</text><text x="152.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="70" font-size="8.5" text-anchor="end" fill="#777">2</text><text x="196.0" y="62.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="84" y="104" font-size="8.5" text-anchor="end" fill="#777">4</text><text x="64.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="128" y="104" font-size="8.5" text-anchor="end" fill="#777">5</text><text x="108.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="172" y="104" font-size="8.5" text-anchor="end" fill="#777">7</text><text x="152.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="216" y="104" font-size="8.5" text-anchor="end" fill="#777">6</text><text x="196.0" y="96.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="84" y="138" font-size="8.5" text-anchor="end" fill="#777">12</text><text x="64.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">1</text><text x="128" y="138" font-size="8.5" text-anchor="end" fill="#777">13</text><text x="108.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="172" y="138" font-size="8.5" text-anchor="end" fill="#777">15</text><text x="152.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="216" y="138" font-size="8.5" text-anchor="end" fill="#777">14</text><text x="196.0" y="130.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="84" y="172" font-size="8.5" text-anchor="end" fill="#777">8</text><text x="64.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text><text x="128" y="172" font-size="8.5" text-anchor="end" fill="#777">9</text><text x="108.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="172" y="172" font-size="8.5" text-anchor="end" fill="#777">11</text><text x="152.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">0</text><text x="216" y="172" font-size="8.5" text-anchor="end" fill="#777">10</text><text x="196.0" y="164.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">X</text></svg>
+
+Options:
+
+- (1) (11, 9)
+- (2) (9, 13)
+- (3) (9, 10)
+- (4) (11, 11)
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**POS, group the zeros** (3, 4, 6, 9, 11, 14):
+
+- pair 4, 6 → $(x+\bar{y}+w)$
+- 6, 14 with X at 7, 15 → $(\bar{y}+\bar{z})$
+- 3, 11 with X at 7, 15 → $(\bar{z}+\bar{w})$
+- 9, 11 with X at 8, 10 → $(\bar{x}+y)$
+
+$F=(\bar{y}+\bar{z})(\bar{z}+\bar{w})(\bar{x}+y)(x+\bar{y}+w)$: $2+2+2+3=$ **9 literals**.
+
+**SOP:** this is the same map as in Q7 above: $\bar{y}\bar{w}+\bar{x}\bar{z}w+x\bar{z}\bar{w}$, **8 literals**.
+
+So the map as printed gives **(9, 8)**. The PDF marks option 3, (9, 10), which counts the non-minimal SOP with 4 terms.
+
+</details>
+
+---
 
 ## 12. Common mistakes
 

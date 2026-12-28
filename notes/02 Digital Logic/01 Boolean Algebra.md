@@ -452,13 +452,15 @@ The staircase light (one lamp, two 2-way switches) is an XOR or XNOR circuit: ch
 
 ### Example 1 (easy): simplify
 
-Simplify $F=\bar{X}Y+XY+X\bar{Y}Z$.
+**Question:** Simplify $F=\bar{X}Y+XY+X\bar{Y}Z$.
 
-$F=Y(\bar{X}+X)+X\bar{Y}Z=Y+\bar{Y}(XZ)=Y+XZ$ by the redundant literal rule.
+**Solution:** $F=Y(\bar{X}+X)+X\bar{Y}Z=Y+\bar{Y}(XZ)=Y+XZ$ by the redundant literal rule.
 
 ### Example 2 (easy): canonical forms
 
-Write $F(A,B,C)=A+\bar{B}C$ in both canonical forms.
+**Question:** Write $F(A,B,C)=A+\bar{B}C$ in both canonical forms.
+
+**Solution:**
 
 - $A$ covers all rows with $A=1$: 4, 5, 6, 7.
 - $\bar{B}C$ covers rows with $B=0$, $C=1$: 1, 5.
@@ -467,7 +469,9 @@ $$F=\Sigma m(1,4,5,6,7)=\Pi M(0,2,3)$$
 
 ### Example 3 (GATE level): unknown function in a circuit
 
-Let $f=f_1f_2+f_3$ with $f_1=\Sigma m(0,2,5,9)$, $f_3=\Sigma m(2,7)$ and $f=\Sigma m(2,5,7,9)$. What must $f_2$ contain?
+**Question:** Let $f=f_1f_2+f_3$ with $f_1=\Sigma m(0,2,5,9)$, $f_3=\Sigma m(2,7)$ and $f=\Sigma m(2,5,7,9)$. What must $f_2$ contain?
+
+**Solution:**
 
 - 5 and 9 are in $f$ but not in $f_3$, so they must come from $f_1f_2$: **$f_2$ must contain 5 and 9**.
 - 0 is in $f_1$ but not in $f$: **$f_2$ must not contain 0**.
@@ -478,17 +482,19 @@ So $f_2$ is not unique. In an MCQ, pick the option that breaks no rule.
 
 ### Example 4 (GATE level): glitch from delay
 
-The inverter has a delay of 10 ns and the AND gate 20 ns. $A$ goes from 0 to 1 at $t=0$. For how long is $Z$ high?
+**Question:** The inverter has a delay of 10 ns and the AND gate 20 ns. $A$ goes from 0 to 1 at $t=0$. For how long is $Z$ high?
 
 <svg viewBox="0 0 420 260" width="420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="10" y="54" font-size="13" text-anchor="middle" fill="#111">A</text><path d="M18 50 L80 50" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="35" cy="50" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M80 40 L98 50 L80 60 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="101.6" cy="50" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="90" y="30" font-size="11" text-anchor="middle" fill="#111">10 ns</text><path d="M105.2 50 L150 50 L150 57 L180 57" fill="none" stroke="#111" stroke-width="1.6"/><text x="140" y="42" font-size="13" text-anchor="middle" fill="#111">P</text><path d="M35 50 L35 73 L180 73" fill="none" stroke="#111" stroke-width="1.6"/><path d="M180 50 H198 A15 15 0 0 1 198 80 H180 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><text x="196" y="42" font-size="11" text-anchor="middle" fill="#111">20 ns</text><path d="M213 65 L233 65" fill="none" stroke="#111" stroke-width="1.6"/><text x="241" y="69" font-size="13" text-anchor="middle" fill="#111">Z</text><path d="M80 125 L360 125" fill="none" stroke="#111" stroke-width="1"/><path d="M80 125 L120 125 L120 105 L360 105" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="72" y="120" font-size="12" text-anchor="end" fill="#111">A</text><path d="M80 170 L360 170" fill="none" stroke="#111" stroke-width="1"/><path d="M80 150 L170 150 L170 170 L360 170" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="72" y="165" font-size="12" text-anchor="end" fill="#111">P = A'</text><path d="M80 215 L360 215" fill="none" stroke="#111" stroke-width="1"/><path d="M80 215 L220 215 L220 195 L270 195 L270 215 L360 215" fill="none" stroke="#b3261e" stroke-width="2.2"/><text x="72" y="210" font-size="12" text-anchor="end" fill="#111">Z = A·P</text><path d="M120 100 L120 222" fill="none" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/><text x="120" y="238" font-size="11" text-anchor="middle" fill="#111">0</text><path d="M170 100 L170 222" fill="none" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/><text x="170" y="238" font-size="11" text-anchor="middle" fill="#111">10</text><path d="M220 100 L220 222" fill="none" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/><text x="220" y="238" font-size="11" text-anchor="middle" fill="#111">20</text><path d="M270 100 L270 222" fill="none" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/><text x="270" y="238" font-size="11" text-anchor="middle" fill="#111">30</text><text x="230" y="254" font-size="11" text-anchor="middle" fill="#111">time (ns)</text></svg>
 
-Logically $Z=A\bar{A}=0$ always. But $P$ falls only at 10 ns, so from 0 to 10 ns both AND inputs are 1. The AND gate shows this 20 ns later, from 20 to 30 ns. **$Z$ is high for 10 ns.**
+**Solution:** Logically $Z=A\bar{A}=0$ always. But $P$ falls only at 10 ns, so from 0 to 10 ns both AND inputs are 1. The AND gate shows this 20 ns later, from 20 to 30 ns. **$Z$ is high for 10 ns.**
 
 The width of the glitch is the difference between the two path delays. The delay of the last gate only shifts it.
 
 ### Example 5 (GATE level): is this gate universal?
 
-A gate gives $F(P,Q)=\bar{P}+Q$, and the constant 0 is available. Can it build everything?
+**Question:** A gate gives $F(P,Q)=\bar{P}+Q$, and the constant 0 is available. Can it build everything?
+
+**Solution:**
 
 - $F(P,0)=\bar{P}$: NOT.
 - $F(\bar{P},Q)=P+Q$: OR.
@@ -521,40 +527,336 @@ Without the constant it is not: $F(1,1)=1$, so with all inputs 1 every circuit b
 
 NAND has none of the five, so it is complete alone. $\{\oplus,\ \text{AND}\}$ needs the constant 1.
 
-### Answers to the questions in the PDF
+## Questions from the PDF, with solutions
 
-Try each one first, then check. Open questions of the PDF are answered here too.
+Every question of the PDF is here, in its own order where possible. Try it first, then open the solution. Page numbers are PDF page numbers.
 
-- **p. 7** · Loop of inverter, buffer, inverter: clock period?
-  - Answer: No oscillation: the number of inversions is even
-- **p. 18** · 30 XOR gates in a chain, all with 1
-  - Answer: $Y=A$
-- **p. 27** · Number of $m$-valued functions of $n$ variables with $k$ values
-  - Answer: $m^{\,k^n}$
-- **p. 27** · Q1: canonical SOP of $p'q+pqr+r'$
-  - Answer: $\Sigma m(0,2,3,4,6,7)$
-- **p. 29** · Venn diagram with $A$ and $B\cap C$ shaded
-  - Answer: $A+BC$
-- **p. 29** · Q2: $(X+Y)(X+Z)$
-  - Answer: $X+YZ$
-- **p. 31** · Q3: circuit with three AND gates and an OR
-  - Answer: $\Sigma m(1,3,5)=\Pi M(0,2,4,6,7)$
-- **p. 31** · Q4: find $f_2$
-  - Answer: $\Sigma m(6,8)$; only 8 is forced, 6 is optional
-- **p. 36** · Q5: simplest SOP
-  - Answer: $AB+BC+CA$
-- **p. 36** · Q6: simplest POS
-  - Answer: $(X+Y)(X+Z)(Y+Z)$
-- **p. 56** · Lamp with two 2-way switches
-  - Answer: XOR (or XNOR, by wiring)
-- **p. 58** · Q11: which gate is universal?
-  - Answer: $\bar{P}+Q$, if the constant 0 is available
-- **p. 59** · Q12: 20 XOR gates in a chain, start 1, shared input $X$
-  - Answer: $1$
-- **p. 59** · Q13: inverter 10 ns, XOR 20 ns, input rises at $t_0$
-  - Answer: Output is 0 from $t_0+20$ to $t_0+30$ ns, else 1
-- **p. 60** · Q14: NOT, AND, XOR of 20 ns each
-  - Answer: High for 40 ns (20 to 60 ns)
+**Question 1** · PDF p. 7 · Rack Your Brain
+
+An inverter, a buffer and another inverter are connected in a chain. Each gate has the delay $t_{pd}$. The output $Y$ is fed back to the input $A$. What is the clock period of the waveform at $Y$?
+
+<svg viewBox="0 0 290 100" width="290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="16" y="34" font-size="13" text-anchor="middle" fill="#111">A</text><path d="M24 40 L60 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M60 30 L78 40 L60 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="81.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M85.2 40 L125 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M125 30 L143 40 L125 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><path d="M143 40 L185 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M185 30 L203 40 L185 50 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="206.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M210.2 40 L262 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="44" font-size="13" text-anchor="middle" fill="#111">Y</text><circle cx="38" cy="40" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><circle cx="240" cy="40" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M38 40 L38 80 L240 80 L240 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="70" y="22" font-size="11" text-anchor="middle" fill="#111">t_pd</text><text x="135" y="22" font-size="11" text-anchor="middle" fill="#111">t_pd</text><text x="195" y="22" font-size="11" text-anchor="middle" fill="#111">t_pd</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Go once round the loop and count the inversions: NOT, buffer, NOT give **2** inversions, an even number.
+
+So a value that travels round the loop comes back unchanged. $A=0$ keeps $A=0$, and $A=1$ keeps $A=1$.
+
+**There is no oscillation, so there is no clock period.** The loop only holds its value, like a latch. A ring oscillator needs an **odd** number of inversions; then the period is $2n\,t_{pd}$.
+
+</details>
+
+---
+
+**Question 2** · PDF p. 18 · Rack Your Brain
+
+30 XOR gates are connected in a chain. The first gate gets $A$ and 1. Every next gate gets the output of the gate before and 1. Find $Y$.
+
+<svg viewBox="0 0 320 115" width="320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="12" y="36" font-size="13" text-anchor="middle" fill="#111">A</text><path d="M20 32 L56 32" fill="none" stroke="#111" stroke-width="1.6"/><text x="12" y="96" font-size="13" text-anchor="middle" fill="#111">1</text><path d="M20 92 L150 92" fill="none" stroke="#111" stroke-width="1.6"/><path d="M150 92 L205 92" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M205 92 L222 92 L222 48 L236 48" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="38" cy="92" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M38 92 L38 48 L56 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M57 25 Q82 25 96 40 Q82 55 57 55 Q67 40 57 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M51 25 Q61 40 51 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M96 40 L112 40 L112 32 L126 32" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="108" cy="92" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M108 92 L108 48 L126 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M127 25 Q152 25 166 40 Q152 55 127 55 Q137 40 127 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M121 25 Q131 40 121 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M166 40 L180 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M180 40 L212 40" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M212 40 L212 32 L236 32" fill="none" stroke="#111" stroke-width="1.6"/><path d="M237 25 Q262 25 276 40 Q262 55 237 55 Q247 40 237 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M231 25 Q241 40 231 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M276 40 L296 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="306" y="44" font-size="13" text-anchor="middle" fill="#111">Y</text><text x="150" y="16" font-size="11" text-anchor="middle" fill="#111">30 XOR gates</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$A\oplus1=\bar{A}$, so every gate inverts once.
+
+After 2 gates: $\bar{A}\oplus1=A$. After an even number of gates the value is $A$ again.
+
+30 is even, so **$Y=A$**.
+
+</details>
+
+---
+
+**Question 3** · PDF p. 27 · Rack Your Brain
+
+How many $m$-ary functions of $n$ $k$-ary variables are possible? (Each variable can take $k$ different values, and the output can take $m$ different values.)
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Rows in the truth table: each of the $n$ variables has $k$ values, so $k^n$ rows.
+- Each row can be filled in $m$ ways, independently.
+
+**Number of functions $=m^{\,k^n}$.** Check with binary: $m=k=2$ gives $2^{2^n}$.
+
+</details>
+
+---
+
+**Question 4** · PDF p. 27 · Q1
+
+Write $f(p,q,r)=p'q+pqr+r'$ in canonical SOP form.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Add the missing variables to each term:
+
+- $p'q=p'q(r+r')=p'qr+p'qr'$ → 3, 2
+- $pqr$ → 7
+- $r'=(p+p')(q+q')r'$ → $pqr',\ pq'r',\ p'qr',\ p'q'r'$ → 6, 4, 2, 0
+
+Minterm 2 appears twice, so write it once.
+
+**Answer:** **$f=p'q'r'+p'qr'+p'qr+pq'r'+pqr'+pqr=\Sigma m(0,2,3,4,6,7)$**
+
+</details>
+
+---
+
+**Question 5** · PDF p. 29 · Rack Your Brain
+
+Find the Boolean expression of the shaded area.
+
+<svg viewBox="0 0 220 175" width="220" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><clipPath id="cb"><circle cx="140" cy="65" r="42"/></clipPath><circle cx="80" cy="65" r="42" fill="#9db9ee"/><circle cx="110" cy="115" r="42" fill="#9db9ee" clip-path="url(#cb)"/><circle cx="80" cy="65" r="42" fill="none" stroke="#111" stroke-width="1.6"/><text x="30" y="30" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">A</text><circle cx="140" cy="65" r="42" fill="none" stroke="#111" stroke-width="1.6"/><text x="190" y="30" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">B</text><circle cx="110" cy="115" r="42" fill="none" stroke="#111" stroke-width="1.6"/><text x="110" y="172" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">C</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The whole circle $A$ is shaded: this is $A$.
+
+Outside $A$, only the part common to $B$ and $C$ is shaded: this is $\bar{A}BC$.
+
+$F=A+\bar{A}BC=A+BC$ by the redundant literal rule. **$F=A+BC$**
+
+</details>
+
+---
+
+**Question 6** · PDF p. 29 · Q2
+
+Simplify $F(X,Y,Z)=(X+Y)(X+Z)$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$F=XX+XZ+XY+YZ$
+
+$=X+XZ+XY+YZ$
+
+$=X(1+Z+Y)+YZ$
+
+**Answer:** **$F=X+YZ$.** This is the distributive law of OR over AND.
+
+</details>
+
+---
+
+**Question 7** · PDF p. 31 · Q3
+
+Three AND gates drive an OR gate as shown. Write the function in SOP and in POS form (minterm and maxterm lists).
+
+<svg viewBox="0 0 300 190" width="300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M70 19 H88 A17 17 0 0 1 88 53 H70 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M52 25 L70 25" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="29" font-size="11" text-anchor="end" fill="#111">P</text><path d="M52 36 L70 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="40" font-size="11" text-anchor="end" fill="#111">Q'</text><path d="M52 47 L70 47" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="51" font-size="11" text-anchor="end" fill="#111">R</text><path d="M105 36 L150 36 L150 85 L160 85" fill="none" stroke="#111" stroke-width="1.6"/><path d="M70 79 H88 A17 17 0 0 1 88 113 H70 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M52 85 L70 85" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="89" font-size="11" text-anchor="end" fill="#111">P'</text><path d="M52 96 L70 96" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="100" font-size="11" text-anchor="end" fill="#111">Q</text><path d="M52 107 L70 107" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="111" font-size="11" text-anchor="end" fill="#111">R</text><path d="M105 96 L160 96" fill="none" stroke="#111" stroke-width="1.6"/><path d="M70 139 H88 A17 17 0 0 1 88 173 H70 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M52 145 L70 145" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="149" font-size="11" text-anchor="end" fill="#111">P'</text><path d="M52 156 L70 156" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="160" font-size="11" text-anchor="end" fill="#111">Q'</text><path d="M52 167 L70 167" fill="none" stroke="#111" stroke-width="1.6"/><text x="48" y="171" font-size="11" text-anchor="end" fill="#111">R</text><path d="M105 156 L150 156 L150 107 L160 107" fill="none" stroke="#111" stroke-width="1.6"/><path d="M156 74 Q190 74 208 96 Q190 118 156 118 Q168 96 156 74 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M160 96 L166 96" fill="none" stroke="#111" stroke-width="1.6"/><path d="M208 96 L250 96" fill="none" stroke="#111" stroke-width="1.6"/><text x="260" y="100" font-size="13" text-anchor="middle" fill="#111">F</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Read the three AND gates:
+
+- top: $P\bar{Q}R$ → 101 = 5
+- middle: $\bar{P}QR$ → 011 = 3
+- bottom: $\bar{P}\bar{Q}R$ → 001 = 1
+
+**SOP: $F=\Sigma m(1,3,5)$.** The rows that are left give the **POS: $F=\Pi M(0,2,4,6,7)$.**
+
+</details>
+
+---
+
+**Question 8** · PDF p. 31 · Q4
+
+$f_1$, $f_2$, $f_3$ and $f$ are functions of 4 variables, with
+
+- $f_1=\Sigma m(4,5,6,7,8)$
+- $f_3=\Sigma m(1,6,15)$
+- $f=\Sigma m(1,6,8,15)$
+
+Find $f_2$ in the circuit.
+
+<svg viewBox="0 0 290 115" width="290" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M36 27 L60 27" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="31" font-size="12" text-anchor="end" fill="#111">f1</text><path d="M36 43 L60 43" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="47" font-size="12" text-anchor="end" fill="#111">f2</text><path d="M60 20 H78 A15 15 0 0 1 78 50 H60 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M93 35 L130 35 L130 52 L158 52" fill="none" stroke="#111" stroke-width="1.6"/><path d="M36 85 L130 85 L130 68 L158 68" fill="none" stroke="#111" stroke-width="1.6"/><text x="31" y="89" font-size="12" text-anchor="end" fill="#111">f3</text><path d="M152 45 Q177 45 191 60 Q177 75 152 75 Q162 60 152 45 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M191 60 L230 60" fill="none" stroke="#111" stroke-width="1.6"/><text x="240" y="64" font-size="13" text-anchor="middle" fill="#111">f</text></svg>
+
+Options:
+
+- (1) $\Sigma m(4,6)$
+- (2) $\Sigma m(4,8)$
+- (3) $\Sigma m(6,8)$
+- (4) $\Sigma m(4,6,8)$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$f=f_1f_2+f_3$. AND keeps the common minterms, OR joins the lists.
+
+- 8 is in $f$ but not in $f_3$. So it must come from $f_1f_2$: **$f_2$ must contain 8.**
+- 4, 5, 7 are in $f_1$ but not in $f$: **$f_2$ must not contain 4, 5 or 7.** This removes options 1, 2 and 4.
+- 6 is already given by $f_3$, so it is optional in $f_2$.
+
+**Option 3: $f_2=\Sigma m(6,8)$.**
+
+</details>
+
+---
+
+**Question 9** · PDF p. 36 · Q5
+
+Convert $f=A'BC+AB'C+ABC'+ABC$ into (minimal) standard SOP form.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$f=A'BC+AB'C+AB(C'+C)$
+
+$=A'BC+AB'C+AB$
+
+$=B(A+A'C)+AB'C=AB+BC+AB'C$
+
+$=A(B+B'C)+BC=A(B+C)+BC$
+
+**Answer:** **$f=AB+BC+CA$**, the majority function (output 1 when at least two inputs are 1).
+
+</details>
+
+---
+
+**Question 10** · PDF p. 36 · Q6
+
+Convert $f=(X+Y+Z)(X+Y+Z')(X+Y'+Z)(X'+Y+Z)$ into (minimal) standard POS form.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Use $X+Y+Z$ three times ($A\cdot A=A$) and pair it with each of the others:
+
+- $(X+Y+Z)(X+Y+Z')=X+Y$
+- $(X+Y+Z)(X+Y'+Z)=X+Z$
+- $(X+Y+Z)(X'+Y+Z)=Y+Z$
+
+**Answer:** **$f=(X+Y)(X+Z)(Y+Z)$**
+
+</details>
+
+---
+
+**Question 11** · PDF p. 56 · Rack Your Brain
+
+One bulb can be switched from two places with two 2-way switches (staircase wiring). Which gate does this circuit implement?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Moving **either** switch always changes the state of the bulb. A function whose output changes with every single input change is XOR or XNOR.
+
+- Bulb on when the switches are in **different** positions: **XOR**
+- Wires not crossed, bulb on when they are in the **same** position: **XNOR**
+
+So the answer is an **exclusive** gate, XOR in the usual convention.
+
+</details>
+
+---
+
+**Question 12** · PDF p. 58 · Q11
+
+A universal gate can implement every Boolean function if enough copies are connected. Three gates are given:
+
+- Gate 1: $F_1=P+Q$
+- Gate 2: $F_2=P\cdot Q$
+- Gate 3: $F_3=\bar{P}+Q$
+
+Which statement is true?
+
+Options:
+
+- (1) Gate 1 is universal
+- (2) Gate 2 is universal
+- (3) Gate 3 is universal
+- (4) None
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- Gates 1 and 2 can never invert: with all inputs 1 the output is 1, and a rising input never makes the output fall. So neither is universal.
+- Gate 3 with $Q=0$: $F_3=\bar{P}$, a NOT gate.
+- Gate 3 with $\bar{P}$ in place of $P$: $P+Q$, an OR gate.
+- NOT and OR together make NOR, which is universal.
+
+**Option 3.** Note that the constant 0 is needed. Without it, gate 3 is not universal.
+
+</details>
+
+---
+
+**Question 13** · PDF p. 59 · Q12
+
+20 XOR gates are connected in a chain. The first gate gets 1 and $X$. Every next gate gets the output of the gate before and $X$. What is the output $P$?
+
+<svg viewBox="0 0 320 115" width="320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="12" y="36" font-size="13" text-anchor="middle" fill="#111">1</text><path d="M20 32 L56 32" fill="none" stroke="#111" stroke-width="1.6"/><text x="12" y="96" font-size="13" text-anchor="middle" fill="#111">X</text><path d="M20 92 L150 92" fill="none" stroke="#111" stroke-width="1.6"/><path d="M150 92 L205 92" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M205 92 L222 92 L222 48 L236 48" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="38" cy="92" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M38 92 L38 48 L56 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M57 25 Q82 25 96 40 Q82 55 57 55 Q67 40 57 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M51 25 Q61 40 51 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M96 40 L112 40 L112 32 L126 32" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="108" cy="92" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M108 92 L108 48 L126 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M127 25 Q152 25 166 40 Q152 55 127 55 Q137 40 127 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M121 25 Q131 40 121 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M166 40 L180 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M180 40 L212 40" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M212 40 L212 32 L236 32" fill="none" stroke="#111" stroke-width="1.6"/><path d="M237 25 Q262 25 276 40 Q262 55 237 55 Q247 40 237 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M231 25 Q241 40 231 55" fill="none" stroke="#111" stroke-width="1.6"/><path d="M276 40 L296 40" fill="none" stroke="#111" stroke-width="1.6"/><text x="306" y="44" font-size="13" text-anchor="middle" fill="#111">P</text><text x="150" y="16" font-size="11" text-anchor="middle" fill="#111">20 XOR gates</text></svg>
+
+Options:
+
+- (1) 0
+- (2) 1
+- (3) $X$
+- (4) $\bar{X}$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- After gate 1: $1\oplus X=\bar{X}$
+- After gate 2: $\bar{X}\oplus X=1$
+
+After every pair of gates the value is 1 again. 20 gates are 10 pairs, so **$P=1$, option 2.**
+
+</details>
+
+---
+
+**Question 14** · PDF p. 59 · Q13
+
+Gate G1 (a NOR with joined inputs) has a delay of 10 ns, and G2 (XOR) has 20 ns. The input $V_i$ jumps from 0 to 1 at $t=t_0$. Draw the output $V_o$.
+
+<svg viewBox="0 0 310 120" width="310" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="12" y="94" font-size="13" text-anchor="middle" fill="#111">Vi</text><path d="M22 90 L150 90 L150 63 L170 63" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="40" cy="90" r="2.6" fill="#111" stroke="#111" stroke-width="1.5"/><path d="M40 90 L40 40 L56 40" fill="none" stroke="#111" stroke-width="1.6"/><path d="M56 32 L56 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M56 32 L70 32" fill="none" stroke="#111" stroke-width="1.6"/><path d="M56 48 L70 48" fill="none" stroke="#111" stroke-width="1.6"/><path d="M67 25 Q92 25 106 40 Q92 55 67 55 Q77 40 67 25 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><circle cx="109.6" cy="40" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M113.2 40 L150 40 L150 47 L170 47" fill="none" stroke="#111" stroke-width="1.6"/><text x="134" y="32" font-size="12" text-anchor="middle" fill="#111">X</text><path d="M171 40 Q196 40 210 55 Q196 70 171 70 Q181 55 171 40 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M165 40 Q175 55 165 70" fill="none" stroke="#111" stroke-width="1.6"/><path d="M210 55 L260 55" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="59" font-size="13" text-anchor="middle" fill="#111">Vo</text><text x="84" y="18" font-size="11" text-anchor="middle" fill="#111">G1: 10 ns</text><text x="192" y="30" font-size="11" text-anchor="middle" fill="#111">G2: 20 ns</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+G1 works as an inverter, so without delays $V_o=V_i\oplus\bar{V_i}=1$ always.
+
+- Before $t_0$: $V_i=0$, $X=1$, $V_o=1$.
+- From $t_0$ to $t_0+10$: $V_i=1$ but $X$ is still 1. The XOR of its inputs is 0.
+- After $t_0+10$: $X=0$, the XOR is 1 again.
+
+G2 shows this 20 ns later:
+
+**Answer:** **$V_o$ is 0 from $t_0+20$ ns to $t_0+30$ ns, and 1 at all other times.**
+
+</details>
+
+---
+
+**Question 15** · PDF p. 60 · Q14
+
+All gates have a delay of 20 ns. Until $t=0$: $M=C=0$ and $N=1$. At $t=0$ all three inputs flip and then stay. For how many ns is the output $Z$ high for $t>0$?
+
+<svg viewBox="0 0 310 120" width="310" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><text x="12" y="31" font-size="13" text-anchor="middle" fill="#111">M</text><path d="M22 27 L110 27" fill="none" stroke="#111" stroke-width="1.6"/><text x="12" y="47" font-size="13" text-anchor="middle" fill="#111">N</text><path d="M22 43 L48 43" fill="none" stroke="#111" stroke-width="1.6"/><path d="M48 33 L66 43 L48 53 Z" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><circle cx="69.6" cy="43" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M73.2 43 L110 43" fill="none" stroke="#111" stroke-width="1.6"/><text x="92" y="60" font-size="11" text-anchor="middle" fill="#111">Y</text><path d="M110 20 H128 A15 15 0 0 1 128 50 H110 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M143 35 L175 35 L175 47 L196 47" fill="none" stroke="#111" stroke-width="1.6"/><text x="160" y="28" font-size="11" text-anchor="middle" fill="#111">X</text><text x="12" y="94" font-size="13" text-anchor="middle" fill="#111">C</text><path d="M22 90 L175 90 L175 63 L196 63" fill="none" stroke="#111" stroke-width="1.6"/><path d="M197 40 Q222 40 236 55 Q222 70 197 70 Q207 55 197 40 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><path d="M191 40 Q201 55 191 70" fill="none" stroke="#111" stroke-width="1.6"/><path d="M236 55 L272 55" fill="none" stroke="#111" stroke-width="1.6"/><text x="284" y="59" font-size="13" text-anchor="middle" fill="#111">Z</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+After the flip: $M=1$, $N=0$, $C=1$.
+
+- $Y=\bar{N}$ rises from 0 to 1 at 20 ns.
+- $X=M\cdot Y$ rises at 40 ns.
+- The XOR inputs $X$ and $C$ differ from 0 to 40 ns ($X=0$, $C=1$), and are equal afterwards.
+- $Z$ shows this 20 ns later: high from 20 to 60 ns.
+
+**Answer:** **$Z$ is high for 40 ns.**
+
+</details>
+
+---
 
 ## 13. Common mistakes
 

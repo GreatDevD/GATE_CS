@@ -131,13 +131,15 @@ $$y^n\ge x^k\quad\Rightarrow\quad n=\lceil k\log_y x\rceil$$
 
 Write both sides in decimal with the base as a variable. Then check that **every digit is smaller than its base**.
 
-**Example:** $(11)_2+(22)_3+(33)_4+(44)_5=(abc)_6$
+**Example:** find $a,b,c$ in $(11)_2+(22)_3+(33)_4+(44)_5=(abc)_6$.
 
 $$3+8+15+24=50=(122)_6$$
 
 So $a=1$, $b=2$, $c=2$.
 
-**Example:** $(123)_5=(x8)_y$. Then $38=xy+8$, so $xy=30$. The digits need $x<y$ and $y>8$:
+**Example:** which values can $x$ have in $(123)_5=(x8)_y$?
+
+In decimal $38=xy+8$, so $xy=30$. The digits need $x<y$ and $y>8$:
 
 - $(x,y)=(1,30)$, $(2,15)$, $(3,10)$ are possible.
 - $(5,6)$ fails because $y$ must be more than 8.
@@ -145,7 +147,9 @@ So $a=1$, $b=2$, $c=2$.
 
 So $x$ can be 1, 2 or 3.
 
-**Example:** the roots of $x^2-11x+22=0$ are 3 and 6. The product of the roots is $c/a$:
+**Example:** the equation $x^2-11x+22=0$ has the roots 3 and 6. In which base is it written?
+
+The product of the roots is $c/a$:
 
 $$3\cdot6=(22)_b=2b+2\quad\Rightarrow\quad b=8$$
 
@@ -435,8 +439,8 @@ $$x=-b_{n-1}2^{n-1}+\sum_{i=0}^{n-2}b_i2^i$$
 
 ### Minimum number of bits (2's complement)
 
-- **+15:** $2^{n-1}-1\ge15$, so $n=5$.
-- **–30:** $2^{n-1}\ge30$, $n-1\ge4.9$, so $n=6$.
+- **How many bits for +15?** $2^{n-1}-1\ge15$, so $n=5$.
+- **How many bits for –30?** $2^{n-1}\ge30$, $n-1\ge4.9$, so $n=6$.
 
 ## 11. Sign extension
 
@@ -803,7 +807,7 @@ With the biased exponent on the left of the mantissa, positive numbers can be co
 
 ### Example: hexadecimal pattern
 
-32 bits: 1 sign, 8 exponent (excess **128**), 23 mantissa, implicit. Store 127.5.
+**Question:** a 32-bit format has 1 sign bit, 8 exponent bits (excess **128**) and 23 mantissa bits, implicitly normalized. What is the hexadecimal pattern of 127.5?
 
 $$127.5=(1111111.1)_2$$
 
@@ -856,7 +860,7 @@ IEEE 754 (1985) defines single and double precision. The 2008 version added half
 > [!WARNING]
 > For denormal numbers the exponent is **–126**, not $0-127=-127$, and there is **no hidden 1**.
 
-**Smallest normal minus largest denormal** (single precision, both positive):
+**Question:** what is the smallest normal number minus the largest denormal number (single precision, both positive)?
 
 - Smallest normal: $E=1$, $M=0$: $A=1.0\times2^{-126}$
 - Largest denormal: $M$ all ones: $0.111\ldots1=\frac12+\frac14+\ldots+\frac1{2^{23}}=1-2^{-23}$, so $B=(1-2^{-23})\times2^{-126}$
@@ -865,7 +869,7 @@ $$A-B=2^{-23}\times2^{-126}=2^{-149}$$
 
 The gap is one denormal step, so there is no hole near 0.
 
-**Pattern to value:** 0 01111100 11011010000000000000000
+**Question:** which decimal value has the single precision pattern 0 01111100 11011010000000000000000?
 
 $E=124$, so the exponent is $-3$. $1.1101101_2=1.8515625$
 
@@ -941,29 +945,41 @@ Half: 1 + 5 + 10 bits, bias 15. Quadruple: 1 + 15 + 112 bits, bias 16383.
 
 ### Example 1 (easy): octal to hexadecimal
 
-$(725.3)_8=111\,010\,101.011$. In groups of 4 from the point: $0001\,1101\,0101.0110$, so $(1D5.6)_{16}$.
+**Question:** Convert $(725.3)_8$ to hexadecimal.
+
+**Solution:** $(725.3)_8=111\,010\,101.011$. In groups of 4 from the point: $0001\,1101\,0101.0110$, so $(1D5.6)_{16}$.
 
 ### Example 2 (easy): value in four forms
 
-8 bits 1000 0101: unsigned 133, sign-magnitude –5, 1's complement –122, 2's complement –123.
+**Question:** An 8-bit register holds 1000 0101. What is its value as an unsigned, sign-magnitude, 1's complement and 2's complement number?
+
+**Solution:** Unsigned 133, sign-magnitude –5, 1's complement –122, 2's complement –123.
 
 ### Example 3 (GATE level): overflow
 
-8-bit 2's complement, $A=\text{0x7A}$, $B=\text{0x1C}$. $A+B=\text{0x96}$. No carry out, but two positive numbers gave a negative one: **overflow** ($122+28=150>127$).
+**Question:** 8-bit 2's complement, $A=\text{0x7A}$, $B=\text{0x1C}$. Does $A+B$ overflow?
+
+**Solution:** $A+B=\text{0x96}$. No carry out, but two positive numbers gave a negative one: **overflow** ($122+28=150>127$).
 
 ### Example 4 (GATE level): Booth
 
-Multiplier $-6=11111010$ in 8 bits. Recoded: $0\,0\,0\,0\,-1\,+1\,-1\,0$, value $-8+4-2=-6$. So 1 addition and 2 subtractions. $6\times(-3)$ in 4 bits: $Q=1101$ recodes to $0\,-1\,+1\,-1$.
+**Question:** The multiplier is –6 in 8 bits. Recode it for Booth's algorithm and count the additions and subtractions. Then recode the multiplier of $6\times(-3)$ in 4 bits.
+
+**Solution:** $-6=11111010$. Recoded: $0\,0\,0\,0\,-1\,+1\,-1\,0$, value $-8+4-2=-6$. So 1 addition and 2 subtractions. $6\times(-3)$ in 4 bits: $Q=1101$ recodes to $0\,-1\,+1\,-1$.
 
 ### Example 5 (GATE level): decimal to IEEE single
 
-$-6.75=-(110.11)_2=-1.1011\times2^2$. $S=1$, $E=2+127=129=10000001$, $M=1011000\ldots$
+**Question:** Write –6.75 in IEEE 754 single precision, in hexadecimal.
+
+**Solution:** $-6.75=-(110.11)_2=-1.1011\times2^2$. $S=1$, $E=2+127=129=10000001$, $M=1011000\ldots$
 
 $1100\,0000\,1101\,1000\,0\ldots=\text{0xC0D80000}$
 
 ### Example 6 (tough): a small format
 
-1 sign, 7 exponent and 8 mantissa bits, bias $2^6=64$, implicit, no special patterns. What is the difference between the smallest and the second smallest positive number?
+**Question:** 1 sign, 7 exponent and 8 mantissa bits, bias $2^6=64$, implicit, no special patterns. What is the difference between the smallest and the second smallest positive number?
+
+**Solution:**
 
 - Smallest: $E=0$, $M=0$: $1.0\times2^{-64}$
 - Next: $M=00000001$: $(1+2^{-8})\times2^{-64}$
@@ -974,7 +990,9 @@ If the format followed the IEEE rules (bias 63, denormals), both would be denorm
 
 ### Example 7 (tough): balanced digits
 
-A system has the digits –3 to 3, written C, B, A, 0, 1, 2, 3. There are 7 digits, so the base is 7. Write 102.
+**Question:** A system has the digits –3 to 3, written C, B, A, 0, 1, 2, 3. There are 7 digits, so the base is 7. Write 102.
+
+**Solution:**
 
 - $102=7\cdot15-3$: digit C, carry on with 15
 - $15=7\cdot2+1$: digit 1
@@ -982,100 +1000,1075 @@ A system has the digits –3 to 3, written C, B, A, 0, 1, 2, 3. There are 7 digi
 
 So $(102)_{10}=21C$. Check: $2\cdot49+7-3=102$.
 
-### Answers to the questions in the PDF
+## Questions from the PDF, with solutions
 
-Try each one first, then check. Page numbers are PDF page numbers (the printed number is two more).
+Every question of the PDF is here, in its own order where possible. Try it first, then open the solution. Page numbers are PDF page numbers.
 
-**Number systems**
+### Number systems
 
-- **p. 140** · Q1, Q2: $(110010)_2$ and $(011010.011)_2$ to decimal
-  - Answer: 50 and 26.375
-- **p. 141** · Q3, Q4, Q5: 52, 0.75 and 105.15 to binary
-  - Answer: 110100, 0.11 and 1101001.001001…
-- **p. 142** · Q6: $(4057.06)_8$ to decimal
-  - Answer: 2095.09375
-- **p. 143** · Q7, Q8: 378.93 to octal, $(110101.101010)_2$ to octal
-  - Answer: $(572.7341\ldots)_8$ and $(65.52)_8$
-- **p. 144** · Q9: 2598.675 to hexadecimal
-  - Answer: $(A26.ACCC\ldots)_{16}$
-- **p. 145** · Q10, Q11, Q12: hexadecimal and binary
-  - Answer: 0010 1011 1010 1100; 0011 1010 1001 1110.1011 0000 1101; $(2DB)_{16}$
-- **p. 147** · Q13: largest $n$-digit number in base $x$
-  - Answer: $x^n-1$
-- **p. 147** · bits for $(617)_{10}$ in base 4
-  - Answer: 5 base-4 digits (21221), that is 10 bits
-- **p. 147** · Q14: 32-digit decimal number in binary
-  - Answer: $\lceil32\log_2 10\rceil=107$ bits
-- **p. 148** · Q15, Q16
-  - Answer: 30 bits; $a,b,c=1,2,2$
-- **p. 149, 150** · Q17, Q18
-  - Answer: $x=1$, 2 or 3; base 8
+**Question 1** · PDF p. 140 · Q1
 
-**Codes and complements**
+Convert $(110010)_2$ to decimal.
 
-- **p. 151** · Q19, Q20: excess-3 additions
-  - Answer: 1100 (9); 0100 0011 (10); 1001 1000 (65); 1001 0011 1010.0011 (607.0)
-- **p. 153** · Q21: 1111 to Gray
-  - Answer: 1000
-- **p. 155** · Q22: 9's complement of 685
-  - Answer: 314 (10's complement 315)
-- **p. 156, 157** · Q23, Q24
-  - Answer: 74, –74; 0110, –13
-- **p. 158, 159** · Q25, Q26, Q27
-  - Answer: $(021)_3$; –6; $(021)_3$
+<details>
+<summary><b>Show solution</b></summary>
 
-**Signed numbers**
+$2^5+2^4+2^1=32+16+2=$ **50**
 
-- **p. 165, 166** · Q28, Q29: bits for 15 and –30
-  - Answer: 5 and 6
-- **p. 168** · decimal value of $(FFF3)_{16}$
-  - Answer: –13
-- **p. 168** · GATE CSE 2013: smallest 8-bit 2's complement integer
-  - Answer: –128
-- **p. 168** · GATE CSE 2010: $P=(F87B)_{16}$, $8P$
-  - Answer: $(C3D8)_{16}$
-- **p. 169** · GATE CSE 2008: $\sqrt{(121)_r}=(11)_r$
-  - Answer: any $r>2$, because $r^2+2r+1=(r+1)^2$
-- **p. 169** · $P_3P_2P_1P_0\to P_3P_3P_3P_2P_1P_0\,1$
-  - Answer: $2N+1$
-- **p. 171** · 102 with the digits C, B, A, 0, 1, 2, 3
-  - Answer: 21C (Example 7)
-- **p. 172** · GATE CSE 2008: overflow of an 8-bit addition
-  - Answer: $A_7B_7\bar{S_7}+\bar{A_7}\bar{B_7}S_7=1$
+</details>
 
-**Arithmetic**
+---
 
-- **p. 172, 173** · Q30, Q31
-  - Answer: 10101.000 and 0010.011
-- **p. 179, 180** · Booth recoding of 247, 124, –57; best multiplier
-  - Answer: see section 15; 00011111
-- **p. 185** · GATE IT 2008: Booth operations for the multiplier 0111 0111 1011 1101
-  - Answer: 8 (four full blocks: 4 additions, 4 subtractions)
-- **p. 185, 186** · Q32, Q33: octal
-  - Answer: $(40)_8$, $(124.1)_8$; $(21)_8$, $-(46)_8$
-- **p. 187** · Q34, Q35, Q36: hexadecimal
-  - Answer: $(133)_{16}$, $(49)_{16}$, $-(23)_{16}$
-- **p. 187, 188** · Q37
-  - Answer: 618, 1989, 2048 (binary in section 16)
-- **p. 188** · possible bases for six statements
-  - Answer: any $r\ge7$; 8; any $r\ge4$; 5; 4; 6
-- **p. 189** · bits for 60 roll numbers
-  - Answer: 6
-- **p. 189** · ISRO CS 2008: $N^2=(7601)_8$
-  - Answer: $N^2=3969$, $N=63=(143)_6$
-- **p. 189, 190** · Q38: BCD additions
-  - Answer: 0011 1000 (38); 0001 0010 0001 0110.0100 (1216.4)
+**Question 2** · PDF p. 140 · Q2
 
-**Floating point**
+Convert $(011010.011)_2$ to decimal.
 
-- **p. 194** · Q39: 127.5 in excess 128
-  - Answer: 0x437F0000
-- **p. 194** · smallest and second smallest number of a 1–7–8 format
-  - Answer: $2^{-72}$ with bias 64 (Example 6)
-- **p. 196** · Q40: smallest normal minus largest denormal
-  - Answer: $2^{-149}$
-- **p. 198** · GATE CSE 2017 Set 2: value of an IEEE pattern
-  - Answer: 0.2314…, closest to $2.27\times10^{-1}$
+<details>
+<summary><b>Show solution</b></summary>
+
+Integer part: $16+8+2=26$. Fraction: $\frac14+\frac18=0.375$. **26.375**
+
+</details>
+
+---
+
+**Question 3** · PDF p. 141 · Q3
+
+Convert $(52)_{10}$ to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Remainders of the divisions by 2: 0, 0, 1, 0, 1, 1. Read upwards: **$(110100)_2$**
+
+</details>
+
+---
+
+**Question 4** · PDF p. 141 · Q4
+
+Convert $(0.75)_{10}$ to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$0.75\times2=1.5$ → 1. $0.5\times2=1.0$ → 1. **$(0.11)_2$**
+
+</details>
+
+---
+
+**Question 5** · PDF p. 141 · Q5
+
+Convert $(105.15)_{10}$ to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+105: remainders 1, 0, 0, 1, 0, 1, 1 → 1101001.
+
+0.15: 0.30, 0.60, 1.20, 0.40, 0.80, 1.60 → 001001…
+
+**Answer:** **$(1101001.001001\ldots)_2$.** The fraction never ends.
+
+</details>
+
+---
+
+**Question 6** · PDF p. 142 · Q6
+
+Convert $(4057.06)_8$ to decimal.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$4\cdot512+0+5\cdot8+7=2095$ and $0\cdot\frac18+6\cdot\frac1{64}=0.09375$. **2095.09375**
+
+</details>
+
+---
+
+**Question 7** · PDF p. 143 · Q7
+
+Convert $(378.93)_{10}$ to octal.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+378: remainders 2, 7, 5 → 572. Fraction: 7.44, 3.52, 4.16, 1.28 → 7341…
+
+**Answer:** **$(572.7341\ldots)_8$**
+
+</details>
+
+---
+
+**Question 8** · PDF p. 143 · Q8
+
+Convert $(110101.101010)_2$ to octal.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Groups of 3 from the point: 110 101 . 101 010. **$(65.52)_8$**
+
+</details>
+
+---
+
+**Question 9** · PDF p. 144 · Q9
+
+Convert $(2598.675)_{10}$ to hexadecimal.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+2598: remainders 6, 2, 10 → A26. Fraction: 10.8 (A), 12.8 (C), 12.8 (C) …
+
+**Answer:** **$(A26.ACCC\ldots)_{16}$**
+
+</details>
+
+---
+
+**Question 10** · PDF p. 145 · Q10
+
+Convert $(2BAC)_{16}$ to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+2 = 0010, B = 1011, A = 1010, C = 1100. **0010 1011 1010 1100**
+
+</details>
+
+---
+
+**Question 11** · PDF p. 145 · Q11
+
+Convert $(3A9E.B0D)_{16}$ to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**0011 1010 1001 1110 . 1011 0000 1101**
+
+</details>
+
+---
+
+**Question 12** · PDF p. 145 · Q12
+
+Convert $(001011011011)_2$ to hexadecimal.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Groups of 4: 0010 1101 1011. **$(2DB)_{16}$**
+
+</details>
+
+---
+
+**Question 13** · PDF p. 147 · Q13
+
+What is the largest $n$-digit number in base $x$? Give its decimal value.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Every digit is $x-1$:
+
+$$(x-1)(1+x+\ldots+x^{n-1})$$
+
+$$=x^n-1$$
+
+**Answer:** **$x^n-1$.** Example: $n=3$, $x=10$ gives 999.
+
+</details>
+
+---
+
+**Question 14** · PDF p. 147 · Rack Your Brain
+
+$(617)_{10}$ is written in base 4. What is the minimum number of bits needed?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$4^4=256\le617<1024=4^5$, so 5 base-4 digits: $(21221)_4$.
+
+Each base-4 digit needs 2 bits: **10 bits**.
+
+</details>
+
+---
+
+**Question 15** · PDF p. 147 · Q14
+
+What is the minimum number of bits needed to represent every 32-digit decimal number in binary?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The largest number is $10^{32}-1$. So $2^n-1\ge10^{32}-1$.
+
+$n\ge32\log_210=32\times3.3219=106.3$. **$n=107$ bits**
+
+</details>
+
+---
+
+**Question 16** · PDF p. 148 · Q15
+
+What is the minimum number of binary digits needed to represent every 10-digit number of base 8?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$2^n\ge8^{10}=2^{30}$. **$n=30$** (3 bits for each octal digit)
+
+</details>
+
+---
+
+**Question 17** · PDF p. 148 · Q16
+
+Find $a,b,c$ if $(11)_2+(22)_3+(33)_4+(44)_5=(abc)_6$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+In decimal: $3+8+15+24=50$.
+
+$50=1\cdot36+2\cdot6+2=(122)_6$. **$a=1,\ b=2,\ c=2$**
+
+</details>
+
+---
+
+**Question 18** · PDF p. 149 · Q17
+
+Find the possible values of $x$ in $(123)_5=(x8)_y$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$(123)_5=25+10+3=38$, and $(x8)_y=xy+8$. So $xy=30$.
+
+A digit must be smaller than its base: $y>8$ and $x<y$.
+
+- $(1,30)$, $(2,15)$, $(3,10)$: allowed
+- $(5,6)$: $y$ is not above 8. All others have $x>y$.
+
+**Answer:** **$x=1,\ 2$ or $3$**
+
+</details>
+
+---
+
+**Question 19** · PDF p. 150 · Q18
+
+The solutions of the quadratic equation $x^2-11x+22=0$ are $x=3$ and $x=6$. In which base are the numbers of the equation written?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Product of the roots: $3\cdot6=18=(22)_b=2b+2$, so $b=8$.
+
+Check with the sum: $3+6=9=(11)_8$. **Base 8**
+
+</details>
+
+---
+
+**Question 20** · PDF p. 188 · Rack Your Brain
+
+Each of these statements is true in at least one number system. Find the possible bases.
+
+- (a) $1234+5432=6666$
+- (b) $41/3=13$
+- (c) $33/3=11$
+- (d) $44+32+14+23=223$
+- (e) $302/20=12.1$
+- (f) $\sqrt{41}=5$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- (a) No column has a carry, and the largest digit is 6: **any $r\ge7$**
+- (b) $4r+1=3(r+3)$: **$r=8$**
+- (c) $3r+3=3(r+1)$ is always true, the largest digit is 3: **any $r\ge4$**
+- (d) $10r+13=2r^2+2r+3$, so $r^2-4r-5=0$: **$r=5$**
+- (e) $3r^2+2=2r(r+2+\frac1r)=2r^2+4r+2$, so $r^2=4r$: **$r=4$**
+- (f) $4r+1=25$: **$r=6$**
+
+</details>
+
+---
+
+**Question 21** · PDF p. 189 · Rack Your Brain
+
+How many bits are needed to give binary roll numbers to a class of 60 students?
+
+Options:
+
+- (1) 5
+- (2) 6
+- (3) 7
+- (4) 8
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$2^5=32<60\le64=2^6$. **6 bits, option 2**
+
+</details>
+
+---
+
+**Question 22** · PDF p. 189 · ISRO CS 2008
+
+$N^2=(7601)_8$ and $N$ is a positive integer. What is $N$?
+
+Options:
+
+- (1) $(241)_5$
+- (2) $(143)_6$
+- (3) $(165)_7$
+- (4) $(39)_{16}$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$(7601)_8=7\cdot512+6\cdot64+0+1=3969=63^2$, so $N=63$.
+
+The options are 71, 63, 96 and 57. **Option 2: $(143)_6$**
+
+</details>
+
+---
+
+**Question 23** · PDF p. 171 · Rack Your Brain
+
+A number system has the digits –3, –2, –1, 0, 1, 2, 3, written C, B, A, 0, 1, 2, 3. Write $(102)_{10}$ in this system.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+7 digits, so the base is 7. Each remainder must lie between –3 and 3:
+
+- $102=7\cdot15-3$ → C
+- $15=7\cdot2+1$ → 1
+- $2$ → 2
+
+**21C.** Check: $2\cdot49+1\cdot7-3=102$
+
+</details>
+
+---
+
+### Codes and complements
+
+**Question 24** · PDF p. 151 · Q19
+
+Add in excess-3 code: (i) $7+2$ (ii) $7+3$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(i)** $1010+0101=1111$, no carry, so $-0011$: **1100** = 9
+
+**(ii)** With two digits, $07+03$: $0011\,1010+0011\,0110=0111\,0000$. The right group had a carry (+3), the left one not (–3): **0100 0011** = 10
+
+</details>
+
+---
+
+**Question 25** · PDF p. 151 · Q20
+
+Add in excess-3 code: (a) $37+28$ (b) $247.6+359.4$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $0110\,1010+0101\,1011=1100\,0101$. Right group: carry, +3. Left group: no carry, –3. **1001 1000** = 65
+
+**(b)** $0101\,0111\,1010.1001+0110\,1000\,1100.0111=1100\,0000\,0111.0000$. The three groups on the right had a carry (+3), the left one not (–3). **1001 0011 1010.0011** = 607.0
+
+</details>
+
+---
+
+**Question 26** · PDF p. 153 · Q21
+
+Convert $(1111)_2$ to Gray code.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Keep the first bit, then XOR neighbours: $1,\ 1\oplus1=0,\ 1\oplus1=0,\ 1\oplus1=0$. **1000**
+
+</details>
+
+---
+
+**Question 27** · PDF p. 153 · Example
+
+Convert the Gray code 1010 to binary.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$b_4=1$, $b_3=1\oplus0=1$, $b_2=1\oplus1=0$, $b_1=0\oplus0=0$. **1100**
+
+</details>
+
+---
+
+**Question 28** · PDF p. 155 · Example
+
+Find the 15's and the 16's complement of $(1234)_{16}$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$FFFF-1234=$ **EDCB**. Plus 1: **EDCC**
+
+</details>
+
+---
+
+**Question 29** · PDF p. 155 · Q22
+
+Find the 9's complement of $(685)_{10}$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$999-685=$ **314** (the 10's complement is 315)
+
+</details>
+
+---
+
+**Question 30** · PDF p. 156 · Q23
+
+Subtract with the 9's complement: (a) $97-23$ (b) $23-97$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $97+(99-23)=97+76=1\,73$. Carry: $73+1=$ **74**
+
+**(b)** $23+(99-97)=23+02=25$. No carry: $-(99-25)=$ **–74**
+
+</details>
+
+---
+
+**Question 31** · PDF p. 157 · Q24
+
+Subtract with the 1's complement: (a) $1011-0101$ (b) $111-10100$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $1011+1010=1\,0101$. Carry: $0101+1=$ **0110** (11 – 5 = 6)
+
+**(b)** Equal length: $00111+01011=10010$. No carry: 1's complement with a minus sign: **–01101** (7 – 20 = –13)
+
+</details>
+
+---
+
+**Question 32** · PDF p. 158 · Q25
+
+Calculate $(212)_3-(121)_3$ with the 2's complement of base 3 (the diminished radix complement).
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$222-121=101$. $212+101=1\,020$. Carry: $020+1=$ **$(021)_3$** (23 – 16 = 7)
+
+</details>
+
+---
+
+**Question 33** · PDF p. 159 · Q26
+
+Calculate $0101-1011$ with the 2's complement.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+2's complement of 1011 is 0101. $0101+0101=1010$. No carry: 2's complement of 1010 with a minus sign: **–0110** (5 – 11 = –6)
+
+</details>
+
+---
+
+**Question 34** · PDF p. 159 · Q27
+
+Calculate $(212)_3-(121)_3$ with the 3's complement.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$222-121+1=102$. $212+102=1\,021$. Drop the carry: **$(021)_3$** = 7
+
+</details>
+
+---
+
+### Signed numbers and overflow
+
+**Question 35** · PDF p. 165 · Q28
+
+What is the minimum number of bits needed to store 15 in 2's complement?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$2^{n-1}-1\ge15$, so $n\ge5$. **5 bits** (01111)
+
+</details>
+
+---
+
+**Question 36** · PDF p. 166 · Q29
+
+What is the minimum number of bits needed to store –30 in 2's complement?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$-2^{n-1}\le-30$, so $2^{n-1}\ge30$ and $n\ge6$. **6 bits** (100010)
+
+</details>
+
+---
+
+**Question 37** · PDF p. 168 · Rack Your Brain
+
+A machine uses 2's complement. What is the decimal value of $(FFF3)_{16}$?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The MSB is 1, so the number is negative. Invert and add 1: $000C+1=000D=13$. **–13**
+
+</details>
+
+---
+
+**Question 38** · PDF p. 168 · GATE CSE 2013
+
+What is the smallest integer that an 8-bit number in 2's complement can represent?
+
+Options:
+
+- (1) –256
+- (2) –128
+- (3) –127
+- (4) 0
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The range is $-2^{n-1}$ to $2^{n-1}-1$. For $n=8$: –128 to 127. **Option 2: –128**
+
+</details>
+
+---
+
+**Question 39** · PDF p. 168 · GATE CSE 2010
+
+$P$ is a 16-bit signed integer with the 2's complement representation $(F87B)_{16}$. What is the 2's complement representation of $8\times P$?
+
+Options:
+
+- (1) $(C3D8)_{16}$
+- (2) $(187B)_{16}$
+- (3) $(F878)_{16}$
+- (4) $(987B)_{16}$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$8P$ is a left shift by 3:
+
+- $P=1111\,1000\,0111\,1011$
+- $8P=1100\,0011\,1101\,1000$
+
+The bits that go out on the left are copies of the sign, so there is no overflow. **Option 1: $(C3D8)_{16}$**
+
+</details>
+
+---
+
+**Question 40** · PDF p. 169 · GATE CSE 2008
+
+$r$ is the base of a number system. Which values of $r$ satisfy $\sqrt{(121)_r}=(11)_r$?
+
+Options:
+
+- (1) decimal 10
+- (2) decimal 11
+- (3) decimal 10 and 11
+- (4) any value > 2
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$(121)_r=r^2+2r+1=(r+1)^2$ and $(11)_r=r+1$. This is always true. The digit 2 needs $r>2$. **Option 4**
+
+</details>
+
+---
+
+**Question 41** · PDF p. 169 · Rack Your Brain
+
+The 2's complement number $N=P_3P_2P_1P_0$ is changed to $P_3P_3P_3P_2P_1P_0\,1$. Which operation was done on $N$?
+
+Options:
+
+- (1) $2N+1$
+- (2) $2N$
+- (3) $N+1$
+- (4) $3N+1$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- The extra $P_3$ on the left are sign extension: no change.
+- One place to the left with a 1 on the right: $2N+1$.
+
+**Option 1.** Example: $N=1101=-3$ becomes $1111011=-5=2(-3)+1$
+
+</details>
+
+---
+
+**Question 42** · PDF p. 172 · GATE CSE 2008
+
+Two 8-bit numbers $A_7\ldots A_0$ and $B_7\ldots B_0$ in 2's complement are added with a ripple carry adder. The sum bits are $S_7\ldots S_0$ and the carry bits $C_7\ldots C_0$. When has an overflow occurred?
+
+- (1) The carry bit $C_7$ is 1
+- (2) All carry bits $C_7\ldots C_0$ are 1
+- (3) $A_7B_7\bar{S_7}+\bar{A_7}\bar{B_7}S_7$ is 1
+- (4) $A_0B_0\bar{S_0}+\bar{A_0}\bar{B_0}S_0$ is 1
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Overflow: both numbers have the same sign, and the sum has the other one. The signs are the bits with index 7.
+
+**Option 3.** A carry out alone (option 1) is normal, for example in $-1+1$.
+
+</details>
+
+---
+
+### Arithmetic
+
+**Question 43** · PDF p. 172 · Q30
+
+Add the binary numbers $1101.101$ and $111.011$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$13.625+7.375=21$. **10101.000** (all columns are shown in section 13)
+
+</details>
+
+---
+
+**Question 44** · PDF p. 173 · Q31
+
+Subtract $111.111$ from $1010.010$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$10.25-7.875=2.375$. **0010.011**
+
+</details>
+
+---
+
+**Question 45** · PDF p. 174 · Example
+
+Multiply $1110\times1010$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Partial products: 0000, 1110, 0000, 1110, each one place further left. **10001100** ($14\times10=140$)
+
+</details>
+
+---
+
+**Question 46** · PDF p. 175 · Example
+
+Multiply $5\times6$ in 4-bit binary with the partial sum method.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$0101\times0110$: $0000+01010+010100=$ **011110** = 30
+
+</details>
+
+---
+
+**Question 47** · PDF p. 179 · Example
+
+Give the Booth recoding of the multiplier 011110111. How many additions and subtractions does it need?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Write a 0 on the right and use $d_i=q_{i-1}-q_i$: **+1 0 0 0 –1 +1 0 0 –1**
+
+Value: $256-16+8-1=247$. **2 additions, 2 subtractions**
+
+</details>
+
+---
+
+**Question 48** · PDF p. 179 · Example
+
+Give the Booth recoding of the multiplier 01111100 and the number of operations.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**+1 0 0 0 0 –1 0 0**, value $128-4=124$. **1 addition, 1 subtraction**
+
+</details>
+
+---
+
+**Question 49** · PDF p. 180 · Example
+
+Give the Booth recoding of –57.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+–57 in 7 bits is 1000111. Recoded: **–1 0 0 +1 0 0 –1**
+
+Value: $-64+8-1=-57$. 1 addition, 2 subtractions. In 8 bits (11000111): 0 –1 0 0 +1 0 0 –1.
+
+</details>
+
+---
+
+**Question 50** · PDF p. 180 · Example
+
+For which multiplier does Booth's algorithm work best?
+
+Options:
+
+- (1) 00011111
+- (2) 10101010
+- (3) 11110111
+- (4) 01110111
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Count additions + subtractions:
+
+- (1) one full block: 1 + 1 = 2
+- (2) three full blocks, one partial: 3 + 4 = 7
+- (3) one full, one partial: 1 + 2 = 3
+- (4) two full blocks: 2 + 2 = 4
+
+**Option 1**
+
+</details>
+
+---
+
+**Question 51** · PDF p. 183 · Example
+
+Multiply $(-5)\times(-4)$ with Booth's algorithm in 4 bits.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$M=1011$, $-M=0101$, $Q=1100$. Steps: shift, shift, $A-M$ and shift, shift. $AQ=0001\,0100=$ **+20**. The full table is in section 15.
+
+</details>
+
+---
+
+**Question 52** · PDF p. 184 · Example
+
+Multiply $(-5)\times4$ with Booth's algorithm in 4 bits.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$M=1011$, $-M=0101$, $Q=0100$. Steps: shift, shift, $A-M$ and shift, $A+M$ and shift. $AQ=1110\,1100=$ **–20**. The full table is in section 15.
+
+</details>
+
+---
+
+**Question 53** · PDF p. 185 · GATE IT 2008
+
+Two numbers are multiplied with Booth's algorithm.
+
+- Multiplicand: 0101 1010 1110 1110
+- Multiplier: 0111 0111 1011 1101
+
+How many additions and subtractions are needed?
+
+Options:
+
+- (1) 6
+- (2) 8
+- (3) 10
+- (4) 12
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Only the **multiplier** matters. Its blocks of 1s: 111, 1111, 1111, 1. All four are full blocks (each has a 0 on its left).
+
+4 subtractions + 4 additions. **Option 2: 8**
+
+</details>
+
+---
+
+**Question 54** · PDF p. 185 · Q32
+
+Add in octal: (a) $25+13$ (b) $27.5+74.4$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $5+3=8=(10)_8$: 0, carry 1. $2+1+1=4$. **$(40)_8$**
+
+**(b)** $5+4=9=(11)_8$: 1, carry 1. $7+4+1=12=(14)_8$: 4, carry 1. $2+7+1=10=(12)_8$. **$(124.1)_8$**
+
+</details>
+
+---
+
+**Question 55** · PDF p. 186 · Q33
+
+Subtract in octal with the 8-bit 2's complement: (a) $66-45$ (b) $25-73$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $00110110+11011011=1\,00010001$. Drop the carry: **$(21)_8$**
+
+**(b)** $00010101+11000101=11011010$. No carry, so negative: 2's complement $00100110$: **$-(46)_8$** (21 – 59 = –38). The PDF prints –48, which is wrong.
+
+</details>
+
+---
+
+**Question 56** · PDF p. 187 · Q34
+
+Add $(6E)_{16}+(C5)_{16}$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$14+5=19=(13)_{16}$: 3, carry 1. $6+12+1=19$: 13. **$(133)_{16}$**
+
+</details>
+
+---
+
+**Question 57** · PDF p. 187 · Q35
+
+Calculate $(C4)_{16}-(7B)_{16}$ with the 2's complement.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$1100\,0100+1000\,0101=1\,0100\,1001$. Drop the carry: **$(49)_{16}$** (196 – 123 = 73)
+
+</details>
+
+---
+
+**Question 58** · PDF p. 187 · Q36
+
+Calculate $(3A)_{16}-(5D)_{16}$ with the 2's complement.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$0011\,1010+1010\,0011=1101\,1101$. No carry, so negative: 2's complement $0010\,0011$. **$-(23)_{16}$** (58 – 93 = –35)
+
+</details>
+
+---
+
+**Question 59** · PDF p. 187 · Q37
+
+Convert to decimal and then to binary: (a) $(4433)_5$ (b) $(1199)_{12}$ (c) $(5654)_7$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- (a) $500+100+15+3=$ **618** = **1001101010**
+- (b) $1728+144+108+9=$ **1989** = **11111000101**
+- (c) $1715+294+35+4=$ **2048** = **100000000000**
+
+</details>
+
+---
+
+**Question 60** · PDF p. 189 · Q38
+
+Add in 8421 (BCD) code: (a) $25+13$ (b) $679.6+536.8$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+**(a)** $0010\,0101+0001\,0011=$ **0011 1000** = 38, no correction
+
+**(b)** The group sums are $1011\,1010\,1111.1110$, all illegal. Add 0110 to each group with the carries: **0001 0010 0001 0110.0100** = 1216.4
+
+</details>
+
+---
+
+### Floating point
+
+**Question 61** · PDF p. 191 · Example
+
+Write 4.5 in the form sign, mantissa, exponent with an explicitly normalized mantissa.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$4.5=(100.1)_2=0.1001\times2^3$. Sign 0, mantissa 1001, exponent 11.
+
+</details>
+
+---
+
+**Question 62** · PDF p. 193 · Example
+
+Store $+0.101\times2^{-2}$ in an explicit format with a 5-bit exponent (excess 16) and a 4-bit mantissa.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$E=-2+16=14=01110$. The mantissa is 1010. **0 | 01110 | 1010**
+
+</details>
+
+---
+
+**Question 63** · PDF p. 193 · Example
+
+Store $(100.111)_2$ in an implicit format with a 4-bit exponent (excess 8) and a 5-bit mantissa.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+$100.111=1.00111\times2^2$. $E=2+8=10=1010$, and the 1 before the point is not stored. **0 | 1010 | 00111**
+
+</details>
+
+---
+
+**Question 64** · PDF p. 194 · Q39
+
+A system stores floating-point numbers in 32-bit registers: 1 sign bit, 8 exponent bits in excess-128 form and 23 mantissa bits. The mantissa is implicitly normalized and the base is 2. What is the hexadecimal pattern of $(127.5)_{10}$?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- $127.5=(1111111.1)_2=1.1111111\times2^6$
+- $S=0$, $E=6+128=134=10000110$, $M=1111111\,00\ldots0$
+
+Pattern: $0100\,0011\,0111\,1111\,0000\ldots$ **= 0x437F0000**
+
+The PDF prints 0x37FF0000, because one exponent bit is wrong there.
+
+</details>
+
+---
+
+**Question 65** · PDF p. 194 · Rack Your Brain
+
+What is the difference between the smallest and the second smallest positive number of this format?
+
+<svg viewBox="0 0 300 62" width="300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="10" y="8" width="50" height="30" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="35.0" y="28.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">S</text><text x="35.0" y="54" font-size="11" text-anchor="middle" fill="#111">1 bit</text><rect x="60" y="8" width="100" height="30" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="110.0" y="28.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">E</text><text x="110.0" y="54" font-size="11" text-anchor="middle" fill="#111">7 bits</text><rect x="160" y="8" width="130" height="30" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="225.0" y="28.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">M</text><text x="225.0" y="54" font-size="11" text-anchor="middle" fill="#111">8 bits</text></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The PDF gives no bias. With the rule of this chapter (excess $2^{7-1}=64$, implicit, no special patterns):
+
+- smallest: $E=0$, $M=0$: $1.0\times2^{-64}$
+- second smallest: $M=00000001$: $(1+2^{-8})\times2^{-64}$
+
+**Difference: $2^{-8}\cdot2^{-64}=2^{-72}$**
+
+With IEEE rules (bias 63, denormal numbers) it would be $2^{-8}\cdot2^{-62}=2^{-70}$.
+
+</details>
+
+---
+
+**Question 66** · PDF p. 196 · Q40
+
+$A$ is the smallest positive normalized number and $B$ the largest positive denormalized ("fractional") number in IEEE single precision. Find $A-B$.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- $A$: $E=1$, $M=0$: $1.0\times2^{1-127}=2^{-126}$
+- $B$: $E=0$, $M$ all ones: $0.11\ldots1\times2^{-126}=(1-2^{-23})\,2^{-126}$
+
+**Answer:** **$A-B=2^{-23}\cdot2^{-126}=2^{-149}$**
+
+</details>
+
+---
+
+**Question 67** · PDF p. 198 · GATE CSE 2017 Set 2
+
+A number is given in the 32-bit IEEE 754 single precision format:
+
+`0011 1110 0110 1101 0000 0000 0000 0000`
+
+Which decimal value is closest to it?
+
+Options:
+
+- (a) $1.45\times10^1$
+- (b) $1.45\times10^{-1}$
+- (c) $2.27\times10^{-1}$
+- (d) $2.27\times10^1$
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- $S=0$, $E=01111100=124$, so the exponent is $124-127=-3$
+- $1.M=1.1101101_2=1.8515625$
+
+$1.8515625\times2^{-3}=0.2314\ldots$ **Option (c)**
+
+</details>
+
+---
 
 ## 22. Common mistakes
 

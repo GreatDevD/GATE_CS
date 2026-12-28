@@ -290,7 +290,9 @@ The circuit is the D flip-flop drawn in section 6.
 
 ### A new flip-flop from T
 
-Suppose a flip-flop has inputs $x_1,x_2$ and $Q_{n+1}=\bar{x_1}\bar{Q}+\bar{x_2}Q$. For a T flip-flop, $T=Q\oplus Q_{n+1}$.
+**Question:** a new flip-flop has the inputs $x_1,x_2$ and the characteristic equation $Q_{n+1}=\bar{x_1}\bar{Q}+\bar{x_2}Q$. Build it from a T flip-flop.
+
+For a T flip-flop, $T=Q\oplus Q_{n+1}$.
 
 | $x_1$ | $x_2$ | $Q$ | $Q_{n+1}$ | $T$ |
 |:-:|:-:|:-:|:-:|:-:|
@@ -388,7 +390,9 @@ A **counter** is a group of flip-flops whose state changes in a fixed order with
 
 ### Example with T flip-flops
 
-Sequence $Q_1Q_0$: $00\to01\to11\to10\to00$ (Gray code). 4 states, so $\lceil\log_2 4\rceil=2$ flip-flops.
+**Question:** design a synchronous counter with T flip-flops that repeats $Q_1Q_0$: $00\to01\to11\to10\to00$ (Gray code).
+
+4 states, so $\lceil\log_2 4\rceil=2$ flip-flops.
 
 <svg viewBox="0 0 170 160" width="170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><path d="M99.6 33.6 Q119.6 45.4 131.4 65.4" fill="none" stroke="#1a56db" stroke-width="1.6"/><path d="M131.4 65.4 L123.8 60.5 L130.7 56.4 Z" fill="#1a56db" stroke="#1a56db" stroke-width="1"/><path d="M131.4 94.6 Q119.6 114.6 99.6 126.4" fill="none" stroke="#1a56db" stroke-width="1.6"/><path d="M99.6 126.4 L104.5 118.8 L108.6 125.7 Z" fill="#1a56db" stroke="#1a56db" stroke-width="1"/><path d="M70.4 126.4 Q50.4 114.6 38.6 94.6" fill="none" stroke="#1a56db" stroke-width="1.6"/><path d="M38.6 94.6 L46.2 99.5 L39.3 103.6 Z" fill="#1a56db" stroke="#1a56db" stroke-width="1"/><path d="M38.6 65.4 Q50.4 45.4 70.4 33.6" fill="none" stroke="#1a56db" stroke-width="1.6"/><path d="M70.4 33.6 L65.5 41.2 L61.4 34.3 Z" fill="#1a56db" stroke="#1a56db" stroke-width="1"/><circle cx="85.0" cy="25.0" r="17" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="85.0" y="29.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">00</text><circle cx="140.0" cy="80.0" r="17" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="140.0" y="84.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">01</text><circle cx="85.0" cy="135.0" r="17" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="85.0" y="139.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">11</text><circle cx="30.0" cy="80.0" r="17" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="30.0" y="84.0" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">10</text></svg>
 
@@ -407,7 +411,7 @@ $$T_0=\bar{Q_1}\bar{Q_0}+Q_1Q_0=Q_1\odot Q_0$$
 
 ### Example with an unknown flip-flop
 
-Sequence $Q_1Q_0$: $00\to11\to01\to10\to00$. $Q_1$ is a T flip-flop. $Q_0$ is a new "XY" flip-flop: XY = 00 gives 0, 01 holds, 10 toggles, 11 gives 1.
+**Question:** design a synchronous counter that repeats $Q_1Q_0$: $00\to11\to01\to10\to00$. $Q_1$ is a T flip-flop. $Q_0$ is a new "XY" flip-flop: XY = 00 gives 0, 01 holds, 10 toggles, 11 gives 1.
 
 First write the characteristic table of the XY flip-flop from its function:
 
@@ -523,7 +527,7 @@ If some stages are clocked from $Q$ and others from $\bar{Q}$, do not use the di
 
 <svg viewBox="0 0 340 125" width="340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="56" y="24" width="52" height="66" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="82.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="60" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="104" y="40" font-size="10" text-anchor="end" fill="#111">Q0</text><text x="104" y="82" font-size="10" text-anchor="end" fill="#111">Q0'</text><path d="M56 52.0 L64 57.0 L56 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M42 36 L56 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="38" y="40" font-size="11" text-anchor="end" fill="#111">1</text><rect x="158" y="24" width="52" height="66" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="184.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="162" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="206" y="40" font-size="10" text-anchor="end" fill="#111">Q1</text><text x="206" y="82" font-size="10" text-anchor="end" fill="#111">Q1'</text><path d="M158 52.0 L166 57.0 L158 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M144 36 L158 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="140" y="40" font-size="11" text-anchor="end" fill="#111">1</text><rect x="260" y="24" width="52" height="66" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="286.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="264" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="308" y="40" font-size="10" text-anchor="end" fill="#111">Q2</text><text x="308" y="82" font-size="10" text-anchor="end" fill="#111">Q2'</text><path d="M260 52.0 L268 57.0 L260 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M246 36 L260 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="242" y="40" font-size="11" text-anchor="end" fill="#111">1</text><path d="M24 57 L56 57" fill="none" stroke="#111" stroke-width="1.6"/><text x="2" y="61" font-size="11" text-anchor="start" fill="#111">CLK</text><path d="M108 78 L120 78 L120 57 L158 57" fill="none" stroke="#111" stroke-width="1.6"/><path d="M210 36 L222 36 L222 57 L260 57" fill="none" stroke="#111" stroke-width="1.6"/></svg>
 
-Example (all positive edge, $T=1$): FF1 is clocked by $\bar{Q_0}$ and FF2 by $Q_1$. So $Q_1$ toggles when $Q_0$ goes $1\to0$, and $Q_2$ toggles when $Q_1$ goes $0\to1$. Start at 101:
+Example (all positive edge, $T=1$): FF1 is clocked by $\bar{Q_0}$ and FF2 by $Q_1$. So $Q_1$ toggles when $Q_0$ goes $1\to0$, and $Q_2$ toggles when $Q_1$ goes $0\to1$. **Question:** the counter starts at $Q_2Q_1Q_0=101$. What is the state after 5 pulses?
 
 $$101\to010\to011\to000$$
 
@@ -716,23 +720,29 @@ For a pattern of $k$ bits, a Mealy detector needs $k$ states and a Moore detecto
 
 If the counter outputs are the flip-flops themselves and a value appears more than once in the loop, the state must also remember **which** appearance it is. If one value appears at most $r$ times, add $\lceil\log_2 r\rceil$ flip-flops to those that carry the value.
 
-Example: 0, 1, 0, 2, 0, 3 needs 2 bits for the value. The value 0 appears 3 times, so 2 more bits are needed: **4** flip-flops.
+**Question:** how many flip-flops does a counter with the output sequence 0, 1, 0, 2, 0, 3 need? It needs 2 bits for the value. The value 0 appears 3 times, so 2 more bits are needed: **4** flip-flops.
 
 ## 20. Solved examples
 
 ### Example 1 (easy): number of flip-flops
 
-A counter must count from 0 to 200. There are 201 states and $2^7=128<201\le256=2^8$. So **8** flip-flops.
+**Question:** A counter must count from 0 to 200 (both included). How many flip-flops does it need?
+
+**Solution:** There are 201 states and $2^7=128<201\le256=2^8$. So **8** flip-flops.
 
 ### Example 2 (easy): frequency
 
-A 12 MHz clock goes to a mod-6 counter and then to a 4-bit ripple counter. The last output has
+**Question:** A 12 MHz clock goes to a mod-6 counter, and its output goes to a 4-bit ripple counter. What is the frequency of the last output?
+
+**Solution:** The two counters divide by 6 and by 16:
 
 $$f=\frac{12\text{ MHz}}{6\times16}=125\text{ kHz}$$
 
 ### Example 3 (GATE level): mod-6 synchronous counter with JK flip-flops
 
-States 0 to 5; 6 and 7 are don't cares. From the excitation table and K-maps:
+**Question:** Design a synchronous counter that counts 0, 1, 2, 3, 4, 5, 0, … with JK flip-flops. Is it self-starting?
+
+**Solution:** Three flip-flops are needed. The states 6 and 7 are don't cares. From the excitation table and K-maps:
 
 - $J_0=K_0=1$
 - $J_1=\bar{Q_2}Q_0$, $K_1=Q_0$
@@ -742,7 +752,9 @@ States 0 to 5; 6 and 7 are don't cares. From the excitation table and K-maps:
 
 ### Example 4 (GATE level): analyse a circuit
 
-Three D flip-flops: $D_P=R$, $D_Q=\overline{P+R}$, $D_R=Q\bar{R}$. Start with $PQR=000$.
+**Question:** Three D flip-flops: $D_P=R$, $D_Q=\overline{P+R}$, $D_R=Q\bar{R}$. The start state is $PQR=000$. Which states does the circuit go through, and how many are in the loop?
+
+**Solution:** Work out all three D inputs from the old state:
 
 - 000: $P=0$, $Q=1$, $R=0$ → 010
 - 010: $P=0$, $Q=1$, $R=1$ → 011
@@ -753,32 +765,242 @@ The loop has **4** states. All next values are worked out from the **old** state
 
 ### Example 5 (GATE level): clock period
 
-$t_{cq}=4$ ns, $t_{su}=2$ ns, the slowest logic path has 14 ns. Then $T\ge4+14+2=20$ ns and $f_{max}=50$ MHz.
+**Question:** The flip-flops of a synchronous circuit have $t_{cq}=4$ ns and $t_{su}=2$ ns. The slowest logic path between them takes 14 ns. What is the maximum clock frequency?
 
-### Answers to the questions in the PDF
+**Solution:** $T\ge4+14+2=20$ ns and $f_{max}=50$ MHz.
 
-Try each one first, then check. Page numbers are PDF page numbers (the printed number is two more).
+## Questions from the PDF, with solutions
 
-- **p. 115** · Q1: SR to JK
-  - Answer: $S=J\bar{Q}$, $R=KQ$
-- **p. 116** · Q2: SR to T
-  - Answer: $S=T\bar{Q}$, $R=TQ$
-- **p. 117** · Q3: JK to D
-  - Answer: $J=D$, $K=\bar{D}$
-- **p. 118** · Q4: flip-flop $x_1,x_2$ from T
-  - Answer: $T=\bar{x_1}\bar{Q}+x_2Q$
-- **p. 120** · GATE CSE 2011: circuit of Example 4 with $PQR=010$
-  - Answer: 011
-- **p. 124** · Q5: Gray sequence with T flip-flops
-  - Answer: $T_1=Q_1\oplus Q_0$, $T_0=Q_1\odot Q_0$
-- **p. 125** · Q6: T and XY flip-flops
-  - Answer: $T=1$, $X=\bar{Q_1}$, $Y=Q_1$
-- **p. 131** · Q7: state after 5 pulses from 101
-  - Answer: 110, through 010, 011, 000, 001
-- **p. 133** · Ripple counter up to 16 584, clock 7.94 MHz
-  - Answer: 16 585 states, so **15** flip-flops ($2^{14}=16\,384$ is too small). A plain 15-bit counter gives $7.94\text{ MHz}/2^{15}\approx242.3$ Hz at the MSB. If it is reset after 16 584, the MSB has $7.94\text{ MHz}/16\,585\approx478.7$ Hz
-- **p. 136** · GATE CSE 2016 Set 1: flip-flops for 0-1-0-2-0-3
-  - Answer: 4 (see "Sequences with repeated values")
+Every question of the PDF is here, in its own order where possible. Try it first, then open the solution. Page numbers are PDF page numbers.
+
+**Question 1** · PDF p. 115 · Q1
+
+Convert an SR flip-flop into a JK flip-flop.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Characteristic table of JK (wanted), then the excitation of SR (given):
+
+| $J$ | $K$ | $Q_n$ | $Q_{n+1}$ | $S$ | $R$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | X |
+| 0 | 0 | 1 | 1 | X | 0 |
+| 0 | 1 | 0 | 0 | 0 | X |
+| 0 | 1 | 1 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 1 | X | 0 |
+| 1 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+
+K-maps: **$S=J\bar{Q}$, $R=KQ$**. The circuit is drawn in section 10.
+
+</details>
+
+---
+
+**Question 2** · PDF p. 116 · Q2
+
+Convert an SR flip-flop into a T flip-flop.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+| $T$ | $Q_n$ | $Q_{n+1}$ | $S$ | $R$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | X |
+| 0 | 1 | 1 | X | 0 |
+| 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 1 |
+
+**Answer:** **$S=T\bar{Q}$, $R=TQ$**
+
+</details>
+
+---
+
+**Question 3** · PDF p. 117 · Q3
+
+Convert a JK flip-flop into a D flip-flop.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+| $D$ | $Q_n$ | $Q_{n+1}$ | $J$ | $K$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | X |
+| 0 | 1 | 0 | X | 1 |
+| 1 | 0 | 1 | 1 | X |
+| 1 | 1 | 1 | X | 0 |
+
+**Answer:** **$J=D$, $K=\bar{D}$**
+
+</details>
+
+---
+
+**Question 4** · PDF p. 118 · Q4
+
+A new flip-flop has two inputs $x_1,x_2$ and the characteristic equation $Q_{n+1}=\bar{x_1}\bar{Q}+\bar{x_2}Q$. Build it from a T flip-flop.
+
+<details>
+<summary><b>Show solution</b></summary>
+
+For a T flip-flop $T=Q\oplus Q_{n+1}$, so $T=1$ whenever the state changes.
+
+- $Q=0$: $Q_{n+1}=\bar{x_1}$. It changes if $\bar{x_1}=1$ → term $\bar{x_1}\bar{Q}$
+- $Q=1$: $Q_{n+1}=\bar{x_2}$. It changes if $\bar{x_2}=0$ → term $x_2Q$
+
+**Answer:** **$T=\bar{x_1}\bar{Q}+x_2Q$**
+
+</details>
+
+---
+
+**Question 5** · PDF p. 120 · GATE CSE 2011
+
+Three D flip-flops $P$, $Q$, $R$ share one clock and are connected as shown. Just before a clock edge $P,Q,R$ are 0, 1, 0. What is $PQR$ after the edge?
+
+<svg viewBox="0 0 320 300" width="320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="170" y="20" width="60" height="70" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="200.0" y="60.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="174" y="38" font-size="10" text-anchor="start" fill="#111">D</text><text x="226" y="38" font-size="10" text-anchor="end" fill="#111">P</text><text x="226" y="80" font-size="10" text-anchor="end" fill="#111">P'</text><path d="M170 50.0 L178 55.0 L170 60.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M150 55 L170 55" fill="none" stroke="#111" stroke-width="1.6"/><text x="146" y="59" font-size="10" text-anchor="end" fill="#111">CLK</text><rect x="170" y="112" width="60" height="70" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="200.0" y="152.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="174" y="130" font-size="10" text-anchor="start" fill="#111">D</text><text x="226" y="130" font-size="10" text-anchor="end" fill="#111">Q</text><text x="226" y="172" font-size="10" text-anchor="end" fill="#111">Q'</text><path d="M170 142.0 L178 147.0 L170 152.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M150 147 L170 147" fill="none" stroke="#111" stroke-width="1.6"/><text x="146" y="151" font-size="10" text-anchor="end" fill="#111">CLK</text><rect x="170" y="204" width="60" height="70" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="200.0" y="244.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="174" y="222" font-size="10" text-anchor="start" fill="#111">D</text><text x="226" y="222" font-size="10" text-anchor="end" fill="#111">R</text><text x="226" y="264" font-size="10" text-anchor="end" fill="#111">R'</text><path d="M170 234.0 L178 239.0 L170 244.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M150 239 L170 239" fill="none" stroke="#111" stroke-width="1.6"/><text x="146" y="243" font-size="10" text-anchor="end" fill="#111">CLK</text><path d="M60 34 L170 34" fill="none" stroke="#111" stroke-width="1.6"/><text x="55" y="38" font-size="12" text-anchor="end" fill="#111">R</text><path d="M66 118 L93 118" fill="none" stroke="#111" stroke-width="1.6"/><text x="61" y="122" font-size="12" text-anchor="end" fill="#111">P</text><path d="M66 134 L93 134" fill="none" stroke="#111" stroke-width="1.6"/><text x="61" y="138" font-size="12" text-anchor="end" fill="#111">R</text><path d="M87 111 Q112 111 126 126 Q112 141 87 141 Q97 126 87 111 Z" fill="#cfeedd" stroke="#111" stroke-width="1.6"/><circle cx="129.6" cy="126" r="3.6" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M133.2 126 L170 126" fill="none" stroke="#111" stroke-width="1.6"/><path d="M66 210 L90 210" fill="none" stroke="#111" stroke-width="1.6"/><text x="61" y="214" font-size="12" text-anchor="end" fill="#111">Q</text><path d="M66 226 L90 226" fill="none" stroke="#111" stroke-width="1.6"/><text x="61" y="230" font-size="12" text-anchor="end" fill="#111">R'</text><path d="M90 203 H108 A15 15 0 0 1 108 233 H90 Z" fill="#fbd5db" stroke="#111" stroke-width="1.6"/><path d="M123 218 L170 218" fill="none" stroke="#111" stroke-width="1.6"/><path d="M230 34 L265 34" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="38" font-size="12" text-anchor="start" fill="#111">P</text><path d="M230 126 L265 126" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="130" font-size="12" text-anchor="start" fill="#111">Q</text><path d="M230 218 L265 218" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="222" font-size="12" text-anchor="start" fill="#111">R</text><path d="M230 260 L265 260" fill="none" stroke="#111" stroke-width="1.6"/><text x="272" y="264" font-size="12" text-anchor="start" fill="#111">R'</text><text x="160" y="296" font-size="11" text-anchor="middle" fill="#111">equal letters are connected</text></svg>
+
+Options:
+
+- (a) 000
+- (b) 001
+- (c) 010
+- (d) 011
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Read the D inputs: $D_P=R$, $D_Q=\overline{P+R}$, $D_R=Q\bar{R}$.
+
+With the old values $P=0,\ Q=1,\ R=0$:
+
+- $P\to R=0$
+- $Q\to\overline{0+0}=1$
+- $R\to1\cdot1=1$
+
+**Answer:** **$PQR=011$, option (d).**
+
+</details>
+
+---
+
+**Question 6** · PDF p. 124 · Q5
+
+Design a synchronous counter with T flip-flops that repeats $Q_1Q_0$: 00, 01, 11, 10, 00, …
+
+<details>
+<summary><b>Show solution</b></summary>
+
+4 states need 2 flip-flops. $T=1$ where a bit changes:
+
+| $Q_1Q_0$ | Next | $T_1$ | $T_0$ |
+|:-:|:-:|:-:|:-:|
+| 00 | 01 | 0 | 1 |
+| 01 | 11 | 1 | 0 |
+| 11 | 10 | 0 | 1 |
+| 10 | 00 | 1 | 0 |
+
+**Answer:** **$T_1=Q_1\oplus Q_0$, $T_0=Q_1\odot Q_0$**
+
+</details>
+
+---
+
+**Question 7** · PDF p. 125 · Q6
+
+Design a synchronous counter that repeats $Q_1Q_0$: 00, 11, 01, 10, 00, … Use a T flip-flop for the MSB $Q_1$ and an XY flip-flop for the LSB $Q_0$. The XY flip-flop works like this:
+
+| $X$ | $Y$ | $Q_{n+1}$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 0 |
+| 0 | 1 | $Q_n$ |
+| 1 | 0 | $\bar{Q_n}$ |
+| 1 | 1 | 1 |
+
+<details>
+<summary><b>Show solution</b></summary>
+
+Excitation of XY: $0\to0$: 0 X. $0\to1$: 1 X. $1\to0$: X 0. $1\to1$: X 1.
+
+| $Q_1Q_0$ | Next | $T$ | $X$ | $Y$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 11 | 1 | 1 | X |
+| 11 | 01 | 1 | X | 1 |
+| 01 | 10 | 1 | X | 0 |
+| 10 | 00 | 1 | 0 | X |
+
+**Answer:** **$T=1$, $X=\bar{Q_1}$, $Y=Q_1$**
+
+</details>
+
+---
+
+**Question 8** · PDF p. 131 · Q7
+
+Three positive-edge T flip-flops with $T=1$ are connected as shown. The state is $Q_2Q_1Q_0=101$. What is it after 5 clock pulses?
+
+<svg viewBox="0 0 340 125" width="340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"><rect x="56" y="24" width="52" height="66" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="82.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="60" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="104" y="40" font-size="10" text-anchor="end" fill="#111">Q0</text><text x="104" y="82" font-size="10" text-anchor="end" fill="#111">Q0'</text><path d="M56 52.0 L64 57.0 L56 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M42 36 L56 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="38" y="40" font-size="11" text-anchor="end" fill="#111">1</text><rect x="158" y="24" width="52" height="66" fill="#cfe0fa" stroke="#111" stroke-width="1.6"/><text x="184.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="162" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="206" y="40" font-size="10" text-anchor="end" fill="#111">Q1</text><text x="206" y="82" font-size="10" text-anchor="end" fill="#111">Q1'</text><path d="M158 52.0 L166 57.0 L158 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M144 36 L158 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="140" y="40" font-size="11" text-anchor="end" fill="#111">1</text><rect x="260" y="24" width="52" height="66" fill="#e8f0fd" stroke="#111" stroke-width="1.6"/><text x="286.0" y="62.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold"></text><text x="264" y="40" font-size="10" text-anchor="start" fill="#111">T</text><text x="308" y="40" font-size="10" text-anchor="end" fill="#111">Q2</text><text x="308" y="82" font-size="10" text-anchor="end" fill="#111">Q2'</text><path d="M260 52.0 L268 57.0 L260 62.0" fill="none" stroke="#111" stroke-width="1.3"/><path d="M246 36 L260 36" fill="none" stroke="#111" stroke-width="1.6"/><text x="242" y="40" font-size="11" text-anchor="end" fill="#111">1</text><path d="M24 57 L56 57" fill="none" stroke="#111" stroke-width="1.6"/><text x="2" y="61" font-size="11" text-anchor="start" fill="#111">CLK</text><path d="M108 78 L120 78 L120 57 L158 57" fill="none" stroke="#111" stroke-width="1.6"/><path d="M210 36 L222 36 L222 57 L260 57" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+
+<details>
+<summary><b>Show solution</b></summary>
+
+- $Q_0$ toggles at every pulse.
+- $Q_1$ is clocked by $\bar{Q_0}$: it toggles when $Q_0$ goes $1\to0$.
+- $Q_2$ is clocked by $Q_1$: it toggles when $Q_1$ goes $0\to1$.
+
+| Pulse | $Q_2Q_1Q_0$ | Why |
+|:-:|:-:|---|
+| 0 | 101 | start |
+| 1 | 010 | $Q_0$ falls, $Q_1$ rises, $Q_2$ toggles |
+| 2 | 011 | $Q_0$ rises |
+| 3 | 000 | $Q_0$ falls, $Q_1$ falls |
+| 4 | 001 | $Q_0$ rises |
+| 5 | 110 | $Q_0$ falls, $Q_1$ rises, $Q_2$ toggles |
+
+**After 5 pulses: 110.**
+
+</details>
+
+---
+
+**Question 9** · PDF p. 133 · Rack Your Brain
+
+A binary ripple counter must count up to $(16584)_{10}$. How many flip-flops are needed? The clock is 7.940 MHz. What is the frequency at the MSB output?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+States: 0 to 16 584, that is 16 585. $2^{14}=16\,384$ is too small and $2^{15}=32\,768$ is enough: **15 flip-flops.**
+
+A plain 15-bit binary counter divides by $2^{15}$:
+
+$$f_{MSB}=\frac{7.94\times10^6}{32768}\approx242.3\text{ Hz}$$
+
+If the counter is reset after 16 584, it is mod-16 585 and the MSB has $7.94\times10^6/16585\approx478.7$ Hz.
+
+</details>
+
+---
+
+**Question 10** · PDF p. 136 · GATE CSE 2016 Set 1
+
+A synchronous counter must repeat the sequence 0, 1, 0, 2, 0, 3. What is the minimum number of JK flip-flops?
+
+<details>
+<summary><b>Show solution</b></summary>
+
+The largest value is 3, so 2 flip-flops carry the output.
+
+The value 0 appears **three** times, and each time another value follows (1, 2, 3). The counter must know which 0 it is in, so 3 different states are needed for it: $\lceil\log_23\rceil=2$ more flip-flops.
+
+**Answer:** **$2+2=4$ flip-flops.**
+
+</details>
+
+---
 
 ## 21. Common mistakes
 
