@@ -1,0 +1,202 @@
+{
+  "title": "Memory Interfacing and Hierarchy",
+  "topic": "03.04",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 128K × 8 memory is to be built from 16K × 4 RAM chips. How many chips are needed?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "64"
+      ],
+      "answer": "B",
+      "solution": "Rows: $128\\text{K}/16\\text{K} = 8$. Chips per row: $8/4 = 2$.\n\nTotal: $8 \\times 2 = 16$ chips.\n\n**Common mistake:** answering 8 by comparing only the number of words. A 4-bit chip supplies only half of each 8-bit word."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A byte-addressable memory of 64 KB is built from 2K × 8 RAM chips. A single decoder selects the chip. The number of address bits that go to this decoder is ______.",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "The chips are 8 bits wide, so each row is one chip. Rows: $2^{16}/2^{11} = 2^5 = 32$.\n\nThe decoder is 5 × 32, so it takes 5 address bits. The other 11 bits go to every chip.\n\n**Common mistake:** answering 11, which is the number of bits that go to the chips."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In a memory hierarchy, we move from the registers through cache and main memory to the disk. Which row describes the usual change correctly?",
+      "options": [
+        "Capacity increases, access time decreases, cost per bit decreases",
+        "Capacity decreases, access time increases, cost per bit increases",
+        "Capacity increases, access time increases, cost per bit decreases",
+        "Capacity increases, access time increases, cost per bit increases"
+      ],
+      "answer": "C",
+      "solution": "Away from the CPU, memories are larger and slower, but cheaper per bit. So capacity and access time increase, and cost per bit decreases.\n\n**Common mistake:** mixing up speed and access time. Speed decreases, therefore access *time* increases."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A processor gets a word in 4 ns when the reference hits in the cache. A reference that misses takes 60 ns in total. If 95% of the references are hits, the average access time in nanoseconds is ______.",
+      "answer": {
+        "min": 6.8,
+        "max": 6.8
+      },
+      "solution": "The *total* time of a miss is given, so nothing is added to it:\n\n$$0.95 \\times 4 + 0.05 \\times 60 = 3.8 + 3 = 6.8\\text{ ns}$$\n\n**Common mistake:** computing $4 + 0.05 \\times 60 = 7$ ns. That formula needs the miss *penalty* (56 ns here), not the total miss time."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Consider this loop, in which the array `a` is stored in consecutive memory locations and all variables are in memory:\n\n```c\nfor (i = 0; i < n; i++)\n    sum = sum + a[i];\n```\n\nWhich statement is correct?",
+      "options": [
+        "The accesses to `sum` show temporal locality and the accesses to `a[i]` show spatial locality",
+        "The accesses to `sum` show spatial locality and the accesses to `a[i]` show temporal locality",
+        "Both show only temporal locality",
+        "Neither shows locality, because `i` changes in every iteration"
+      ],
+      "answer": "A",
+      "solution": "`sum` is the same location in every iteration, so it is used again and again: temporal locality. `a[0]`, `a[1]`, … are neighbours, each used once: spatial locality.\n\n**Common mistake:** calling the array accesses temporal because they are inside a loop. The loop repeats, but the address changes each time."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has an L1 cache (2 ns), an L2 cache (12 ns) and main memory (100 ns). The hit ratio of L1 is 0.9 and the local hit ratio of L2 is 0.8. A level is accessed only after a miss in the level before it, and the times are the access times of the individual levels. The average access time in nanoseconds is ______ (correct to one decimal place).",
+      "answer": {
+        "min": 5.2,
+        "max": 5.2
+      },
+      "solution": "A level is accessed only after a miss in the previous one, so the organisation is hierarchical:\n\n$$2 + 0.1\\,(12 + 0.2 \\times 100) = 2 + 0.1 \\times 32 = 5.2\\text{ ns}$$\n\n**Common mistake:** using the simultaneous formula: $0.9 \\times 2 + 0.1 \\times 0.8 \\times 12 + 0.02 \\times 100 = 4.76$ ns. It ignores the time spent searching L1 and L2."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A memory system has 16 address lines $A_{15}$ to $A_0$. The chip-select signal of a chip is\n\n$$\\text{CS} = \\overline{A_{15}}\\;A_{14}\\;A_{13}\\;\\overline{A_{12}}$$\n\nThe chip is selected when CS = 1. Which range of addresses selects it?",
+      "options": [
+        "6000 to 7FFF",
+        "9000 to 9FFF",
+        "6000 to 60FF",
+        "6000 to 6FFF"
+      ],
+      "answer": "D",
+      "solution": "CS = 1 needs $A_{15}A_{14}A_{13}A_{12} = 0110$, which is hexadecimal 6. The other 12 bits are free, from 000 to FFF.\n\nThe range is 6000 to 6FFF.\n\n**Common mistake:** leaving $A_{12}$ out and answering 6000 to 7FFF. $A_{12}$ must be 0."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A program makes 1000 memory references. 80 of them miss in the L1 cache, and 20 of these also miss in the L2 cache. Which of the following statements are correct?",
+      "options": [
+        "The local and the global miss rate of L1 are both 8%",
+        "The local miss rate of L2 is 25%",
+        "The global miss rate of L2 is 2%",
+        "With access times of 1 ns (L1), 10 ns (L2) and 100 ns (main memory) and hierarchical access, the average access time is 4.8 ns"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solution": "- **A is correct.** All 1000 references reach L1, so local and global miss rate are both $80/1000 = 8\\%$.\n- **B is correct.** Only the 80 L1 misses reach L2: $20/80 = 25\\%$.\n- **C is correct.** $20/1000 = 2\\%$.\n- **D is wrong.** $1 + 0.08\\,(10 + 0.25 \\times 100) = 1 + 0.08 \\times 35 = 3.8$ ns.\n\n**Common mistake:** using all 1000 references for the local miss rate of L2."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 64K × 16 RAM is built from 1K × 8 RAM chips. The row of chips is selected using only 2 × 4 decoders with an enable input. The minimum number of such decoders is ______.",
+      "answer": {
+        "min": 21,
+        "max": 21
+      },
+      "solution": "Rows: $64\\text{K}/1\\text{K} = 64$. (Each row has $16/8 = 2$ chips, which share one select line.)\n\nA 6 × 64 decoder from 2 × 4 decoders:\n\n- last stage: $64/4 = 16$\n- middle stage: $16/4 = 4$\n- first stage: $4/4 = 1$\n\nTotal: $16 + 4 + 1 = 21$.\n\n**Common mistake:** using 128, the number of chips, in place of 64, the number of rows."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 32-bit wide main memory is built from eight identical DRAM chips. Each chip has $2^{13}$ rows. One refresh operation takes 100 ns and refreshes one row in all chips at the same time. The refresh period is 4 ms. The percentage of time available for read and write operations is ______ (correct to one decimal place).",
+      "answer": {
+        "min": 79.5,
+        "max": 79.6
+      },
+      "solution": "Refresh time in one period: $2^{13} \\times 100\\text{ ns} = 819200\\text{ ns} = 0.8192$ ms.\n\nShare: $0.8192/4 = 20.48\\%$. Available: $100 - 20.48 = 79.52\\%$.\n\n**Common mistake:** multiplying by the 8 chips. They are refreshed together."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In a two-level memory with simultaneous access, level 1 takes 20 ns and level 2 takes 200 ns. All data is present in level 2. What hit ratio of level 1 gives an average access time of 38 ns?",
+      "options": [
+        "0.80",
+        "0.91",
+        "0.90",
+        "0.95"
+      ],
+      "answer": "C",
+      "solution": "Simultaneous access: each level pays only its own time.\n\n$$20H + 200(1 - H) = 38$$\n\nSo $180H = 162$ and $H = 0.90$.\n\n**Common mistake:** the hierarchical formula $20 + 200(1-H) = 38$ gives $H = 0.91$."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A memory has 4 modules with low-order interleaving. A write request keeps the bus busy for 50 ns, and the addressed module is busy for 300 ns in total, including these 50 ns. A long sequence of writes goes to consecutive word addresses, with the requests started as early as possible. In the steady state, the average number of writes started in 6 microseconds is ______.",
+      "answer": {
+        "min": 80,
+        "max": 80
+      },
+      "solution": "Consecutive words go to modules 0, 1, 2, 3, 0, 1, … The bus could start 4 requests in $4 \\times 50 = 200$ ns, but module 0 is busy for 300 ns. So a group of 4 writes starts every 300 ns:\n\n$$\\frac{6000}{300} \\times 4 = 80$$\n\nThe average gap between requests is $\\max(50,\\ 300/4) = 75$ ns.\n\n**Common mistake:** looking only at the bus: $6000/50 = 120$. With 4 modules the modules are the bottleneck, not the bus."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A processor has a CPI of 1.2 when all references hit in the L1 cache. On average, an instruction makes 1.3 memory references, instruction fetch included. The miss rate of L1 is 5% and the local miss rate of L2 is 20%. An L1 miss that hits in L2 adds 10 stall cycles. A miss in L2 adds 100 more stall cycles. The actual CPI is ______ (correct to two decimal places).",
+      "answer": {
+        "min": 3.15,
+        "max": 3.15
+      },
+      "solution": "Penalty of an L1 miss: $10 + 0.2 \\times 100 = 30$ cycles.\n\nStalls per instruction: $1.3 \\times 0.05 \\times 30 = 1.95$.\n\n$$\\text{CPI} = 1.2 + 1.95 = 3.15$$\n\n**Common mistake:** leaving out the factor 1.3. The miss rate is per *reference*, not per instruction; without it the result would be 2.70."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A system with 16-bit byte addresses uses a 3 × 8 decoder whose inputs are $A_{15}$, $A_{14}$, $A_{13}$ (most significant first). Each output selects one 8K × 8 chip. Output 0 selects a ROM. Outputs 4 to 7 select RAM chips. The other outputs are unused. Which of the following statements are correct?",
+      "options": [
+        "The RAM has a capacity of 64 KB",
+        "The RAM occupies the addresses 8000 to FFFF (hexadecimal)",
+        "The address A5C3 (hexadecimal) selects decoder output 5",
+        "If the select logic of the ROM ignored $A_{13}$, the ROM would respond in both 0000–1FFF and 2000–3FFF (hexadecimal)"
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "solution": "Each chip covers $2^{13}$ addresses, so output $k$ covers one eighth of the address space.\n\n- **A is wrong.** Four chips of 8 KB give 32 KB of RAM, not 64 KB.\n- **B is correct.** Outputs 4 to 7 mean $A_{15} = 1$: 8000 to FFFF.\n- **C is correct.** A5C3 begins with 1010, so $A_{15}A_{14}A_{13} = 101 = 5$.\n- **D is correct.** Without $A_{13}$, the ROM is selected for 000 and for 001, that is 0000–1FFF and 2000–3FFF. Both ranges reach the same cells.\n\n**Common mistake:** taking the first hexadecimal digit as the decoder input. It has four bits, and only the first three go to the decoder."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An L1 cache has blocks of 8 words and an L2 cache has blocks of 32 words. The bus between L1 and L2 and the bus between L2 and main memory are both 8 words wide. One access of up to 8 words takes 2 ns in L1, 15 ns in L2 and 120 ns in main memory. Moving 8 words means one read from the slower memory followed by one write into the faster memory, and nothing overlaps.\n\nOn a miss in both caches, the whole L2 block is first copied from main memory to L2, and then the L1 block is copied from L2 to L1. The miss rate of L1 is 10% and the local miss rate of L2 is 20%. The average time spent on these block transfers per memory reference, in nanoseconds, is ______ (correct to one decimal place).",
+      "answer": {
+        "min": 12.5,
+        "max": 12.5
+      },
+      "solution": "**L2 → L1:** one transfer of 8 words: $15 + 2 = 17$ ns. It is needed for every L1 miss.\n\n**Main memory → L2:** $32/8 = 4$ transfers of $120 + 15$ ns each: $4 \\times 135 = 540$ ns. It is needed only when L2 also misses.\n\n$$0.1 \\times 17 + 0.1 \\times 0.2 \\times 540 = 1.7 + 10.8 = 12.5\\text{ ns}$$\n\n**Common mistake:** counting one main-memory access per L2 block. The bus carries only 8 of the 32 words at a time."
+    }
+  ]
+}

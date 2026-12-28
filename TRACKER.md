@@ -123,7 +123,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 4 of 7 syllabus topics done.** Next: 03.04 Memory Interfacing and Hierarchy, PDF pages 14–25, 162–174 and 211.
+**Progress: 5 of 7 syllabus topics done.** Next: 03.05 Cache Memory Mapping, PDF pages 175–211.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
@@ -131,11 +131,11 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 2 | ALU Design | 91–92, 104–108 | 03.02 | yes | yes | yes | done |
 | 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | yes | yes | yes | done |
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | yes | yes | yes | done |
-| 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | – | – | – | next |
-| 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | todo |
+| 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | yes | yes | yes | done |
+| 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | next |
 | 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
 
-The page ranges of rows 5 to 7 come from the section headings. Confirm them when the topic is read.
+The page ranges of rows 6 and 7 come from the section headings. Confirm them when the topic is read.
 
 ### In the PDF but outside the 2027 syllabus
 
@@ -229,3 +229,24 @@ Corrections to the PDF:
 | 150 | I4 may run before I2 in the scheduling example | Only with renaming: I3 writes R4, which I2 reads, and I4 writes R3, which I2 also writes |
 | 153–154 | Q14: 4, 8, 2 | 6, 8, 2; the RAW pairs I2–I0 (A) and I3–I1 (B) are left out |
 | 154 | Q15: the question gives 3 cycles to the third stage, the table to the fourth (MA) | The answer, 14, is the same in both cases |
+
+### 03.04 record
+
+- Every page viewed as an image. Points in the checklist: 156. Covered: 156. All 17 questions on these pages are answered in the notes.
+- Left for 03.05: the part of the chapter summary on page 211 about mapping, types of misses, hit latency and coherence. Byte order on page 25 is in 03.01.
+- Extra points added: chip-select logic and address range, partial decoding, decoder trees, SRAM/DRAM/ROM, DRAM refresh, interleaving, transfers over a narrow bus, CPI with memory stalls, inclusive and exclusive caches.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 15 | MSBs 10 select the "2nd" RAM chip | The third chip (chip 2), as in the list on page 14 |
+| 163 | Average memory access time is divided by the number of instructions | Divide by the number of memory accesses |
+| 165–166 | Q2: hit ratio of L1 is 0.75 in the table, 0.95 in the solution | 41 ns belongs to 0.95. With 0.75 the answer is 85 ns, not among the options |
+| 168 | Q4: "70 + 40H1 + 320 − 320H1" | 70 = 40H1 + 320 − 320H1; the result 0.89 is right |
+| 169 | GATE 2004: "use hierarchy memory access time", answer 12.6 | 12.6 comes from the simultaneous formula (search time ignored); the hierarchical one gives 13.0. The question is from the IT paper |
+| 169 | Cache is the smallest component between CPU and main memory; cache size is the data it can "add" | Registers are smaller, but inside the CPU; the data it can hold |
+| 171 | L1 is always a subset of L2 | Only for inclusive caches |
+| 174 | Box: (Miss penalty)L2 = (Hit time)L2 + … | The left side is the miss penalty of L1 |
+| 174 | Q7: written as hit time + miss rate × penalty | The numbers use total times weighted by hit ratios; the result 8 ns is right |
+| 211 | Blocks go "from lower level to higher level" | From the slower level (larger number) to the faster one, as on page 164 |
