@@ -1,0 +1,208 @@
+{
+  "title": "Cache Memory Mapping",
+  "topic": "03.05",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 4-way set associative cache has 128 lines. The number of the set to which main memory block 1000 is mapped is ______.",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "Sets: $128/4 = 32$. Set: $1000 \\bmod 32 = 8$, because $31 \\times 32 = 992$.\n\n**Common mistake:** using the number of lines: $1000 \\bmod 128 = 104$. That is the line of a direct mapped cache."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A 256 KB fully associative cache has 64-byte blocks. The memory is byte addressable and the physical address has 36 bits. The number of bits in the tag and index fields are respectively",
+      "options": [
+        "18 and 12",
+        "30 and 12",
+        "18 and 0",
+        "30 and 0"
+      ],
+      "answer": "D",
+      "solution": "Offset: $\\log_2 64 = 6$ bits. A fully associative cache is one set, so the index has 0 bits. Tag: $36 - 0 - 6 = 30$ bits.\n\n- 18 and 12 are the fields of a direct mapped cache of this size.\n- 30 and 12 do not fit in 36 bits with a 6-bit offset.\n- 18 and 0 leaves 12 address bits unused.\n\n**Common mistake:** giving an index to a fully associative cache."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The number of ways of a cache is increased. The cache size, the block size and the LRU policy stay the same. Which type of miss does this change aim to reduce?",
+      "options": [
+        "Compulsory misses",
+        "Capacity misses",
+        "Conflict misses",
+        "Coherence misses"
+      ],
+      "answer": "C",
+      "solution": "With more ways, more blocks of the same set can stay together. That reduces **conflict** misses.\n\n- Compulsory misses depend on the first access to each block. A larger block reduces them.\n- Capacity misses depend on the total number of lines, which did not change.\n- Coherence misses come from writes by other processors.\n\n**Common mistake:** choosing capacity. The capacity is the same before and after."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about a write back cache with write allocate is/are TRUE?",
+      "options": [
+        "Each line needs a dirty (modified) bit",
+        "Main memory is updated on every write hit",
+        "Every block that is replaced must be written to main memory",
+        "On a write miss, the block is brought into the cache"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- **A is true.** The dirty bit tells whether the line differs from main memory.\n- B is false. Only the cache is written. Main memory is updated on replacement.\n- C is false. A clean block is the same as its copy in main memory, so it is simply dropped.\n- **D is true.** Write allocate brings the missed block to the cache before the write.\n\n**Common mistake:** marking C. Only dirty blocks are written back."
+    },
+    {
+      "no": 5,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A 128 KB 8-way set associative cache has 64-byte blocks. The physical address has 38 bits. The tags of the selected set are read using multiplexers of size (number of sets) : 1, each giving one bit. The number of such multiplexers is ______.",
+      "answer": {
+        "min": 192,
+        "max": 192
+      },
+      "solution": "Sets: $2^{17}/(2^3 \\times 2^6) = 2^8$. Tag: $38 - 8 - 6 = 24$ bits.\n\nOne MUX gives one tag bit of one way, so the number is $8 \\times 24 = 192$.\n\n**Common mistake:** answering 24. That covers only one way; all 8 tags must be read at the same time."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 128 KB 4-way set associative write back cache has 32-byte blocks. The processor uses 36-bit byte addresses. Each tag directory entry has the tag, 1 valid bit, 1 dirty bit and 2 replacement bits. The size of the tag directory in Kbits (1 K = 1024) is ______.",
+      "answer": {
+        "min": 100,
+        "max": 100
+      },
+      "solution": "Lines: $2^{17}/2^5 = 2^{12}$. Sets: $2^{12}/4 = 2^{10}$.\n\nTag: $36 - 10 - 5 = 21$ bits. Entry: $21 + 1 + 1 + 2 = 25$ bits.\n\n$$2^{12} \\times 25 = 100 \\times 2^{10} = 100\\text{ Kbits}$$\n\n**Common mistake:** multiplying by the number of sets, which gives 25 Kbits."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A direct mapped cache of 32 KB has 32-byte blocks. The memory is byte addressable. The byte address `0x3A7C4` is mapped to which cache line (in hexadecimal), and what is the tag?",
+      "options": [
+        "Line `0x27C`, tag 7",
+        "Line `0x13E`, tag 7",
+        "Line `0x33E`, tag 3",
+        "Line `0x13E`, tag 3"
+      ],
+      "answer": "B",
+      "solution": "Offset 5 bits. Lines: $2^{15}/2^5 = 2^{10}$, so the line has 10 bits.\n\n`0x3A7C4` = 11 1010 0111 1100 0100. Split from the right:\n\n| Tag | Line (10) | Offset (5) |\n|:-:|:-:|:-:|\n| 111 | 0100111110 | 00100 |\n\nLine = 01 0011 1110 = `0x13E`. Tag = 7.\n\n- `0x27C` with tag 7 comes from using a 4-bit offset and dropping one tag bit.\n- `0x33E` puts a tag bit in the line field.\n- Tag 3 loses the lowest tag bit.\n\n**Common mistake:** reading the line directly from the hex digits. A 5-bit offset does not end at a hex digit."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two arrays are used in this loop:\n\n```c\ndouble A[512], B[512];\nfor (i = 0; i < 512; i++)\n    s = s + A[i] * B[i];\n```\n\nA `double` has 8 bytes. `B` starts immediately after `A`, and `A` starts at address 0. The data cache is direct mapped, 4 KB, with 32-byte blocks, and is empty at first. `s` and `i` are kept in registers. In each iteration `A[i]` is read before `B[i]`. The number of data cache misses is ______.",
+      "answer": {
+        "min": 1024,
+        "max": 1024
+      },
+      "solution": "`A` has $512 \\times 8 = 4096$ bytes, exactly the cache size. So `A[i]` and `B[i]` are 4096 bytes apart and map to the **same line**.\n\nReading `B[i]` removes the block of `A[i]`, and then `A[i+1]` removes the block of `B[i]`. Every access misses:\n\n$$512 \\times 2 = 1024$$\n\n**Common mistake:** counting one miss per block, $2 \\times 4096/32 = 256$. That is correct for a 2-way LRU cache of the same size."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The associativity of a cache is changed from 2-way to 8-way. The cache size, the block size and the physical address length stay the same. Which of the following is/are correct?",
+      "options": [
+        "The index field becomes 2 bits shorter",
+        "The tag field becomes 2 bits longer",
+        "The number of tags stored in the tag directory becomes 4 times",
+        "The number of tag comparators becomes 4 times"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "Ways × 4 means sets ÷ 4.\n\n- **A is true.** Sets ÷ 4, so the index loses 2 bits.\n- **B is true.** The offset is fixed, so the 2 bits go to the tag.\n- C is false. The number of lines is cache size / block size, which did not change.\n- **D is true.** One comparator per way: 2 becomes 8.\n\n**Common mistake:** marking C. Only the grouping of the lines changes. The tag directory grows because each tag is 2 bits longer."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 2-way set associative cache has 16 lines and uses LRU. It is empty at first. These main memory blocks are accessed in order:\n\n5, 13, 21, 5, 13, 6, 21, 5, 14, 6\n\nA conflict miss is a miss that is not the first access to a block and that would be a hit in a fully associative LRU cache with the same number of lines. The number of conflict misses is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "Sets: $16/2 = 8$. Blocks 5, 13, 21 go to set 5. Blocks 6, 14 go to set 6.\n\n| Block | 5 | 13 | 21 | 5 | 13 | 6 | 21 | 5 | 14 | 6 |\n|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|\n| Result | M | M | M | M | M | M | M | M | M | H |\n\nThere are 9 misses. The first accesses to 5, 13, 21, 6 and 14 are 5 compulsory misses. Only 5 different blocks are used, so 16 fully associative lines would keep all of them. The other $9 - 5 = 4$ misses are conflict misses.\n\n**Common mistake:** counting the first access to 21 as a conflict miss because it replaces block 5."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A write back cache with write allocate has an access time of 4 ns. Moving one block between the cache and main memory takes 80 ns in either direction. The hit ratio is 0.95 for both reads and writes, and 25% of the replaced blocks are dirty. The cache is accessed first, and the block is brought in after a miss. After the block arrives, no extra cache access is needed. The average memory access time in nanoseconds is ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "Every access pays 4 ns. A miss adds 80 ns to bring the block, and 25% of the misses add 80 ns to write back the old one.\n\n$$4 + 0.05\\,(80 + 0.25 \\times 80) = 4 + 0.05 \\times 100 = 9\\text{ ns}$$\n\n**Common mistake:** leaving out the write back, which gives 8 ns."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A processor has two cache levels L1 and L2, and L2 is larger. Which of the following statements is/are TRUE?",
+      "options": [
+        "In an inclusive hierarchy, a block that misses in L1 and hits in L2 is moved to L1 and removed from L2",
+        "In an inclusive hierarchy, a block that is replaced in L2 must also be invalidated in L1 if it is present there",
+        "In an exclusive hierarchy, the total number of different blocks that can be cached is the sum of the lines of L1 and L2 (same block size)",
+        "In an exclusive hierarchy, a block that misses in both levels is copied from main memory to both L1 and L2"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is false. In an inclusive hierarchy the block is **copied** to L1 and also stays in L2.\n- **B is true.** L1 must be a subset of L2. So when L2 removes a block, L1 cannot keep it.\n- **C is true.** No block is in both, so the levels together hold L1 + L2 different blocks.\n- D is false. In an exclusive hierarchy the block goes to L1 only. It enters L2 later, when L1 removes it.\n\n**Common mistake:** marking A, which describes the exclusive case."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An array `int a[64][128]` is stored row by row from address 0. An `int` has 4 bytes. The data cache is direct mapped, 16 KB, with 32-byte blocks, and is empty at first. Only the array uses the cache.\n\nProgram P reads all elements row by row. Program Q reads all elements column by column (all 64 rows of column 0, then column 1, and so on). Each program starts with an empty cache. The number of misses of Q minus the number of misses of P is ______.",
+      "answer": {
+        "min": 7168,
+        "max": 7168
+      },
+      "solution": "Elements: $64 \\times 128 = 8192$. Elements per block: $32/4 = 8$.\n\n**P:** one miss per block: $8192/8 = 1024$ misses.\n\n**Q:** a row has $128 \\times 4 = 512$ bytes = 16 blocks. The cache has $2^{14}/2^5 = 512$ lines, which is 32 rows. Row $i$ and row $i + 32$ use the same lines. In one column, row 32 removes the block of row 0, row 33 removes that of row 1, and so on. In the next column row 0 misses again. Every access misses: 8192 misses.\n\n$$8192 - 1024 = 7168$$\n\n**Common mistake:** expecting hits in Q because a column touches only 64 blocks and the cache has 512 lines. The 64 blocks fall on only 32 different lines."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A processor repeats these four byte addresses in the order W, X, Y, Z ten times (40 references):\n\nW: `0x12340`, X: `0x16344`, Y: `0x12358`, Z: `0x1A34C`\n\nThe data cache has 8 KB and 16-byte blocks, uses LRU, and is empty at first. Which of the following statements is/are TRUE?",
+      "options": [
+        "If the cache is direct mapped, every access to W, X and Z is a miss",
+        "If the cache is direct mapped, the accesses to Y give exactly 9 hits",
+        "If the cache is 2-way set associative, W hits from the second round onwards",
+        "If the cache is 4-way set associative, there are exactly 4 misses in all"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "Offset 4 bits, so the block numbers are `0x1234`, `0x1634`, `0x1235` and `0x1A34`. The cache has 512 lines.\n\n**Direct mapped:** line = last 9 bits of the block number. W, X and Z go to line `0x34`, and Y goes to line `0x35`.\n\n- **A is true.** W, X and Z remove each other in every round, so all 30 of their accesses miss.\n- **B is true.** Y is alone in its line: 1 miss, then 9 hits.\n- C is false. In a 2-way cache (256 sets), W, X and Z are still in one set. Three blocks in a cycle with 2-way LRU miss every time.\n- **D is true.** A 4-way set holds W, X and Z together. Only the 4 first accesses miss.\n\n**Common mistake:** marking C. More ways help only when the set can hold all the blocks of the cycle."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A 64 KB 4-way set associative cache is virtually indexed and physically tagged. The page size is 4 KB and the block size is 64 bytes. The operating system uses page colouring so that two virtual addresses of the same physical data always map to the same cache set. The minimum number of page colours needed is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "One way has $64/4 = 16$ KB, so index + offset is 14 bits. The page offset is 12 bits and is the same in the virtual and the physical address.\n\nThe other $14 - 12 = 2$ index bits come from the virtual page number. They must be equal for both addresses, so there are $2^2 = 4$ colours.\n\n$$\\frac{\\text{cache size}}{\\text{ways} \\times \\text{page size}} = \\frac{64}{4 \\times 4} = 4$$\n\n**Common mistake:** ignoring the ways, which gives 16."
+    }
+  ]
+}

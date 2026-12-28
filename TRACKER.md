@@ -123,7 +123,7 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
-**Progress: 5 of 7 syllabus topics done.** Next: 03.05 Cache Memory Mapping, PDF pages 175–211.
+**Progress: 6 of 7 syllabus topics done.** Next: 03.06 IO Interface, PDF pages 227–247.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
@@ -132,10 +132,10 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 3 | Control Unit Design | 33–35, 92–105, 108–125 | 03.03 | yes | yes | yes | done |
 | 4 | Instruction Pipelining and Hazards | 126–161 | 03.07 | yes | yes | yes | done |
 | 5 | Memory Interfacing and Hierarchy | 14–25, 162–174, 211 | 03.04 | yes | yes | yes | done |
-| 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | – | – | – | next |
-| 7 | IO Interface | 227–247 | 03.06 | – | – | – | todo |
+| 6 | Cache Memory Mapping | 169, 175–211 | 03.05 | yes | yes | yes | done |
+| 7 | IO Interface | 227–247 | 03.06 | – | – | – | next |
 
-The page ranges of rows 6 and 7 come from the section headings. Confirm them when the topic is read.
+The page range of row 7 comes from the section headings. Confirm it when the topic is read.
 
 ### PYQs page (03.08)
 
@@ -260,3 +260,21 @@ Corrections to the PDF:
 | 174 | Box: (Miss penalty)L2 = (Hit time)L2 + … | The left side is the miss penalty of L1 |
 | 174 | Q7: written as hit time + miss rate × penalty | The numbers use total times weighted by hit ratios; the result 8 ns is right |
 | 211 | Blocks go "from lower level to higher level" | From the slower level (larger number) to the faster one, as on page 164 |
+
+### 03.05 record
+
+- Every page viewed as an image (169, 175–211). Points in the checklist: 108. Covered: 108. All 21 questions of these pages are written in full with solutions. The question on p. 169 is with 03.04.
+- Extra points added: FIFO, random and exact LRU bits, cyclic access with LRU, array loops, VIPT cache and page colours, the exact test for capacity and conflict misses, the fast tag formula.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 178 | The block number is labelled "Tag, 3 bits" | The block number has 3 bits; the tag has 1 bit, as on p. 179 |
+| 182 | GATE 2005: answer (c) 15, 17 | (a) 10, 17; the index is the line number |
+| 184 | 512-line question labelled GATE 2005 | GATE CSE 2017 Set 2 |
+| 189–191 | Q13: 14 conflict misses, 47.25%, option (c) | 12 conflict misses, 18/32 = 56.25%; no option has both. "27" is 2^7 and "165" is "1, 65" |
+| 196 | Fully associative 16 KB question labelled GATE 2016 Set 2 | GATE CSE 2019 |
+| 201–202 | Q17: 3 conflict, 4 capacity | 1 conflict, 6 capacity by the standard method; the PDF's split is also shown |
+| 208 | Q20: Max(20 ns, 2502) | max(20, 250/2) = 125 ns |
+| 209 | Exclusion: L1 content is "not necessarily" in L2 | That is non-inclusive; exclusive means never in both |
