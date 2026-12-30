@@ -296,3 +296,61 @@ Corrections to the PDF:
 | 241 | The CPU gives address and count after HOLD | Normally before the transfer starts |
 | 242 | GATE 2005: "one byte word" | One 4 byte word |
 | 243–244 | Q13: one machine cycle moves 64 words, 1.024 ms | One word per cycle gives 65.536 ms; both are shown |
+
+## 10 Computer Networks: Unacademy Computer Networks (193 pages)
+
+**Progress: 1 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+
+| PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
+|:-:|---|:-:|:-:|:-:|:-:|:-:|---|
+| 1 | 1.1–1.2 Data communication, media, topologies, network types | 1–11 | 10.01 (Background) | yes | yes | – | done |
+| 2 | OSI and TCP/IP models, layering, encapsulation, chapter summary | 12–21 | 10.01 | yes | yes | yes | done |
+| 3 | Chapter 2: bandwidth, throughput, latency, encoding, noise, Nyquist and Shannon | 22–29 | 10.02 | | | | next |
+| 4 | Switching: circuit, packet, datagram, virtual circuit, chapter summary | 29–35 | 10.02 | | | | next |
+| 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | | | | todo |
+| 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code | 39–45 | 10.03 | | | | todo |
+| 7 | Delays in a network | 46 | 10.02 | | | | next |
+| 8 | Flow control: stop and wait, Go Back N, selective repeat | 46–65 | 10.07 | | | | todo |
+| 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 66–75 | 10.04 | | | | todo |
+| 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | | | | todo |
+| 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | todo |
+| 12 | Network address translation | 100–102 | 10.06 | | | | todo |
+| 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | | | | todo |
+| 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | | | | todo |
+| 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background; ICMP basics needed) | | | | todo |
+| 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | | | | todo |
+| 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | todo |
+| 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | | | | todo |
+| 19 | UDP | 170–171 | 10.07 | | | | todo |
+| 20 | Congestion graphs, TCP timers, leaky and token bucket, chapter summary | 171–179 | 10.07 | | | | todo |
+| 21 | DNS | 180–185 | 10.09 | | | | todo |
+| 22 | HTTP | 185–187 | 10.09 | | | | todo |
+| 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
+
+Page ranges of rows 3 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+
+### Syllabus points missing from the PDF
+
+- **10.08 Socket API:** the PDF has only the socket address (pp. 151–152). The calls (`socket`, `bind`, `listen`, `accept`, `connect`, `send`, `recv`, `close`) must be added under "Extra (not in PDF)".
+
+### 10.01 record
+
+- Every page viewed as an image (1–21). Points in the checklist: 212. Covered: 212 (checked by script). All 5 practice questions, the PYQ, the "Rack Your Brain" boxes and the questions in the text are written in full with solutions.
+- Extra points added: SDU and PDU, SAP, types of service, end-to-end and hop-by-hop, ARP/ICMP/BGP in the layers, counting layer visits, header overhead, PYQs of 2004, 2007, 2012 and 2013.
+- One layering question of GATE CSE 2025 Set 1 is left out on purpose, because the 2025 and 2026 papers are kept for mocks.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 3 | RJ-45 is "also known as CAT 5" | RJ-45 is the connector; CAT 5 is the cable category |
+| 4 | Coaxial cable: more length, more bandwidth | A longer cable has less usable bandwidth |
+| 4 | Fibre figure: the outer circle is labelled cladding, the inner one jacket | Core, then cladding, then jacket outside |
+| 5 | Multimode expected for 1400 m at 1 Gb/s | Right by the PDF's table; 1000BASE-SX reaches only about 550 m, so single-mode in practice |
+| 13 | Unit of the session layer: "SDPU" | SPDU |
+| 14 | The MAC address takes the frame to the destination network | To the next node on the same link; the IP address is for other networks |
+| 19 | The payload of layer k comes from layer k − 1 | From layer k + 1 (the layer above), as page 13 says |
+| 20 | Byte stream: "packets considered as a single unit" | A byte stream has no message boundaries |
+| 20 | Q4, Q5: "layer K i" | The sign is missing: layer k ± i |
+| 20 | PYQ option (d): "end to end sharing" | End-to-end process communication (GATE CSE 2014 Set 3) |
+| 21 | "Twisted air cable" | Twisted pair cable |

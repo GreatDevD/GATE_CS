@@ -1,0 +1,213 @@
+{
+  "title": "Principles of Layering",
+  "topic": "10.01",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In the OSI model, which layer inserts checkpoints into a long file transfer, so that after a failure the transfer can continue from the last checkpoint?",
+      "options": [
+        "Transport layer",
+        "Presentation layer",
+        "Session layer",
+        "Data link layer"
+      ],
+      "answer": "C",
+      "solution": "This is the *synchronisation* function of the **session layer**.\n\n- Transport retransmits lost segments, but it does not define checkpoints in the dialog.\n- Presentation handles translation, encryption and compression.\n- Data link does frame synchronisation, which means finding the start and end of a frame.\n\n**Common mistake:** choosing data link because of the word \"synchronisation\"."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A message of 400 bytes passes down through four layers of a protocol stack. Each layer adds a header of 25 bytes. No layer splits the message. The percentage of the transmitted bytes that are header bytes is ______.",
+      "answer": {
+        "min": 20,
+        "max": 20
+      },
+      "solution": "Headers $= 4 \\times 25 = 100$ bytes. Transmitted $= 400 + 100 = 500$ bytes.\n\n$$\\frac{100}{500} = 20\\%$$\n\n**Common mistake:** dividing by the message size, which gives 25%."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An office replaces its wired Ethernet by Wi-Fi. The IP software and the applications on the computers run without any change. Which property of layering does this show best?",
+      "options": [
+        "Error control is always done end to end",
+        "A layer can change its protocol without affecting the layer above if its service stays the same",
+        "The number of headers falls when a lower layer is changed",
+        "Peer layers on two machines may use different protocols"
+      ],
+      "answer": "B",
+      "solution": "The link layer changed its protocol, but it still gives the same kind of service to IP: it carries a datagram to the next node. The layers above depend only on the service, so they do not change.\n\n- Error control being end to end has no part in this.\n- The peers at the link layer must still use the **same** protocol, so option D is wrong.\n- Headers are still added at each layer."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following functions can be performed by **both** the data link layer and the transport layer?",
+      "options": [
+        "Error control",
+        "Choosing the route of a packet through the network",
+        "Delivery to a process by port number",
+        "Flow control"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- **A is correct.** Data link: between two neighbours. Transport: end to end.\n- B is wrong. Routing is a network layer function.\n- C is wrong. Port numbers belong only to the transport layer.\n- **D is correct.** Data link controls the rate between neighbours, transport between the end processes.\n\n**Common mistake:** thinking that a function belongs to only one layer."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A message is sent from an application in the TCP/IP stack. Which is the correct order of the names of the data unit as it moves down from the transport layer?",
+      "options": [
+        "Segment, datagram, frame, bits",
+        "Datagram, segment, frame, bits",
+        "Segment, frame, datagram, bits",
+        "Frame, datagram, segment, bits"
+      ],
+      "answer": "A",
+      "solution": "Transport makes a **segment**, network a **datagram**, data link a **frame**, and the physical layer sends **bits**.\n\nThe other orders mix up the units of the transport, network and data link layers.\n\n**Common mistake:** swapping segment and datagram."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Hosts S and D are connected as shown. SW1 and SW2 are link layer switches. R1, R2 and R3 are routers.\n\n<svg viewBox=\"0 0 340 56\" width=\"340\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\"><rect x=\"4.0\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"52.5\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"101.0\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"149.5\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"198.0\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"246.5\" y=\"12\" width=\"40\" height=\"28\"/><rect x=\"295.0\" y=\"12\" width=\"40\" height=\"28\"/><path d=\"M44.0 26H52.5M92.5 26H101.0M141.0 26H149.5M189.5 26H198.0M238.0 26H246.5M286.5 26H295.0\"/></g><g font-size=\"12\" text-anchor=\"middle\" font-family=\"sans-serif\"><text x=\"24.0\" y=\"30\">S</text><text x=\"72.5\" y=\"30\">SW1</text><text x=\"121.0\" y=\"30\">R1</text><text x=\"169.5\" y=\"30\">R2</text><text x=\"218.0\" y=\"30\">SW2</text><text x=\"266.5\" y=\"30\">R3</text><text x=\"315.0\" y=\"30\">D</text></g></svg>\n\nOne packet travels from S to D. Let $x$ be the number of times the packet visits the network layer (counting both hosts). Let $y$ be the number of times a new frame is made, that is, a new data link header is added. The value of $x + y$ is ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "**Network layer:** S, R1, R2, R3 and D, so $x = 5$. Switches have no network layer role.\n\n**New frames:** S, R1, R2 and R3 each make a new frame, so $y = 4$. A switch forwards the frame that it receives.\n\n$$x + y = 5 + 4 = 9$$\n\n**Common mistake:** counting the two switches, or counting a new frame at D."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An application sends a message of 9000 bytes. The transport layer puts at most 1460 bytes of data in one segment. Every segment gets a 20 byte transport header, a 20 byte network header, an 18 byte data link header and a 4 byte trailer. No other layer splits the data. The percentage of all transmitted bytes that belong to the message is ______. (Round off to one decimal place.)",
+      "answer": {
+        "min": 95.3,
+        "max": 95.5
+      },
+      "solution": "Segments $= \\lceil 9000/1460 \\rceil = 7$ (six full ones carry 8760 bytes, the last one 240 bytes).\n\nOverhead per segment $= 20+20+18+4 = 62$ bytes.\n\nTotal $= 9000 + 7 \\times 62 = 9434$ bytes.\n\n$$\\frac{9000}{9434} \\times 100 = 95.4\\%$$\n\n**Common mistake:** adding the headers once, or padding the last segment to 1460 bytes."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about services and protocols is/are TRUE?",
+      "options": [
+        "Layer $k$ provides its service to layer $k$ of the other machine",
+        "A protocol defines the format and the order of the messages between peer entities",
+        "The protocol of layer $k$ can be replaced without changing layer $k+1$, if the service stays the same",
+        "If the service of layer $k$ changes, layer $k-1$ must be changed"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is false. A service is given to the layer **above** in the **same** machine.\n- **B is true.** A protocol is a set of rules between peers.\n- **C is true.** The layer above sees only the service.\n- D is false. Layer $k-1$ does not use the services of layer $k$. The layer that may need a change is $k+1$.\n\n**Common mistake:** mixing up the vertical relation (service) and the horizontal relation (protocol)."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Match each function with the OSI layer that performs it.\n\n| | Function | | Layer |\n|---|---|---|---|\n| P | Converting between data formats of two machines | 1 | Physical |\n| Q | Deciding whose turn it is to send in a dialog | 2 | Data link |\n| R | Deciding which station may use a shared channel | 3 | Session |\n| S | Representing bits as signals on the medium | 4 | Presentation |",
+      "options": [
+        "P-3, Q-4, R-2, S-1",
+        "P-4, Q-2, R-3, S-1",
+        "P-3, Q-2, R-1, S-4",
+        "P-4, Q-3, R-2, S-1"
+      ],
+      "answer": "D",
+      "solution": "- P: translation, **presentation** (4)\n- Q: dialog control, **session** (3)\n- R: medium access control, **data link** (2)\n- S: signalling, **physical** (1)\n\nOnly option D has all four. **Common mistake:** Q and R both decide \"whose turn\". Q is about two communicating applications, R is about stations on a shared link."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A router receives an IPv4 packet inside an Ethernet frame and forwards it over another Ethernet link. It does no fragmentation and no address translation. Which of the following statements is/are TRUE?",
+      "options": [
+        "The source and destination MAC addresses of the outgoing frame differ from those of the incoming frame",
+        "At least one field of the IP header is changed",
+        "The router must read the destination port number to select the outgoing link",
+        "The destination IP address is replaced by the IP address of the next router"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **A is true.** The frame is valid on one link only. The router removes it and makes a new one, with new source and destination MAC addresses.\n- **B is true.** The TTL is reduced at each router, so the network header does change, although the IP addresses do not.\n- C is false. Forwarding uses the destination IP address. Ports are used at the destination host.\n- D is false. The destination IP address stays that of the final host. Only the destination **MAC** address is that of the next node.\n\n**Common mistake:** thinking that the router leaves the whole network header untouched."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A protocol stack has five layers, and each layer adds a header of 16 bytes to every message. The minimum message size, in bytes, for which at least 75% of the transmitted bytes are message bytes is ______.",
+      "answer": {
+        "min": 240,
+        "max": 240
+      },
+      "solution": "Total header $= 5 \\times 16 = 80$ bytes.\n\n$$\\frac{M}{M+80} \\ge 0.75 \\;\\Rightarrow\\; 0.25M \\ge 60 \\;\\Rightarrow\\; M \\ge 240$$\n\nCheck: $240/320 = 0.75$.\n\n**Common mistake:** using 16 bytes instead of 80."
+    },
+    {
+      "no": 12,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A frame has a 14 byte data link header, a 20 byte network header and a 20 byte transport header, followed by the application message and a 4 byte data link trailer. The bytes of the frame are numbered from 0 in the order of transmission. Which statement is correct?",
+      "options": [
+        "Byte 14 is in the transport header and the message starts at byte 54",
+        "Byte 14 is in the transport header and the message starts at byte 58",
+        "Byte 14 is in the network header and the message starts at byte 54",
+        "Byte 14 is in the network header and the message starts at byte 58"
+      ],
+      "answer": "C",
+      "solution": "The outermost header is sent first.\n\n| Part | Bytes |\n|---|---|\n| Data link header | 0–13 |\n| Network header | 14–33 |\n| Transport header | 34–53 |\n| Message | from 54 |\n\nByte 14 is the first byte of the **network** header, and the message starts at byte 54.\n\n- Options A and B put the transport header directly after the data link header.\n- Option D adds the trailer (4 bytes) before the message, but the trailer comes at the end."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Host A sends a 12000 byte message to host B through two store-and-forward routers. All three links run at 10 Mbps. The transport layer splits the message into segments with 1200 bytes of data. Each segment gets 40 bytes of transport and network headers in total, and each frame has 20 bytes of data link header and trailer in total. Ignore propagation, queuing and processing delays. The time from the start of the transmission until B has received the whole message is ______ ms. (1 Mbps = $10^6$ bits per second. Round off to one decimal place.)",
+      "answer": {
+        "min": 12.05,
+        "max": 12.15
+      },
+      "solution": "Number of segments $= 12000/1200 = 10$.\n\nFrame size $= 1200 + 40 + 20 = 1260$ bytes $= 10080$ bits. The router replaces the data link header, so the size is the same on every link.\n\nTime to send one frame $= 10080 / 10^7 = 1.008$ ms.\n\nWith 3 links, the first frame needs $3 \\times 1.008$ ms, and each of the other 9 frames arrives 1.008 ms later:\n\n$$(3 + 9) \\times 1.008 = 12.096 \\approx 12.1 \\text{ ms}$$\n\n**Common mistake:** adding a data link header at each hop without removing the old one, or taking $10 \\times 3$ transmissions one after the other."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "In a protocol stack, layer 3 receives a 4000 byte message from the layer above. It splits the message into pieces of at most 980 bytes and adds a 20 byte header to each piece. Layer 2 splits every unit that it receives from layer 3 into pieces of at most 300 bytes and adds a 10 byte header to each piece. Layer 2 never puts parts of two different layer 3 units into one piece. The total number of bytes sent by layer 2 is ______.",
+      "answer": {
+        "min": 4270,
+        "max": 4270
+      },
+      "solution": "**Layer 3:** $\\lceil 4000/980 \\rceil = 5$ pieces: four of 980 bytes and one of 80 bytes. With headers: four units of 1000 bytes and one of 100 bytes, in total 4100 bytes.\n\n**Layer 2:** a 1000 byte unit needs $\\lceil 1000/300 \\rceil = 4$ pieces, and the 100 byte unit needs 1.\n\nPieces $= 4 \\times 4 + 1 = 17$.\n\n$$\\text{Total} = 4100 + 17 \\times 10 = 4270 \\text{ bytes}$$\n\n**Common mistake:** splitting the total, $\\lceil 4100/300 \\rceil = 14$ pieces, which joins parts of different units. Layer 2 also treats the layer 3 header as ordinary data."
+    },
+    {
+      "no": 15,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Consider the five-layer Internet model. Which of the following statements is/are TRUE?",
+      "options": [
+        "Error control in the transport layer is useful even if every link on the path delivers its frames without error",
+        "Two hosts can communicate even if one is on Ethernet and the other on Wi-Fi",
+        "Every router on the path must run the application protocol of the two hosts",
+        "If the header format of layer $k$ is changed, layer $k$ must be changed in both communicating peers"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A is true.** A packet can still be dropped in a full router queue or damaged in the memory of a router. Only an end-to-end check finds this.\n- **B is true.** The router ends one link protocol and starts another. Only the network layer and the layers above must match at the two ends.\n- C is false. Transport and application layers of the end hosts are enough. A router does not need them to **forward** packets.\n- **D is true.** Both peers must understand the same format.\n\n**Common mistake:** assuming that error-free links make the transport layer's error control useless."
+    }
+  ]
+}
