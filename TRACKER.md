@@ -121,6 +121,22 @@ All five syllabus topics have a chapter. These parts have none and go under "Ext
 | 199 | Summary: 8 and 11 bits labelled M, 23 and 52 bits labelled E | E has 8 or 11 bits, M has 23 or 52 bits |
 
 
+### PYQs page (02.06)
+
+149 questions from the 25 GATE CSE papers of 2007 to 2026 in the owner's Drive (3_GATE_2027 → Papers → CS; 2013: Code A only). **Solutions: not written yet.**
+
+| 02.01 | 02.02 | 02.03 | 02.04 | 02.05 | Outside the syllabus |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 28 | 17 | 29 | 23 | 41 | 11 |
+
+- **Outside the syllabus, kept with a label:** C code on bits, digits or unsigned numbers (2011 Q48 and Q49, 2014 Set 2 Q10 and Q11, 2017 Set 1 Q53 and Q55, 2019 Q26, 2020 Q48), probability (2015 Set 3 Q61, 2019 Q22), tautology (2014 Set 2 Q53).
+- **General Aptitude questions on number bases, counted in 02.05:** 2010 Q61, 2014 Set 3 Q10.
+- **Left for Discrete Mathematics (propositional logic):** 2008 Q31, 2009 Q24, 2014 Set 1 Q53, 2015 Set 1 Q19, 2016 Set 2 Q1, 2017 Set 1 Q1 and Q29, 2021 Set 1 Q7, 2021 Set 2 Q15.
+- **Left for COA (already on its page):** RAM chips, DRAM refresh, cache multiplexer width, byte order, data path (2009 Q7, 2010 Q7, 2014 Set 2 Q44, 2018 Q23, 2021 Set 2 Q44, 2025 Set 1 Q27).
+- **Left for Computer Networks:** Hamming code and Hamming distance (2017 Set 2 Q34, 2021 Set 1 Q29).
+- **Left for C Programming:** 2018 Q32 (repeated halving of a 64-bit number).
+- Digital Logic questions of 2025 and 2026 are on the page, so they are no longer unseen for mocks.
+
 ## 03 Computer Organization and Architecture: Unacademy COA (247 pages)
 
 **Progress: 7 of 7 syllabus topics done.** Remaining work: solutions for the PYQs page (03.08), and full question text with solutions in 03.01, 03.02, 03.03, 03.04 and 03.07, which have only answer tables.

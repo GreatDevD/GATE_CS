@@ -45,6 +45,7 @@ Test slug: `digital-logic` · Short name: `DL`
 | 02.03 | Combinational Circuits | Design of combinational circuits |
 | 02.04 | Sequential Circuits | Design of sequential circuits |
 | 02.05 | Number Representation and Arithmetic | Number representation and arithmetic (fixed and floating point) |
+| 02.06 | PYQs | Previous year questions of this subject, with year |
 
 ## 03 Computer Organization and Architecture
 
