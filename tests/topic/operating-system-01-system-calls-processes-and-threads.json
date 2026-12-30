@@ -1,0 +1,219 @@
+{
+  "title": "System Calls, Processes and Threads",
+  "topic": "08.01",
+  "durationMinutes": 42,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A CPU has a user mode and a kernel mode. Which one of the following instructions need **not** be privileged?",
+      "options": [
+        "Load a value into the timer",
+        "Disable interrupts",
+        "Execute a trap (software interrupt)",
+        "Change the page table base register"
+      ],
+      "answer": "C",
+      "solution": "The trap instruction is how a user program asks for a system call, so it must be allowed in user mode. The hardware then switches to kernel mode.\n\n- Timer: a process could stop the timer and keep the CPU for ever, so it is privileged.\n- Disabling interrupts would have the same effect.\n- Changing the page table base register would give access to the memory of other processes.\n\n**Common mistake:** thinking that the trap must be privileged because it leads to kernel mode."
+    },
+    {
+      "no": 2,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "A system has 2 CPUs and 7 processes, none of them new, terminated or suspended. An idle CPU always takes a ready process at once, and switching time is ignored. Which of the following statements is/are TRUE?",
+      "options": [
+        "At most 2 processes are in the running state",
+        "All 7 processes can be in the waiting state at the same time",
+        "All 7 processes can be in the ready state at the same time",
+        "A waiting process must pass through the ready state before it runs again"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A** is true: each CPU runs one process.\n- **B** is true: all 7 may wait for I/O while both CPUs are idle.\n- **C** is false: if processes are ready, the 2 CPUs take two of them, so at most $7 - 2 = 5$ are ready.\n- **D** is true: when its event occurs, a waiting process becomes ready. Only a ready process is dispatched.\n\n**Common mistake:** using the limit $n - c$ for the waiting state too."
+    },
+    {
+      "no": 3,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Two threads belong to the same process. Which of the following is/are shared by them?",
+      "options": [
+        "Memory obtained with `malloc()`",
+        "Global variables",
+        "The stack pointer",
+        "The table of open files"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "Threads of a process share the address space (code, global data, heap) and OS resources such as open files.\n\nEach thread has its own program counter, registers and stack. The stack pointer is a register, so **C** is not shared.\n\n**Common mistake:** taking the heap as private because the stack is."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A program executes four `fork()` statements one after another, with no condition around them. Assume that every `fork()` succeeds. The number of **child** processes created is ______.",
+      "answer": {
+        "min": 15,
+        "max": 15
+      },
+      "solution": "Every process executes every remaining `fork()`, so the number of processes doubles each time: $2^4 = 16$.\n\nOne of them is the original process, so the children are $16 - 1 = 15$.\n\n**Common mistake:** answering 16, the total number of processes."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "On a machine, a system call can receive at most 6 values in registers. A new system call needs 12 parameters. Which one of the following is a correct way to pass them?",
+      "options": [
+        "Make the call twice with 6 parameters each time",
+        "Store them in a memory block and pass the address of the block in a register",
+        "Write them into the process control block before the call",
+        "Store them in the program status word"
+      ],
+      "answer": "B",
+      "solution": "The parameters are put in a block (table) in memory, and only the **address** of the block goes in a register. The kernel reads the block from there.\n\n- A: the kernel cannot run the call correctly with half of its parameters.\n- C: the PCB is a kernel data structure; a user program cannot write to it.\n- D: the program status word holds the mode bit and flags, and a user program cannot change it freely.\n\n**Common mistake:** forgetting that the stack is the other correct way."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the following program. Assume that every `fork()` succeeds.\n\n```c\nint main() {\n    int i;\n    for (i = 0; i < 4; i++) {\n        if (i % 2 == 0)\n            fork();\n        printf(\"x\\n\");\n    }\n    return 0;\n}\n```\n\nThe number of times `x` is printed is ______.",
+      "answer": {
+        "min": 12,
+        "max": 12
+      },
+      "solution": "`fork()` runs only for $i = 0$ and $i = 2$.\n\n| $i$ | Processes | Prints |\n|:-:|:-:|:-:|\n| 0 | 2 | 2 |\n| 1 | 2 | 2 |\n| 2 | 4 | 4 |\n| 3 | 4 | 4 |\n\nTotal: $2 + 2 + 4 + 4 = 12$.\n\n**Common mistake:** doubling at every $i$, which gives 30."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the following program. Assume that every `fork()` succeeds.\n\n```c\nint main() {\n    fork();\n    if (fork() && fork())\n        fork();\n    printf(\"hi\\n\");\n    return 0;\n}\n```\n\nThe number of times `hi` is printed is ______.",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "Take one process that reaches the `if`:\n\n- Its first `fork()` gives child A. A gets 0, so the condition is false for A.\n- The process gets a positive value and runs the second `fork()`, which gives child B. B gets 0, so the condition is false for B.\n- For the process itself both values are positive, so it runs the last `fork()`, which gives child C.\n\nSo one process becomes 4 (itself, A, B, C). The `fork()` before the `if` makes 2 processes reach it: $2 \\times 4 = 8$.\n\n**Common mistake:** answering $2^4 = 16$. Not every process runs every `fork()`."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A process opens a file, sets the global variable `g = 5` and then calls `fork()` successfully. Which of the following statements is/are TRUE?",
+      "options": [
+        "If the child sets `g = 9`, the parent then reads 9 from `g`",
+        "`&g` has the same value in parent and child",
+        "If the child successfully calls `execvp()`, its process ID does not change",
+        "If the child reads 10 bytes from the file, the file offset seen by the parent also moves by 10"
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "solution": "- **A** is false: the child writes to its own copy. With copy-on-write the page is copied at the first write.\n- **B** is true: `&g` is a virtual address and the child has a copy of the address space.\n- **C** is true: `exec` replaces the program, not the process.\n- **D** is true: both descriptors refer to the same open-file entry, which holds the offset.\n\n**Common mistake:** taking equal addresses in B as a sign of shared memory."
+    },
+    {
+      "no": 9,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Consider the following program. Assume that `fork()` and `execlp()` succeed, that `echo B` prints `B`, and that output is not buffered.\n\n```c\nint main() {\n    printf(\"A\\n\");\n    if (fork() == 0) {\n        execlp(\"echo\", \"echo\", \"B\", NULL);\n        printf(\"C\\n\");\n    } else {\n        wait(NULL);\n        printf(\"D\\n\");\n    }\n    return 0;\n}\n```\n\nWhat is the output?",
+      "options": [
+        "A B C D",
+        "A B D",
+        "A B D C",
+        "A D B"
+      ],
+      "answer": "B",
+      "solution": "- The parent prints `A` before `fork()`.\n- The child is replaced by `echo` and prints `B`. A successful `exec` never returns, so `C` is not printed.\n- The parent waits for the child to end and then prints `D`.\n\nSo the output is always A B D.\n\n- A and C are wrong because `C` is printed only if `execlp()` fails.\n- D is wrong because `wait()` makes `D` come after `B`."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about threads is/are TRUE?",
+      "options": [
+        "Switching between two user level threads of one process, done by the thread library, needs no change to kernel mode",
+        "In the many-to-one model, two threads of a process can run in parallel on two CPUs",
+        "In the one-to-one model, a blocking system call by one thread does not block the other threads of the process",
+        "In the many-to-one model, the kernel schedules each user thread separately"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A** is true: the thread library switches in user space, without a trap.\n- **B** is false: all user threads share one kernel thread, and that runs on one CPU at a time.\n- **C** is true: every thread has its own kernel thread, so only the calling one is blocked.\n- **D** is false: the kernel does not know the user threads. The library schedules them.\n\n**Common mistake:** expecting parallel execution from many-to-one because the machine has many cores."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A device interrupts the CPU while a user process is running. Consider these steps:\n\nP. Save the program counter and the status word\n\nQ. Complete the current instruction\n\nR. Load the program counter with the address of the service routine\n\nS. Restore the saved program counter and status word\n\nWhich one of the following is the correct order?",
+      "options": [
+        "P, Q, R, S",
+        "Q, R, P, S",
+        "Q, P, R, S",
+        "Q, P, S, R"
+      ],
+      "answer": "C",
+      "solution": "The CPU checks for interrupts at the end of an instruction (Q). It saves the return address and status (P), jumps to the service routine (R), and restores the state after the routine (S).\n\n- A saves the state in the middle of an instruction.\n- B loads the new PC before the old one is saved, so the return address is lost.\n- D restores the state before the routine has run."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A process makes 20,000 system calls in every second. Entering the kernel takes 1 µs and returning takes 1 µs for each call. 10% of the calls block, and each blocked call causes two process switches (one away from the process and one back to it) of 10 µs each, in addition to entering and returning. The percentage of time spent on this overhead is ______.",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "Mode switches: $20000 \\times 2 = 40000$ µs.\n\nProcess switches: $2000 \\times 2 \\times 10 = 40000$ µs.\n\nTotal: 80000 µs in $10^6$ µs, that is 8%.\n\n**Common mistake:** charging a process switch to every system call. A call that does not block needs only the mode switches."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the following program. Assume that every `fork()` succeeds.\n\n```c\nint main() {\n    int i, c = 0;\n    for (i = 0; i < 4; i++)\n        if (fork() == 0)\n            c++;\n    printf(\"%d\\n\", c);\n    return 0;\n}\n```\n\nThe **sum** of all the numbers printed by all the processes is ______.",
+      "answer": {
+        "min": 32,
+        "max": 32
+      },
+      "solution": "Every process runs every remaining `fork()`, so there are $2^4 = 16$ processes.\n\nAt each step the child has $c + 1$ and the parent keeps $c$. So the number of processes with final value $k$ is $\\binom{4}{k}$:\n\n| $c$ | 0 | 1 | 2 | 3 | 4 |\n|---|:-:|:-:|:-:|:-:|:-:|\n| Processes | 1 | 4 | 6 | 4 | 1 |\n\nSum: $0 + 4 + 12 + 12 + 4 = 32$.\n\n**Common mistake:** treating `c` as shared. Each process has its own copy."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A process has 4 threads, all ready at time 0. Each thread needs 3 ms of CPU, then 4 ms of I/O, then 2 ms of CPU. The I/O operations of different threads can run in parallel. There is one CPU, scheduling is FCFS without preemption, switching time is 0 and no other process runs.\n\nLet $X$ be the time at which all threads finish in the many-to-one model, and $Y$ the same time in the one-to-one model. The value of $X - Y$ in ms is ______.",
+      "answer": {
+        "min": 16,
+        "max": 16
+      },
+      "solution": "**Many to one:** every I/O blocks the whole process, so nothing overlaps: $X = 4 \\times (3 + 4 + 2) = 36$.\n\n**One to one:** only the calling thread waits.\n\n| Thread | CPU | I/O | CPU |\n|:-:|:-:|:-:|:-:|\n| T1 | 0–3 | 3–7 | 12–14 |\n| T2 | 3–6 | 6–10 | 14–16 |\n| T3 | 6–9 | 9–13 | 16–18 |\n| T4 | 9–12 | 12–16 | 18–20 |\n\n$Y = 20$, so $X - Y = 16$.\n\n**Common mistake:** letting T1 run again at 7 ms. T3 is running and T4 is ahead of T1 in the queue."
+    },
+    {
+      "no": 15,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Consider the following program. Assume that every `fork()` succeeds. Output is not buffered.\n\n```c\nint main() {\n    if (fork() == 0) {\n        printf(\"1\\n\");\n        if (fork() == 0)\n            printf(\"2\\n\");\n        else {\n            wait(NULL);\n            printf(\"3\\n\");\n        }\n    } else {\n        printf(\"4\\n\");\n        wait(NULL);\n        printf(\"5\\n\");\n    }\n    return 0;\n}\n```\n\nWhich of the following outputs is/are possible?",
+      "options": [
+        "1 4 2 3 5",
+        "1 2 4 5 3",
+        "4 1 2 3 5",
+        "1 2 3 4 5"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "Fixed order:\n\n- The child prints 1, then the grandchild prints 2, then (after `wait`) the child prints 3.\n- The parent prints 4 and waits for the child to **end**, so 5 comes after both 4 and 3.\n\nSo 1, 2, 3 are in this order, 5 is last, and 4 can be anywhere before 5. Possible: 4 1 2 3 5, 1 4 2 3 5, 1 2 4 3 5 and 1 2 3 4 5.\n\n**B** has 5 before 3, which `wait()` does not allow.\n\n**Common mistake:** assuming that the child always runs first, or always the parent."
+    }
+  ]
+}

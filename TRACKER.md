@@ -297,6 +297,51 @@ Corrections to the PDF:
 | 242 | GATE 2005: "one byte word" | One 4 byte word |
 | 243–244 | Q13: one machine cycle moves 64 words, 1.024 ms | One word per cycle gives 65.536 ms; both are shown |
 
+## 08 Operating System: Unacademy Operating Systems (258 pages)
+
+**Progress: 1 of 9 syllabus topics done.** Up to page 79 the printed page number equals the PDF page number; from page 80 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+
+| PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
+|:-:|---|---|:-:|:-:|:-:|:-:|---|
+| 1 | System Calls, Processes and Threads | 1–35, 66–75 | 08.01 | yes | yes | yes | done |
+| 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | no | no | no | next |
+| 3 | Inter-Process Communication | 76–80 | 08.02 | no | no | no | todo |
+| 4 | Concurrency and Synchronization | 81–121 | 08.03 | no | no | no | todo |
+| 5 | Deadlock | 122–151 | 08.04 | no | no | no | todo |
+| 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | todo |
+| 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | todo |
+| 8 | File Systems | 229–249, formulas and summary 257–258 | 08.09 | no | no | no | todo |
+| 9 | IO Scheduling (disk structure and disk scheduling) | 249–256, summary 258 | 08.06 | no | no | no | todo |
+
+Every syllabus topic has pages in this PDF. Missing points inside a topic are listed when that topic is made.
+
+### 08.01 record
+
+- Every page viewed as an image (1–35, 66–75). Points in the checklist: 280. Covered: 280. Page 25 is only the chapter summary; its points are on pages 1–24. The second reading added the term "supervisory call" (p. 21).
+- All 16 questions of these pages are written in full with solutions, including 6 open "Rack Your Brain" questions and GATE CS 2005 (p. 35), for which the PDF prints no answer.
+- Left for 08.05: section 2.2 from page 35, the end of the multilevel feedback queue question on page 66, and schedulers, dispatcher, goals and algorithms in the summary on pages 74–75.
+- Background section: Von Neumann and Harvard (pp. 2–4, also in 03.01), history (pp. 4–5), batch, real-time, distributed and multiprocessor OS (pp. 8–13), booting (pp. 14–15, 26).
+- Extra points added: exec in detail, zombie and orphan, fork with && and \|\|, buffered output, shared file offset, mode switch against context switch, trap/exception/interrupt, list of privileged instructions, number of processes per state.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 5 | No OS until 1970; Unix and multiprogramming start in 1980–1990 | Batch monitors in the 1950s, multiprogramming in the 1960s, Unix in the early 1970s |
+| 8 | "Logical address (disk address)" | A logical address is the one the CPU generates, not a disk address |
+| 8 | Needing I/O is listed as a case of preemption | The process gives up the CPU by itself; that is blocking |
+| 8 | Windows 3.0 is the first version of Windows | Windows 1.0 (1985) was the first |
+| 15 | The JUMP instruction comes "from a CPU register" | The PC is set to a fixed address in ROM, where the JUMP is |
+| 21 | The ISR changes the mode bit, and a second supervisory call changes it back | The hardware sets it to 0 at the trap; a privileged return instruction sets it to 1 |
+| 22 | The CPU first completes the execution of process P1, then runs "next process P1 + 1" | It completes the current **instruction**, and later continues with the next instruction of P1 |
+| 24 | Q5: "simultaneously" on one processor | Concurrently, by turns. The answer (b) is right |
+| 27, 74 | Process image: data and text at the top, heap at address 0 | Text at 0, then data, heap, free space, stack at the top (as in the PDF's own Fig. 2.7) |
+| 28 | Scheduling changes the state from ready to blocked | Only a running process can become blocked |
+| 32 | The system call that creates a process "is known as a child process"; fork returns the child's ID | The new **process** is the child; the ID goes to the parent only, the child gets 0 |
+| 34 | Only a write by the child triggers the copy | A write by either process does |
+| 34 | The number of prints equals the number of processes created | It equals the total number of processes: 8, of which 7 are created |
+| 67 | Multithreading "decreases the responsiveness" | It increases it |
+
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
 **Progress: 1 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
