@@ -360,7 +360,7 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 2 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 3 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
@@ -368,12 +368,12 @@ Corrections to the PDF:
 | 2 | OSI and TCP/IP models, layering, encapsulation, chapter summary | 12–21 | 10.01 | yes | yes | yes | done |
 | 3 | Chapter 2: bandwidth, throughput, latency; encoding, noise, Nyquist and Shannon (Background) | 22–29 | 10.02 | yes | yes | yes | done |
 | 4 | Switching: circuit, packet, datagram, virtual circuit, chapter summary | 29–35 | 10.02 | yes | yes | yes | done |
-| 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | | | | next |
-| 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code | 39–45 | 10.03 | | | | next |
+| 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | yes | yes | – | done |
+| 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code (Background) | 39–45 | 10.03 | yes | yes | yes | done |
 | 7 | Delays in a network | 46 | 10.02 | yes | yes | yes | done |
 | 8 | Flow control: stop and wait, Go Back N, selective repeat | 46–65 | 10.07 | | | | todo |
-| 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 66–75 | 10.04 | | | | todo |
-| 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | | | | todo |
+| 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 66–75 | 10.04 | | | | next |
+| 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | | | | next |
 | 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | todo |
 | 12 | Network address translation | 100–102 | 10.06 | | | | todo |
 | 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | | | | todo |
@@ -388,7 +388,7 @@ Corrections to the PDF:
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 5 to 23 (except row 7) come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 8 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -436,3 +436,23 @@ Corrections to the PDF:
 | 34 | A virtual circuit always has reserved resources | Reservation is optional, as page 32 says |
 | 35 | The transmission mode is a mechanical characteristic | Mechanical means cables and connectors; the mode is a separate property |
 | 46 | v is the "transmission speed" | Propagation speed of the signal |
+
+### 10.03 record
+
+- Pages 36–45 and the PYQ on page 46 viewed as images. Points in the checklist: 120. Covered: 120 (checked by script). All questions, exercises, the "Rack Your Brain" box and the 3 PYQs are written in full with solutions.
+- Framing and Hamming code are in "Background", because the 2027 syllabus names only error detection. The test has no questions on them. Hamming code was asked in GATE CSE 2021 Set 1.
+- Extra points added: two-dimensional parity, error polynomial, long bursts, number of missed patterns, weak points of the checksum, error probability, detecting and correcting together, PYQs of 2007, 2009, 2021 Set 1 and 2021 Set 2.
+- One CRC question of GATE CSE 2026 Set 2 is left out on purpose, because the 2025 and 2026 papers are kept for mocks.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 38 | The flag is (1111110) in binary | 01111110 = 0x7E |
+| 39 | "error connection"; correcting codes start with "In error detection" | Error correction |
+| 39 | Burst error: 2 or more bits change | True, but the length counts from the first to the last wrong bit |
+| 40 | d_min is the number of bits changed during the transmission | Smallest distance between any two valid codewords |
+| 41 | Rule 1 detects all bursts of length equal to the length of the polynomial | All bursts of length up to the degree r; a burst of length r + 1 equal to G is missed |
+| 42 | CRC detects double errors | Only if G(x) does not divide x^k + 1 for the distance k |
+| 43 | Q2: the CRC is 010 | 001, as in the division and the codeword 1101001 |
+| 45 | "t2 and t3" | t2 and t4 |

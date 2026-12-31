@@ -1,0 +1,206 @@
+{
+  "title": "Error Detection",
+  "topic": "10.03",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A sender uses CRC with the generator $x^5 + x^2 + 1$. How many zeros are appended to the data before the division?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "2"
+      ],
+      "answer": "B",
+      "solution": "The degree of the generator is 5, so **5** zeros are appended, and the CRC has 5 bits.\n\n**Common mistake:** choosing 6, the number of bits of the generator 100101, or 3, the number of its terms."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A code has to detect every error pattern of up to 4 wrong bits in a codeword. The smallest possible value of its minimum Hamming distance is ______.",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "To detect $t$ errors we need $d_{min} \\ge t + 1 = 5$.\n\nWith a distance of only 4, four wrong bits could turn one codeword into another one.\n\n**Common mistake:** using $2t + 1 = 9$, which is the condition for correcting 4 errors."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A codeword with one even parity bit is transmitted, and exactly two of its bits are changed on the way. What happens at the receiver?",
+      "options": [
+        "The error is always detected",
+        "The error is detected only if the parity bit is one of the two bits",
+        "The error is detected and corrected",
+        "The error is never detected"
+      ],
+      "answer": "D",
+      "solution": "Two changes leave the number of 1s even: it changes by $+2$, $0$ or $-2$. The parity check succeeds, and the wrong word is **accepted**.\n\nSimple parity finds only odd numbers of errors, and it never corrects.\n\n**Common mistake:** thinking that it depends on which two bits were changed."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about the IPv4 header checksum and the CRC of an Ethernet frame is/are TRUE?",
+      "options": [
+        "The IPv4 header checksum does not cover the data of the packet",
+        "The Ethernet CRC is placed in the header of the frame",
+        "The IPv4 header checksum is found by modulo-2 division",
+        "The Ethernet CRC has 32 bits"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- **A is true.** The IPv4 checksum protects the header, not the data.\n- B is false. The CRC is in the **trailer** of the frame.\n- C is false. The checksum uses one's complement addition. CRC uses modulo-2 division.\n- **D is true.** Ethernet uses CRC-32.\n\n**Common mistake:** thinking that the IPv4 checksum covers the whole packet."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The word 10110010 is sent, and the word 10011011 is received. What is the length of the burst error?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": "C",
+      "solution": "$10110010 \\oplus 10011011 = 00101001$\n\nThe first wrong bit is bit 3 and the last one is bit 8 (from the left). The length is $8 - 3 + 1 = 6$.\n\n**Common mistake:** answering 3, the number of wrong bits."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The data 1101011011 is sent with CRC, using the generator $x^4 + x + 1$. If the check bits are read as an unsigned binary number, its decimal value is ______.",
+      "answer": {
+        "min": 14,
+        "max": 14
+      },
+      "solution": "$G = 10011$. Append 4 zeros and divide $11010110110000$ by $10011$ with modulo-2 arithmetic.\n\n```text\n11010110110000\n10011\n-----\n 10011\n 10011\n -----\n      10110\n      10011\n      -----\n        10100\n        10011\n        -----\n          1110  <- remainder\n```\n\nThe remainder is **1110**, which is 14 in decimal.\n\n**Common mistake:** appending 5 zeros, or dividing without appending any zeros."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The data 10011101 is sent with CRC, using the generator $x^3 + x^2 + 1$. Which word is transmitted?",
+      "options": [
+        "10011101001",
+        "10011101011",
+        "10011101100",
+        "10011101110"
+      ],
+      "answer": "C",
+      "solution": "$G = 1101$. Append 3 zeros.\n\n```text\n10011101000\n1101\n----\n 1001\n 1101\n ----\n  1001\n  1101\n  ----\n   1000\n   1101\n   ----\n    1011\n    1101\n    ----\n     1100\n     1101\n     ----\n        100  <- remainder\n```\n\nThe remainder 100 replaces the zeros, so the word is **10011101100**.\n\n**Common mistake:** using 1011, which is the generator $x^3 + x + 1$."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A CRC scheme uses the generator $G(x) = x^4 + x^3 + x + 1$ for codewords of 20 bits. Which of the following statements is/are TRUE?",
+      "options": [
+        "Every error with an odd number of wrong bits is detected",
+        "Every burst error of length at most 4 is detected",
+        "Every burst error of length 5 is detected",
+        "Every error with exactly two wrong bits is detected"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **A is true.** $G(x)$ has 4 terms, an even number, so $x + 1$ is a factor.\n- **B is true.** The degree is 4 and the last term is 1.\n- C is false. The burst 11011 of length 5 is $G(x)$ itself and is missed.\n- D is false. $G(x)$ divides $x^6 + 1$, so two wrong bits at a distance of 6 are missed:\n\n$$(x^4+x^3+x+1)(x^2+x+1) = x^6+1$$\n\n**Common mistake:** assuming that every CRC detects all double errors."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A code consists of the four codewords 0000000, 1110100, 0111010 and 1001110. The largest number $t$ such that every pattern of up to $t$ wrong bits is **detected** is ______.",
+      "answer": {
+        "min": 3,
+        "max": 3
+      },
+      "solution": "Distances:\n\n| Pair | Distance |\n|---|---|\n| 0000000, 1110100 | 4 |\n| 0000000, 0111010 | 4 |\n| 0000000, 1001110 | 4 |\n| 1110100, 0111010 | 4 |\n| 1110100, 1001110 | 4 |\n| 0111010, 1001110 | 4 |\n\n$d_{min} = 4$, so up to $4 - 1 = 3$ errors are detected.\n\n**Common mistake:** giving $d_{min}$ itself, or the number of errors that can be corrected, which is 1."
+    },
+    {
+      "no": 10,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "The Internet checksum (16-bit one's complement) is computed for the three words 0x9A3C, 0x7B21 and 0x4F05. What is the checksum?",
+      "options": [
+        "0x6463",
+        "0x9B9D",
+        "0x9B9C",
+        "0x9B9B"
+      ],
+      "answer": "C",
+      "solution": "$\\text{0x9A3C} + \\text{0x7B21} = \\text{0x1155D}$, and with 0x4F05 the sum is 0x16462.\n\nWrap the carry around: 0x6462 + 1 = 0x6463.\n\nOne's complement: 0xFFFF − 0x6463 = **0x9B9C**.\n\n**Common mistake:** forgetting the carry (0x9B9D), or forgetting to invert (0x6463)."
+    },
+    {
+      "no": 11,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A receiver uses CRC with the generator $x^3 + x + 1$. Which of the following received words does it accept as free of errors?",
+      "options": [
+        "1010011",
+        "1110101",
+        "1100010",
+        "1011110"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "Divide each word by 1011. The word is accepted if the remainder is 000.\n\n| Word | Remainder | Accepted |\n|---|---|---|\n| 1010011 | 000 | yes |\n| 1110101 | 001 | no |\n| 1100010 | 000 | yes |\n| 1011110 | 110 | no |\n\n**Common mistake:** appending zeros at the receiver. The received word already contains the CRC."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Data is protected by two-dimensional **even** parity. The last column holds the row parity, and the last row holds the column parity. Exactly one bit of the received block is wrong:\n\n| | C1 | C2 | C3 | C4 | C5 | C6 |\n|---|---|---|---|---|---|---|\n| R1 | 1 | 0 | 1 | 1 | 0 | 1 |\n| R2 | 0 | 1 | 1 | 0 | 1 | 1 |\n| R3 | 1 | 1 | 0 | 1 | 1 | 1 |\n| R4 | 0 | 1 | 0 | 1 | 1 | 1 |\n| R5 | 0 | 1 | 0 | 0 | 1 | 0 |\n\nIf the wrong bit is in row $r$ and column $c$, the value of $10r + c$ is ______.",
+      "answer": {
+        "min": 34,
+        "max": 34
+      },
+      "solution": "Count the 1s in every row and column:\n\n- Rows: R1 = 4, R2 = 4, R3 = 5, R4 = 4, R5 = 2. Only **R3** is odd.\n- Columns: C1 = 2, C2 = 4, C3 = 2, C4 = 3, C5 = 4, C6 = 4. Only **C4** is odd.\n\nThe wrong bit is at row 3, column 4, so $10 \\times 3 + 4 = 34$.\n\n**Common mistake:** swapping row and column."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A codeword has 4 data bits and one even parity bit. Each bit is changed on the way with probability 0.1, independently of the others. The probability that the codeword arrives with an error that the parity check does **not** detect is ______. (Round off to three decimal places.)",
+      "answer": {
+        "min": 0.072,
+        "max": 0.075
+      },
+      "solution": "The error is missed if 2 or 4 of the 5 bits are wrong.\n\n$$P(2) = \\binom{5}{2}(0.1)^2(0.9)^3 = 0.0729$$\n\n$$P(4) = \\binom{5}{4}(0.1)^4(0.9) = 0.00045$$\n\nTotal $= 0.07335 \\approx 0.073$.\n\n**Common mistake:** leaving out the parity bit (4 bits in place of 5), or adding the case of no error."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A CRC scheme uses the generator $x^4 + x + 1$. The transmitted codewords have 10 bits, including the check bits. The number of different nonzero error patterns that the receiver does not detect is ______.",
+      "answer": {
+        "min": 63,
+        "max": 63
+      },
+      "solution": "An error pattern $E(x)$ is missed exactly when it is a multiple of $G(x)$.\n\nPatterns of 10 bits have a degree of at most 9, so $E(x) = G(x)\\,Q(x)$ with a quotient of degree at most 5. Such a quotient has 6 coefficients, so there are $2^6 = 64$ quotients.\n\nThe zero quotient means no error, so $64 - 1 = 63$ patterns are missed.\n\n**Common mistake:** forgetting to subtract the zero pattern, or using $2^4$."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A CRC scheme uses the generator $G(x) = x^4 + x^3 + x^2 + x + 1$. Exactly two bits of a codeword are wrong, and their positions differ by $k$. The smallest $k$ for which the receiver does **not** detect the error is ______.",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "The error pattern is $x^i(x^k + 1)$. Since $G(x)$ is not divisible by $x$, the error is missed if and only if $G(x)$ divides $x^k + 1$.\n\n- $k \\le 3$: the degree is too small.\n- $k = 4$: $x^4 + 1 = G(x) + (x^3+x^2+x)$, so the remainder is not 0.\n- $k = 5$: in modulo-2 arithmetic\n\n$$(x+1)(x^4+x^3+x^2+x+1) = x^5 + 1$$\n\nSo $k = 5$.\n\n**Common mistake:** assuming the best case $2^4 - 1 = 15$. That holds only for primitive generators such as $x^4 + x + 1$."
+    }
+  ]
+}
