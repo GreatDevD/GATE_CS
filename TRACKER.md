@@ -315,13 +315,13 @@ Corrections to the PDF:
 
 ## 08 Operating System: Unacademy Operating Systems (258 pages)
 
-**Progress: 1 of 9 syllabus topics done.** Up to page 79 the printed page number equals the PDF page number; from page 80 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+**Progress: 2 of 9 syllabus topics done.** Up to page 79 the printed page number equals the PDF page number; from page 80 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | System Calls, Processes and Threads | 1–35, 66–75 | 08.01 | yes | yes | yes | done |
-| 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | no | no | no | next |
-| 3 | Inter-Process Communication | 76–80 | 08.02 | no | no | no | todo |
+| 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | yes | yes | yes | done |
+| 3 | Inter-Process Communication | 76–80 | 08.02 | no | no | no | next |
 | 4 | Concurrency and Synchronization | 81–121 | 08.03 | no | no | no | todo |
 | 5 | Deadlock | 122–151 | 08.04 | no | no | no | todo |
 | 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | todo |
@@ -357,6 +357,30 @@ Corrections to the PDF:
 | 34 | Only a write by the child triggers the copy | A write by either process does |
 | 34 | The number of prints equals the number of processes created | It equals the total number of processes: 8, of which 7 are created |
 | 67 | Multithreading "decreases the responsiveness" | It increases it |
+
+### 08.05 record
+
+- Every page viewed as an image (35–66, 74–75). Points in the checklist: 165. Covered: 165. Page 60 holds only the rest of the solution of Q12 (p. 59). The second reading added "equal" time slices in round robin (p. 55).
+- All 17 questions of these pages are written in full with solutions: solved Q3 to Q15, GATE CS 1998, two of GATE CS 2006, and one open "Rack Your Brain" (p. 58). Every schedule was recomputed with a simulator.
+- Extra points added: why SJF is optimal, FCFS and SJF as priority algorithms, response time = waiting time without preemption, equal finishing time of all algorithms, efficiency when bursts are shorter than the quantum, quantum and turnaround time, counting switches, utilisation 1 − p^n, EDF.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 38 | After leaving the CPU a process always goes from waiting to ready | After a time slice or preemption it goes from running to ready |
+| 41 | Non-preemptive: the process must finish before another one runs | It also gives up the CPU when it waits for an event (as the PDF says above the table) |
+| 43 | The I/O part of the time line is marked as waiting time | I/O time is not waiting time (the PDF's own formula subtracts it) |
+| 46 | Q4: context switch overhead of "111 unit"; answer (c) | 1 unit; answer (d): 33.3% overhead, 0% idle, 66.67% efficiency |
+| 49 | Q5: average waiting time divided by 3 | Divided by 6; the result 4.33 is right |
+| 52 | Q8: the past bursts are sorted because of SRTF, answer 7.5 | Use them in the given order; the next prediction is 11 |
+| 55 | Flow chart: the "quantum expires" line has an arrow into the box "execute until TQ" | It goes from that box back to the ready state |
+| 57 | GATE CS "2066"; "Consider a process" | GATE CS 1998; "Consider n processes" |
+| 58 | HRRN minimises the average turnaround time | Not in general; SRTF does |
+| 59–60 | Q12: TAT of P1 is 0; P3 has burst 5 in its ratio | TAT is 4; the burst is 2. The answer (b) is right |
+| 61–62 | Q13: average waiting time 10.66 | 17.33: the wait before the first burst (P2: 8, P3: 12) was left out |
+| 62 | Non-preemptive priority chart: P2 runs from 4 to 10 | P5 runs from 4 to 10 |
+| 63 | GATE 2006: priority of P3 is "2 (highest)"; answer (d) | Priority 1; answer (b): 10, 15, 9 |
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
