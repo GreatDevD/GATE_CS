@@ -1,0 +1,200 @@
+{
+  "title": "Medium Access Control and Ethernet",
+  "topic": "10.04",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The transmission time of a frame is 2 ms. What are the vulnerable times of pure ALOHA and slotted ALOHA?",
+      "options": [
+        "4 ms and 2 ms",
+        "2 ms and 4 ms",
+        "2 ms and 1 ms",
+        "4 ms and 4 ms"
+      ],
+      "answer": "A",
+      "solution": "Pure ALOHA: $2T_t = 4$ ms, because a frame can collide with frames that start up to $T_t$ earlier or later.\n\nSlotted ALOHA: $T_t = 2$ ms, because only frames in the same slot collide.\n\n**Common mistake:** swapping the two."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A CSMA/CD network has a bandwidth of 10 Mbps. The maximum one-way propagation delay between two stations is 20 μs. The minimum frame size is ______ bytes. (1 Mbps = $10^6$ bits per second)",
+      "answer": {
+        "min": 50,
+        "max": 50
+      },
+      "solution": "$$L = 2\\,T_p\\,B = 2 \\times 20 \\times 10^{-6} \\times 10^7 = 400 \\text{ bits}$$\n\n$400/8 = 50$ bytes.\n\n**Common mistake:** using the one-way delay, which gives 25 bytes."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Which of the following is a multicast Ethernet address?",
+      "options": [
+        "3A:01:01:01:01:01",
+        "42:FF:FF:FF:FF:FF",
+        "5D:20:40:60:80:A0",
+        "A4:11:33:55:77:99"
+      ],
+      "answer": "C",
+      "solution": "The last bit of the first byte must be 1.\n\n- 3A = 0011 1010 → 0, unicast\n- 42 = 0100 0010 → 0, unicast\n- 5D = 0101 1101 → **1, multicast**\n- A4 = 1010 0100 → 0, unicast\n\nShort way: the second hex digit is odd.\n\n**Common mistake:** looking at the first bit or at the last byte of the address."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following devices divide a network into separate collision domains?",
+      "options": [
+        "Active hub",
+        "Layer-2 switch",
+        "Transparent bridge",
+        "Repeater"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A hub and a repeater work on layer 1. They send every signal to all ports, so everything stays **one** collision domain.\n- Each port of a **switch** or a **bridge** is its own collision domain, because these devices store a frame and forward it by its MAC address.\n\n**Common mistake:** thinking that a hub with separate cables also separates collisions."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A station sends 20 bytes of data in a standard Ethernet frame. How many bytes of padding are added?",
+      "options": [
+        "18",
+        "26",
+        "44",
+        "0"
+      ],
+      "answer": "B",
+      "solution": "The data field must have at least 46 bytes, so $46 - 20 = 26$ bytes of padding are added. The frame then has $18 + 46 = 64$ bytes.\n\n**Common mistake:** padding the data itself to 64 bytes, which gives 44."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A pure ALOHA channel has a bandwidth of 1 Mbps. Every frame has 500 bits. All stations together transmit 400 frames per second on average, as a Poisson process that includes retransmissions. The average number of frames transmitted successfully per second is ______. (1 Mbps = $10^6$ bits per second. Round off to the nearest integer.)",
+      "answer": {
+        "min": 268,
+        "max": 268
+      },
+      "solution": "$T_t = 500/10^6 = 0.5$ ms, so $G = 400 \\times 0.0005 = 0.2$.\n\n$$S = 0.2\\,e^{-0.4} = 0.1341 \\text{ frames per } T_t$$\n\nPer second: $0.1341/0.0005 = 268.1$, so **268**.\n\nCheck: $400 \\times e^{-0.4} = 268$.\n\n**Common mistake:** multiplying 400 by $S$, which gives 54."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Five stations share a slotted channel. In each slot, every station transmits with probability 0.2, independently of the others. The probability that a slot carries a successful transmission is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 0.4,
+        "max": 0.42
+      },
+      "solution": "Exactly one station must transmit:\n\n$$\\binom{5}{1}(0.2)(0.8)^4 = 5 \\times 0.2 \\times 0.4096 = 0.4096$$\n\nSo the answer is 0.41.\n\nHere $p = 1/n$, so this is the best possible value for 5 stations.\n\n**Common mistake:** leaving out the factor 5, which gives the success of one particular station (0.08)."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Two stations A and B collide for the second time in a row with the same frames. Both use binary exponential backoff, and no other station sends. What is the probability that A wins the next backoff race?",
+      "options": [
+        "0.25",
+        "0.375",
+        "0.5",
+        "0.625"
+      ],
+      "answer": "B",
+      "solution": "After the second collision both choose $K$ from $\\{0, 1, 2, 3\\}$, so there are 16 equally likely pairs.\n\n- $K_A = K_B$: 4 pairs, collision again.\n- The other 12 pairs are divided equally: A wins in **6**, B wins in 6.\n\n$$P = 6/16 = 0.375$$\n\n**Common mistake:** answering 0.5 and forgetting that equal numbers collide again."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about CSMA/CD in Ethernet is/are TRUE?",
+      "options": [
+        "The minimum frame size prevents collisions",
+        "For the same cable, the efficiency grows with the frame size",
+        "If only the bandwidth is doubled, the minimum frame size doubles",
+        "The number of earlier collisions of a station is kept after its frame has been sent successfully"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is false. The minimum frame size does not prevent collisions. It makes sure that the sender is still transmitting when the collision signal comes back.\n- **B is true.** $\\eta = 1/(1+6.44a)$ with $a = T_p/T_t$. A longer frame makes $a$ smaller.\n- **C is true.** $L_{min} = 2T_pB$ is proportional to the bandwidth.\n- D is false. After a **successful** transmission the station starts with a new frame, and its counter begins again.\n\n**Common mistake:** believing that the minimum frame size avoids collisions."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A CSMA/CD network runs at 100 Mbps with a minimum frame size of 512 bits. The path between the two farthest stations contains two repeaters, and each repeater adds a delay of 0.28 μs in each direction. The signal speed is $2 \\times 10^8$ m/s. The maximum total cable length between the two stations is ______ metres. (1 Mbps = $10^6$ bits per second)",
+      "answer": {
+        "min": 400,
+        "max": 400
+      },
+      "solution": "$T_t = 512/10^8 = 5.12$ μs. The round trip may take at most this time, so one way at most $2.56$ μs.\n\nThe repeaters use $2 \\times 0.28 = 0.56$ μs of it. For the cable remain $2.56 - 0.56 = 2.0$ μs.\n\n$$d = 2.0 \\times 10^{-6} \\times 2 \\times 10^8 = 400 \\text{ m}$$\n\n**Common mistake:** ignoring the repeaters (512 m), or counting their delay only once for the round trip."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A router has two LAN interfaces.\n\n- The first interface is connected to a layer-2 switch. Three hosts and one hub are also connected to this switch, and four more hosts are connected to the hub.\n- The second interface is connected to a hub with five hosts.\n\nAll links are half duplex. Let $x$ be the number of collision domains and $y$ the number of broadcast domains. The value of $x + y$ is ______.",
+      "answer": {
+        "min": 8,
+        "max": 8
+      },
+      "solution": "**Collision domains**\n\n- Switch: one for each used port: the router, three hosts and the hub with its four hosts → $1 + 3 + 1 = 5$\n- Second interface: the hub, its five hosts and the router port → $1$\n\nSo $x = 6$.\n\n**Broadcast domains:** one for each router interface, so $y = 2$.\n\n$$x + y = 8$$\n\n**Common mistake:** counting each host at a hub as its own collision domain, or thinking that the switch separates broadcast domains."
+    },
+    {
+      "no": 12,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A layer-2 switch with an empty address table has the hosts A, B, C, D and E on the ports 1 to 5. The following frames are sent one after the other:\n\n1. A → B\n2. C → A\n3. B → D\n4. D → A\n\nHow many of these frames arrive at the network card of host E?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "solution": "| Frame | Table before | Destination known? | Reaches E |\n|---|---|---|---|\n| A → B | empty | No, flooding | yes |\n| C → A | A | Yes | no |\n| B → D | A, C | No, flooding | yes |\n| D → A | A, B, C | Yes | no |\n\nSo **2** frames arrive at E.\n\n**Common mistake:** thinking that the switch learns B from the first frame. It learns only the **source** address."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two stations A and B are at the two ends of a CSMA/CD cable with a bandwidth of 10 Mbps. The one-way propagation delay is 25 μs. A starts to transmit at $t = 0$, and B starts to transmit at $t = 15$ μs. As soon as a station detects the collision, it stops its frame and sends a jamming signal of 48 bits. The total number of bits that A transmits, including the jamming signal, is ______. (1 Mbps = $10^6$ bits per second. Ignore the preamble.)",
+      "answer": {
+        "min": 448,
+        "max": 448
+      },
+      "solution": "B starts at $t = 15$ μs, before the signal of A arrives at $t = 25$ μs. So B finds the channel idle.\n\nThe signal of B reaches A at $t = 15 + 25 = 40$ μs. At this moment A detects the collision.\n\nUntil then A has sent $40 \\times 10^{-6} \\times 10^7 = 400$ bits. With the jamming signal: $400 + 48 = 448$ bits.\n\n**Common mistake:** using the worst case $2T_p = 50$ μs (548 bits). B did not start at the last moment."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "In a slotted ALOHA system with a very large number of stations, the number of transmission attempts per slot has a Poisson distribution. Measurements show that 10% of the slots are empty. The throughput, in successful frames per slot, is ______. (Round off to two decimal places.)",
+      "answer": {
+        "min": 0.22,
+        "max": 0.24
+      },
+      "solution": "A slot is empty with probability $e^{-G}$:\n\n$$e^{-G} = 0.1 \\;\\Rightarrow\\; G = \\ln 10 = 2.303$$\n\n$$S = G\\,e^{-G} = 2.303 \\times 0.1 = 0.230$$\n\nSince $G > 1$, the channel is overloaded: 67% of the slots have a collision.\n\n**Common mistake:** taking $1 - 0.1 = 0.9$ as the throughput. The slots that are not empty include the collisions."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two stations A and B have one frame each to send. Their first transmissions collide. They use binary exponential backoff, and no other station sends. If both choose the same backoff value, their frames collide again. If the values differ, one of them succeeds. The probability that exactly **three** backoff rounds are needed until the first frame is sent successfully is ______. (Round off to three decimal places.)",
+      "answer": {
+        "min": 0.108,
+        "max": 0.111
+      },
+      "solution": "The range doubles after each collision:\n\n| Round | Values | P(equal) |\n|---|---|---|\n| 1 | 0–1 | 1/2 |\n| 2 | 0–3 | 1/4 |\n| 3 | 0–7 | 1/8 |\n\nRounds 1 and 2 must fail and round 3 must succeed:\n\n$$\\frac12 \\times \\frac14 \\times \\frac78 = \\frac{7}{64} = 0.109$$\n\n**Common mistake:** using the same range in all rounds."
+    }
+  ]
+}

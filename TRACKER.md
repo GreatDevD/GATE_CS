@@ -398,7 +398,7 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 3 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 4 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
@@ -409,15 +409,15 @@ Corrections to the PDF:
 | 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | yes | yes | – | done |
 | 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code (Background) | 39–45 | 10.03 | yes | yes | yes | done |
 | 7 | Delays in a network | 46 | 10.02 | yes | yes | yes | done |
-| 8 | Flow control: stop and wait, Go Back N, selective repeat | 46–65 | 10.07 | | | | todo |
-| 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 66–75 | 10.04 | | | | next |
-| 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | | | | next |
+| 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | | | | todo |
+| 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 65–75 | 10.04 | yes | yes | yes | done |
+| 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | yes | yes | yes | done |
 | 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | todo |
 | 12 | Network address translation | 100–102 | 10.06 | | | | todo |
 | 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | | | | todo |
 | 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | | | | todo |
 | 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background; ICMP basics needed) | | | | todo |
-| 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | | | | todo |
+| 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | | | | next |
 | 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | todo |
 | 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | | | | todo |
 | 19 | UDP | 170–171 | 10.07 | | | | todo |
@@ -426,7 +426,7 @@ Corrections to the PDF:
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 8 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 8 and 11 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -494,3 +494,21 @@ Corrections to the PDF:
 | 42 | CRC detects double errors | Only if G(x) does not divide x^k + 1 for the distance k |
 | 43 | Q2: the CRC is 010 | 001, as in the division and the codeword 1101001 |
 | 45 | "t2 and t3" | t2 and t4 |
+
+### 10.04 record
+
+- Pages 65–84 viewed as images. Points in the checklist: 205. Covered: 205 (checked by script). All solved examples, exercises, "Rack Your Brain" boxes and the 5 PYQs are written in full with solutions.
+- Moved: the comparison table of the ARQ protocols (p. 65) and the flow control lines of the chapter summary (pp. 83–84) go to 10.07. The framing, parity, CRC and checksum lines of the summary are covered in 10.03.
+- Extra points added: derivation of the ALOHA formulas, stations with different probabilities, limits of the backoff, length or type field, full duplex Ethernet, CSMA/CA, counting collision and broadcast domains, learning steps of a bridge, PYQs of 2004, 2005, 2007, 2013, 2015 Set 1, 2015 Set 3, 2016 Set 2 (two) and 2018.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 67 | Q7: 250 × 0.152 = 38 frames succeed | 0.152 is per frame time of 1 ms, so 152 frames per second succeed. The GATE 2021 question on p. 73 uses the correct method |
+| 69 | A restriction on the frame size prevents the collision | It only makes sure that the sender detects the collision |
+| 71 | K is chosen from 0 to 2^n − 1 for every n | The range stops growing at n = 10 (1023), and the frame is given up after 16 collisions |
+| 78 | Address 5A:40:20:31:2O:2A | The letter O must be the digit 0 |
+| 79 | "ATM uses interactive methods" | The bank machine sends short interactive messages, which do not suit CSMA/CD |
+| 79 | "etwork layer" | Network layer |
+| 84 | Transmission delay "must be twice" the propagation delay | At least twice |
