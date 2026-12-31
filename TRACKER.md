@@ -360,17 +360,17 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 1 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 2 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
 | 1 | 1.1–1.2 Data communication, media, topologies, network types | 1–11 | 10.01 (Background) | yes | yes | – | done |
 | 2 | OSI and TCP/IP models, layering, encapsulation, chapter summary | 12–21 | 10.01 | yes | yes | yes | done |
-| 3 | Chapter 2: bandwidth, throughput, latency, encoding, noise, Nyquist and Shannon | 22–29 | 10.02 | | | | next |
-| 4 | Switching: circuit, packet, datagram, virtual circuit, chapter summary | 29–35 | 10.02 | | | | next |
-| 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | | | | todo |
-| 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code | 39–45 | 10.03 | | | | todo |
-| 7 | Delays in a network | 46 | 10.02 | | | | next |
+| 3 | Chapter 2: bandwidth, throughput, latency; encoding, noise, Nyquist and Shannon (Background) | 22–29 | 10.02 | yes | yes | yes | done |
+| 4 | Switching: circuit, packet, datagram, virtual circuit, chapter summary | 29–35 | 10.02 | yes | yes | yes | done |
+| 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | | | | next |
+| 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code | 39–45 | 10.03 | | | | next |
+| 7 | Delays in a network | 46 | 10.02 | yes | yes | yes | done |
 | 8 | Flow control: stop and wait, Go Back N, selective repeat | 46–65 | 10.07 | | | | todo |
 | 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 66–75 | 10.04 | | | | todo |
 | 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | | | | todo |
@@ -388,7 +388,7 @@ Corrections to the PDF:
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 3 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 5 to 23 (except row 7) come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -415,3 +415,24 @@ Corrections to the PDF:
 | 20 | Q4, Q5: "layer K i" | The sign is missing: layer k ± i |
 | 20 | PYQ option (d): "end to end sharing" | End-to-end process communication (GATE CSE 2014 Set 3) |
 | 21 | "Twisted air cable" | Twisted pair cable |
+
+### 10.02 record
+
+- Pages 22–35 and 46 viewed as images. Points in the checklist: 144. Covered: 144 (checked by script). All practice questions, exercises, "Rack Your Brain" boxes and the PYQ are written in full with solutions.
+- Moved from page 46: the bit stuffing PYQ to 10.03; the definition of flow control to 10.07.
+- Extra points added: message switching, links with different bandwidths, best packet size, circuit against packet time, bandwidth-delay product, FDM/TDM/statistical multiplexing, VCI table, PYQs of 2005, 2012, 2014 Set 2 and 2015 Set 3.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 22 | Figure 2.2: "Multiplier" | Multiplexer |
+| 24 | Latency: "when the first bit is sent out" | From the first bit leaving the source until the whole message has arrived |
+| 26 | Differential Manchester is used in IEEE 802.3 | 802.3 uses Manchester; differential Manchester is used in 802.5 (token ring) |
+| 26 | Figure 2.7 shows the packet switching chart, and the rule for 0 and 1 is missing | 0 = transition at the start of the bit, 1 = none; there is always one in the middle |
+| 31 | "fixed or variable sized networks", "controlled information" | Packets of fixed or variable size; control information |
+| 33 | Q1: 108 ms, because 2 ms is also used for the 1000 data bits | 3(25 + 2) + (25 + 1) = 107 ms |
+| 33 | Q2: end-to-end address in the data phase of a virtual circuit | Not needed; the local VCI is used (page 34 says the same) |
+| 34 | A virtual circuit always has reserved resources | Reservation is optional, as page 32 says |
+| 35 | The transmission mode is a mechanical characteristic | Mechanical means cables and connectors; the mode is a separate property |
+| 46 | v is the "transmission speed" | Propagation speed of the signal |

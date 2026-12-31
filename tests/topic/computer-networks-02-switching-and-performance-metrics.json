@@ -1,0 +1,206 @@
+{
+  "title": "Switching and Performance Metrics",
+  "topic": "10.02",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The size of the packets sent on a link is doubled. The link itself is not changed. Which delay of a packet on this link doubles?",
+      "options": [
+        "Propagation delay only",
+        "Transmission delay only",
+        "Both the propagation and the transmission delay",
+        "Processing delay only"
+      ],
+      "answer": "B",
+      "solution": "$t_t = L/B$, so the **transmission** delay doubles with $L$.\n\n- Propagation delay is $d/v$ and does not depend on the size.\n- Processing delay depends on the handling of the header.\n\n**Common mistake:** mixing up transmission and propagation delay."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A packet of 1250 bytes is sent on a 10 Mbps link of length 1000 km. The signal travels at $2 \\times 10^8$ m/s. The time from the start of the transmission until the last bit is received is ______ ms. (1 Mbps = $10^6$ bits per second)",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "$t_t = \\dfrac{1250 \\times 8}{10^7} = 1$ ms\n\n$t_p = \\dfrac{10^6}{2 \\times 10^8} = 5$ ms\n\nTotal $= 1 + 5 = 6$ ms.\n\n**Common mistake:** forgetting to change bytes into bits."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In the data transfer phase of a virtual circuit network, how does a switch find the outgoing link for a packet?",
+      "options": [
+        "From the full destination address in the packet",
+        "From the time slot in which the packet arrives",
+        "By choosing the least loaded link for each packet",
+        "From the virtual circuit identifier in the packet and the incoming port"
+      ],
+      "answer": "D",
+      "solution": "The switch looks up the **VCI** of the packet together with its incoming port. The table entry was made during setup.\n\n- A uses the method of a datagram network.\n- B would need no table, but a circuit in time slots is circuit switching.\n- C is wrong because the path is fixed at setup.\n\n**Common mistake:** thinking that every packet carries the full destination address."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following need a setup phase before the data transfer?",
+      "options": [
+        "Circuit switching",
+        "Datagram packet switching",
+        "Virtual circuit packet switching",
+        "Message switching"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **Circuit switching** reserves a path in the setup phase.\n- **Virtual circuit** networks fix the path and the table entries in the setup phase.\n- Datagram networks and message switching are connectionless: the data is just sent.\n\n**Common mistake:** leaving out virtual circuits because they are a kind of packet switching."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Packets of one message arrive at the destination in a different order from the order in which they were sent. No packet was lost or sent again. Which type of network is it?",
+      "options": [
+        "Datagram network",
+        "Virtual circuit network with reserved resources",
+        "Virtual circuit network without reserved resources",
+        "Circuit-switched network"
+      ],
+      "answer": "A",
+      "solution": "Only in a **datagram** network can packets of one message take different paths.\n\nIn circuit switching and in a virtual circuit all data follows one path, so the order is kept. This holds even if the virtual circuit does not reserve resources: the packets may be delayed, but they cannot overtake each other."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A message is sent as 20 packets of 1000 bytes each (header included) from host A to host B through three store-and-forward routers. All four links have a bandwidth of 8 Mbps and a propagation delay of 2 ms. Each router starts to send a packet 0.1 ms after it has received the complete packet, and it can receive the next packet in the meantime. The time from the first bit sent by A until B has received the last bit is ______ ms. (1 Mbps = $10^6$ bits per second. Round off to one decimal place.)",
+      "answer": {
+        "min": 31.25,
+        "max": 31.35
+      },
+      "solution": "$t_t = \\dfrac{8000}{8 \\times 10^6} = 1$ ms, $k = 4$, $n = 20$.\n\n$$T = (k+n-1)\\,t_t + k\\,t_p + (k-1)\\,t_{pr}$$\n\n$T = 23 \\times 1 + 4 \\times 2 + 3 \\times 0.1 = 31.3$ ms\n\n**Common mistake:** using $k = 3$ (the number of routers), or adding the processing time for every packet."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Host A sends 10 packets of 10000 bits each to host B through two store-and-forward routers. The three links have bandwidths of 10 Mbps, 2 Mbps and 5 Mbps, in this order. Each link has a propagation delay of 1 ms. Ignore processing time. The time until B has received all packets is ______ ms. (1 Mbps = $10^6$ bits per second)",
+      "answer": {
+        "min": 56,
+        "max": 56
+      },
+      "solution": "Transmission times: 1 ms, 5 ms and 2 ms.\n\nThe first packet arrives after $1 + 5 + 2 + 3 \\times 1 = 11$ ms.\n\nThe second link is the bottleneck, so the other 9 packets follow every 5 ms:\n\n$$T = 11 + 9 \\times 5 = 56 \\text{ ms}$$\n\n**Common mistake:** using the speed of the first or the last link for the packets that follow."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A message of $M$ bits goes over a path of $k$ links, each with bandwidth $B$ and propagation delay $d$. The circuit setup time is $s$, and the circuit gets the full bandwidth $B$. In packet switching the message is divided into packets of $p$ bits. Assume that $M$ is a multiple of $p$ and ignore headers, queuing, processing and teardown. When does packet switching deliver the message earlier?",
+      "options": [
+        "$s > \\dfrac{kp}{B}$",
+        "$s > \\dfrac{(k-1)M}{B}$",
+        "$s > \\dfrac{(k-1)p}{B}$",
+        "$s > (k-1)d$"
+      ],
+      "answer": "C",
+      "solution": "Circuit: $s + \\dfrac{M}{B} + kd$\n\nPacket: with $n = M/p$ packets,\n\n$$(k+n-1)\\frac{p}{B} + kd = \\frac{M}{B} + (k-1)\\frac{p}{B} + kd$$\n\nPacket switching is faster when $s > (k-1)\\dfrac{p}{B}$.\n\n**Common mistake:** taking $k$ in place of $k-1$. The first link has to send the data in both cases."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about virtual circuit and datagram networks is/are TRUE?",
+      "options": [
+        "The VCI of a packet can change at every switch",
+        "If a switch fails, every virtual circuit through it is broken",
+        "Packets of a virtual circuit never have queuing delay",
+        "A switch of a datagram network keeps one table entry for each active connection"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **A is true.** The VCI has a meaning on one link only, and each switch replaces it.\n- **B is true.** The table entries and the path are lost. In a datagram network other packets can take another path.\n- C is false. Resources may be allocated on demand, and then packets wait in queues.\n- D is false. A datagram switch keeps routes to destinations, not the state of connections.\n\n**Common mistake:** assuming that every virtual circuit reserves bandwidth."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A link with a bandwidth of 3.2 Mbps is shared by TDM with 50 equal slots per frame. A circuit uses one slot on each link of its path, and all links are of this type. The circuit setup takes 400 ms. The time to set up the circuit and send a file of 20000 bytes is ______ seconds. Ignore propagation delay and teardown. (1 Mbps = $10^6$ bits per second. Round off to one decimal place.)",
+      "answer": {
+        "min": 2.85,
+        "max": 2.95
+      },
+      "solution": "Rate of the circuit $= 3.2/50$ Mbps $= 64$ kbps.\n\nFile $= 20000 \\times 8 = 160000$ bits, so the transfer takes $160000/64000 = 2.5$ s.\n\nTotal $= 0.4 + 2.5 = 2.9$ s.\n\nThe number of links does not matter, because the switches of a circuit do not store the file.\n\n**Common mistake:** using the full 3.2 Mbps."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A 100 Mbps link is 3000 km long, and signals travel at $2 \\times 10^8$ m/s. The sender transmits frames of 1500 bytes without a gap. How many frames fit on the link at one moment? (1 Mbps = $10^6$ bits per second)",
+      "options": [
+        "15",
+        "125",
+        "250",
+        "1000"
+      ],
+      "answer": "B",
+      "solution": "$t_p = \\dfrac{3 \\times 10^6}{2 \\times 10^8} = 15$ ms\n\nBits on the link $= B \\times t_p = 10^8 \\times 0.015 = 1.5 \\times 10^6$ bits\n\nA frame has $12000$ bits, so $\\dfrac{1.5 \\times 10^6}{12000} = 125$ frames.\n\n- 250 comes from using the round-trip time.\n- 1000 comes from dividing by 1500 without changing bytes to bits."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A store-and-forward network has a fixed path between two hosts. Which of the following statements is/are TRUE?",
+      "options": [
+        "The propagation delay of a link does not depend on the packet size",
+        "The queuing delay can be different for two packets of the same size",
+        "Doubling the bandwidth of a link halves its propagation delay",
+        "The transmission delay of a packet grows with the length of the link"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **A is true.** $t_p = d/v$.\n- **B is true.** The queue is longer when there is more traffic, so two equal packets can have different delays.\n- C is false. A higher bandwidth reduces only $t_t$.\n- D is false. $t_t = L/B$ has no distance in it.\n\n**Common mistake:** believing that a faster link makes the signal travel faster."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A message of 3600 bytes is sent over a path with four store-and-forward routers. All links have the same bandwidth. Each packet carries a header of 16 bytes. All packets carry the same amount of data. Ignore propagation, processing and queuing delays. The amount of data per packet, in bytes, that gives the smallest total time is ______.",
+      "answer": {
+        "min": 120,
+        "max": 120
+      },
+      "solution": "Four routers give $k = 5$ links. With $p$ bytes of data per packet:\n\n$$T \\propto \\left(4 + \\frac{3600}{p}\\right)(p + 16)$$\n\n$= 4p + 64 + 3600 + \\dfrac{57600}{p}$\n\nThe derivative $4 - \\dfrac{57600}{p^2}$ is zero for $p^2 = 14400$, so $p = 120$.\n\nCheck: $3600/120 = 30$ packets, a whole number.\n\n**Common mistake:** using $k = 4$, or giving the packet size 136 when the question asks for the data."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A path has 3 links. Each link has a bandwidth of 1 Mbps and a propagation delay of 5 ms. A message of 200000 bits is sent in two ways.\n\n- **Circuit switching:** a setup request of 1000 bits is stored and forwarded at each switch until it reaches the destination. A reply of 1000 bits comes back in the same way. Then the message is sent on the circuit, which has the full bandwidth.\n- **Packet switching:** the message is sent in packets with 2000 bits of data and a 100 bit header each.\n\nIgnore processing, queuing and teardown. Circuit switching takes ______ ms longer than packet switching. (1 Mbps = $10^6$ bits per second. Round off to one decimal place.)",
+      "answer": {
+        "min": 21.75,
+        "max": 21.85
+      },
+      "solution": "**Circuit**\n\n- Request: $3 \\times (1 + 5) = 18$ ms. Reply: 18 ms.\n- Data: $200 + 3 \\times 5 = 215$ ms.\n- Total: $36 + 215 = 251$ ms.\n\n**Packet**\n\n- $n = 100$, $t_t = 2100/10^6 = 2.1$ ms\n- $(3 + 99) \\times 2.1 + 15 = 214.2 + 15 = 229.2$ ms\n\nDifference $= 251 - 229.2 = 21.8$ ms.\n\n**Common mistake:** treating the data on the circuit as store and forward, or leaving out the header of the packets."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A link of 1 Mbps is shared by 6 users with packet switching. Each user is active 20% of the time, independently of the others, and needs 250 kbps when active. The probability that the active users need more than the bandwidth of the link is ______. (1 Mbps = 1000 kbps. Round off to four decimal places.)",
+      "answer": {
+        "min": 0.0015,
+        "max": 0.0017
+      },
+      "solution": "The link can serve $1000/250 = 4$ active users. It is overloaded when 5 or 6 users are active.\n\n$$P(5) = \\binom{6}{5}(0.2)^5(0.8) = 0.001536$$\n\n$$P(6) = (0.2)^6 = 0.000064$$\n\nTotal $= 0.0016$.\n\nWith circuit switching only 4 users could be admitted. This is the gain of statistical multiplexing.\n\n**Common mistake:** counting the case of exactly 4 active users, which the link can still serve."
+    }
+  ]
+}
