@@ -1,0 +1,206 @@
+{
+  "title": "Routing",
+  "topic": "10.05",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In distance vector routing, what does a router send, and to whom?",
+      "options": [
+        "Its distances to all destinations, to its neighbours",
+        "The costs of its own links, to all routers",
+        "Its distances to all destinations, to all routers",
+        "The costs of its own links, to its neighbours only"
+      ],
+      "answer": "A",
+      "solution": "A router sends its **whole vector** of distances, but only to its **neighbours**.\n\nOption B describes link state routing: the state of the own links goes to all routers.\n\n**Common mistake:** mixing up the two. Distance vector tells the neighbours about the world. Link state tells the world about the neighbours."
+    },
+    {
+      "no": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "How are the messages of OSPF carried?",
+      "options": [
+        "Inside TCP segments",
+        "Inside UDP datagrams",
+        "Inside ICMP messages",
+        "Directly inside IP packets"
+      ],
+      "answer": "D",
+      "solution": "OSPF messages are placed directly into **IP** packets (protocol number 89).\n\n- RIP uses UDP.\n- BGP uses TCP.\n\n**Common mistake:** assuming that every routing protocol needs a transport protocol."
+    },
+    {
+      "no": 3,
+      "type": "NAT",
+      "marks": 1,
+      "question": "Router X uses distance vector routing. Its neighbours A, B and C have the link costs 3, 6 and 2. They report the distances 11, 7 and 13 to the network N. The new distance from X to N is ______.",
+      "answer": {
+        "min": 13,
+        "max": 13
+      },
+      "solution": "- via A: $3 + 11 = 14$\n- via B: $6 + 7 = 13$\n- via C: $2 + 13 = 15$\n\nThe minimum is **13**, with next hop B.\n\n**Common mistake:** choosing the neighbour with the cheapest link (C)."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements about link state routing is/are TRUE?",
+      "options": [
+        "A link state packet contains the complete routing table of its sender",
+        "Every router knows the complete topology",
+        "Sequence numbers show which link state packet is the latest",
+        "The routing table is calculated with the Bellman-Ford algorithm"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is false. An LSP contains only the links to the **neighbours** of its sender.\n- **B is true.** Flooding brings the LSPs to all routers, so each one has the complete map.\n- **C is true.** A router accepts an LSP only if its sequence number is new.\n- D is false. It uses **Dijkstra's** algorithm. Bellman-Ford belongs to distance vector.\n\n**Common mistake:** thinking that a link state packet contains the routing table."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Router R3 reaches the network N through its neighbour R2. Split horizon **with poison reverse** is used. What does R3 tell R2 about N?",
+      "options": [
+        "Its real distance to N",
+        "Nothing at all",
+        "The distance infinity",
+        "Its real distance plus 1"
+      ],
+      "answer": "C",
+      "solution": "With poison reverse, R3 announces the distance $\\infty$ to the router from which it learned the route.\n\nOption B is plain split horizon. Option A is distance vector routing without any protection. It leads to count to infinity."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The routers A to F use distance vector routing. The numbers are the link costs.\n\n<svg viewBox=\"0 0 340 134\" width=\"340\" xmlns=\"http://www.w3.org/2000/svg\">\n<g font-family=\"sans-serif\">\n<polyline points=\"30,66 110,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"80.0\" y=\"49.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">7</text>\n<polyline points=\"30,66 110,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"80.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">3</text>\n<polyline points=\"110,24 110,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"120.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">2</text>\n<polyline points=\"110,24 210,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"160.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">4</text>\n<polyline points=\"110,108 210,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"170.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">8</text>\n<polyline points=\"110,108 210,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"160.0\" y=\"102.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">12</text>\n<polyline points=\"210,24 210,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"220.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">3</text>\n<polyline points=\"210,24 306,66\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"268.0\" y=\"49.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">9</text>\n<polyline points=\"210,108 306,66\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"268.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">2</text>\n<circle cx=\"30\" cy=\"66\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"30\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">A</text>\n<circle cx=\"110\" cy=\"24\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">B</text>\n<circle cx=\"110\" cy=\"108\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"110\" y=\"112\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">C</text>\n<circle cx=\"210\" cy=\"24\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">D</text>\n<circle cx=\"210\" cy=\"108\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"210\" y=\"112\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">E</text>\n<circle cx=\"306\" cy=\"66\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"306\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">F</text>\n</g>\n</svg>\n\nAfter all tables have converged, the sum of all entries in the distance vector of A is ______.",
+      "answer": {
+        "min": 43,
+        "max": 43
+      },
+      "solution": "Shortest paths from A:\n\n| To | Path | Distance |\n|---|---|---|\n| C | A–C | 3 |\n| B | A–C–B | 5 |\n| D | A–C–B–D | 9 |\n| E | A–C–B–D–E | 12 |\n| F | A–C–B–D–E–F | 14 |\n\nSum $= 0 + 3 + 5 + 9 + 12 + 14 = 43$.\n\n**Common mistake:** using the direct links A–B (7) or C–D (8), although the paths through the other routers are cheaper."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Seven routers are connected in a chain. They use distance vector routing. At the start each router knows only the distances to its direct neighbours. In each round all routers exchange their vectors at the same time and then update their tables. The number of rounds after which **every** router has a finite distance to every other router is ______.",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "The two ends of the chain are 6 links apart.\n\nAt the start a router knows destinations at a distance of 1 link. Each round adds one more link. After $i$ rounds it knows destinations up to $i + 1$ links away.\n\n$$i + 1 = 6 \\;\\Rightarrow\\; i = 5$$\n\n**Common mistake:** answering 6, which counts the initial knowledge as a round."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Router A uses distance vector routing and has the neighbours B (link cost 2) and C (link cost 5). Its route to the network N goes through B with a distance of 8. C has reported the distance 6 to N. Now a new vector arrives from B, with the distance 12 to N. What does A store for N?",
+      "options": [
+        "Distance 8, next hop B",
+        "Distance 11, next hop C",
+        "Distance 14, next hop B",
+        "Distance 6, next hop C"
+      ],
+      "answer": "B",
+      "solution": "A compares all neighbours again:\n\n- via B: $2 + 12 = 14$\n- via C: $5 + 6 = 11$\n\nA stores **11 via C**.\n\nThe old value 8 depended on the old report of B. Since B is the current next hop, its new report must be accepted, even if it is worse.\n\n**Common mistake:** keeping 8 because it is the smallest number."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The routers P to T use a routing protocol that always finds the paths of least cost.\n\n<svg viewBox=\"0 0 340 134\" width=\"340\" xmlns=\"http://www.w3.org/2000/svg\">\n<g font-family=\"sans-serif\">\n<polyline points=\"30,66 120,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"85.0\" y=\"49.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">5</text>\n<polyline points=\"30,66 120,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"85.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">2</text>\n<polyline points=\"120,24 120,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"130.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">2</text>\n<polyline points=\"120,24 220,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"170.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">3</text>\n<polyline points=\"120,108 220,24\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"180.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">6</text>\n<polyline points=\"220,24 300,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"270.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">4</text>\n<polyline points=\"120,108 300,108\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.5\"/>\n\n<text stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" x=\"210.0\" y=\"102.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#111\">8</text>\n<circle cx=\"30\" cy=\"66\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"30\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">P</text>\n<circle cx=\"120\" cy=\"24\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"120\" y=\"28\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">Q</text>\n<circle cx=\"120\" cy=\"108\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"120\" y=\"112\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">R</text>\n<circle cx=\"220\" cy=\"24\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"220\" y=\"28\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">S</text>\n<circle cx=\"300\" cy=\"108\" r=\"15\" fill=\"#fff3cd\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"300\" y=\"112\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#111\">T</text>\n</g>\n</svg>\n\nAfter the tables have converged, which of the following links are **never** used to carry data?",
+      "options": [
+        "P–Q",
+        "Q–S",
+        "R–S",
+        "R–T"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "A link is unused if another path between its two ends is cheaper.\n\n| Link | Cost | Best other path | Used? |\n|---|---|---|---|\n| P–Q | 5 | P–R–Q = 4 | **no** |\n| Q–S | 3 | Q–R–S = 8 | yes |\n| R–S | 6 | R–Q–S = 5 | **no** |\n| R–T | 8 | R–Q–S–T = 9 | yes |\n\n**Common mistake:** rejecting R–T because of its high cost. It is still the cheapest way from R to T."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Three routers form the chain A–B–C, and each link has the cost 1. Distance vector routing is used without split horizon. After convergence the link A–B fails, and B sets its distance to A to $\\infty$. Then B and C exchange messages one after the other, and C sends the first one. Each message contains the current distance of the sender to A, and the receiver updates its table at once. After **seven** messages in total, the distance to A stored at B is ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "At the start B = ∞ and C = 2.\n\n| Message | From | New value |\n|---|---|---|\n| 1 | C | B = 3 |\n| 2 | B | C = 4 |\n| 3 | C | B = 5 |\n| 4 | B | C = 6 |\n| 5 | C | B = 7 |\n| 6 | B | C = 8 |\n| 7 | C | B = **9** |\n\nThis is the count to infinity problem.\n\n**Common mistake:** increasing the value of B by 1 with every message. B grows by 2 each time it hears from C."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Router S runs Dijkstra's algorithm on the network with the links S–A 7, S–B 2, A–B 3, B–C 8, A–C 1, C–D 4 and B–D 11. In which order do the routers get their **final** distance, after S?",
+      "options": [
+        "B, A, C, D",
+        "A, B, C, D",
+        "B, C, A, D",
+        "B, A, D, C"
+      ],
+      "answer": "A",
+      "solution": "| Final | A | B | C | D |\n|---|---|---|---|---|\n| S | 7 | 2 | ∞ | ∞ |\n| B (2) | 5 | – | 10 | 13 |\n| A (5) | – | – | 6 | 13 |\n| C (6) | – | – | – | 10 |\n| D (10) | – | – | – | – |\n\nThe order is **B, A, C, D**.\n\n**Common mistake:** ordering by the first values (B 2, A 7) without updating the distances, or taking C before A because of the link B–C."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about RIP and OSPF is/are TRUE?",
+      "options": [
+        "In RIP a destination at 16 hops is unreachable",
+        "RIP prefers a path with high bandwidth over a path with fewer hops",
+        "OSPF has the count to infinity problem",
+        "In OSPF each router runs Dijkstra's algorithm on its own copy of the topology"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- **A is true.** The largest valid distance is 15 hops, and 16 means unreachable.\n- B is false. RIP counts **hops**, so a slow link counts as much as a fast one.\n- C is false. OSPF uses link state routing. Every router knows the topology, so the problem of counting to infinity does not occur.\n- **D is true.** Every router calculates a shortest path tree with Dijkstra's algorithm.\n\n**Common mistake:** believing that RIP chooses the fastest links."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The routers U, V, W, X, Y and Z have the links U–V 2, U–W 6, V–W 3, V–X 9, W–X 4, W–Y 8, X–Y 3 and Y–Z 2. All traffic uses the paths of least cost, and every pair of routers exchanges data. The number of (unordered) pairs of routers whose traffic uses the link **W–X** is ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "Check which paths cross from the group {U, V, W} to the group {X, Y, Z}. The crossing links are V–X (9), W–X (4) and W–Y (8).\n\n- To X: V–W–X costs $3 + 4 = 7 < 9$, so V–X is not used.\n- To Y: W–X–Y costs $4 + 3 = 7 < 8$, so W–Y is not used.\n- Z is reached only through Y.\n\nSo every pair between the two groups uses W–X: $3 \\times 3 = 9$ pairs. Pairs inside a group do not use it: for example U–W goes U–V–W (5), and X–Z goes X–Y–Z (5).\n\n**Common mistake:** counting only the pair W, X, or using the direct links V–X and W–Y."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A network with link state routing has 6 routers and 9 links. One router creates a new link state packet and sends it on all its links. Every other router sends the **first** copy that it receives on all its links except the one on which it came, and drops all further copies. No packet is lost. The total number of transmissions of this packet over links is ______.",
+      "answer": {
+        "min": 13,
+        "max": 13
+      },
+      "solution": "The source sends one copy on each of its links. Every other router sends copies on (its number of links − 1) links.\n\nThe sum of the numbers of links over all routers is $2e = 18$, since every link has two ends. From this subtract 1 for each of the $n - 1 = 5$ other routers:\n\n$$2e - (n-1) = 18 - 5 = 13$$\n\n**Common mistake:** answering 9 (one per link) or 5 (a tree). With flooding some links carry the packet in both directions."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Five routers use distance vector routing. The links are P–Q 1, Q–R 1, R–S 1, S–T 1, P–S 9, Q–T 12 and P–T 20. At the start every router knows only the costs of its own links. In each round all routers exchange their vectors at the same time and then update. After exactly **two** rounds, the distance from P to T stored at P is ______.",
+      "answer": {
+        "min": 10,
+        "max": 10
+      },
+      "solution": "After $i$ rounds a router knows the best path with at most $i + 1$ links. After two rounds these are paths with at most **3** links.\n\nPaths from P to T:\n\n| Path | Links | Cost |\n|---|---|---|\n| P–T | 1 | 20 |\n| P–S–T | 2 | 10 |\n| P–Q–T | 2 | 13 |\n| P–Q–R–S–T | 4 | 4 |\n\nThe path with cost 4 needs 4 links and is found only in the third round. So after two rounds the value is **10**.\n\n**Common mistake:** giving the final value 4."
+    }
+  ]
+}

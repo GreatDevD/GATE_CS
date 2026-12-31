@@ -398,7 +398,7 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 4 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 5 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
@@ -412,12 +412,12 @@ Corrections to the PDF:
 | 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | | | | todo |
 | 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 65–75 | 10.04 | yes | yes | yes | done |
 | 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | yes | yes | yes | done |
-| 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | todo |
+| 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | next |
 | 12 | Network address translation | 100–102 | 10.06 | | | | todo |
 | 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | | | | todo |
 | 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | | | | todo |
 | 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background; ICMP basics needed) | | | | todo |
-| 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | | | | next |
+| 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | yes | yes | yes | done |
 | 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | todo |
 | 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | | | | todo |
 | 19 | UDP | 170–171 | 10.07 | | | | todo |
@@ -426,7 +426,7 @@ Corrections to the PDF:
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 8 and 11 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 8, 11 to 15 and 17 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -512,3 +512,26 @@ Corrections to the PDF:
 | 79 | "ATM uses interactive methods" | The bank machine sends short interactive messages, which do not suit CSMA/CD |
 | 79 | "etwork layer" | Network layer |
 | 84 | Transmission delay "must be twice" the propagation delay | At least twice |
+
+### 10.05 record
+
+- Pages 130–149 viewed as images. Points in the checklist: 140. Covered: 140 (checked by script). All tables of the worked example were recalculated by simulation. The questions in the text and the "Rack Your Brain" box are written in full with solutions. The PDF has no PYQ on this topic.
+- Moved to 10.06: the figure of router solicitation at the top of p. 130 (it belongs to ICMP, pp. 126–129) and the lines on IP addressing, IPv4, IPv6, fragmentation, ARP, RARP and ICMP in the chapter summary (p. 149).
+- Path vector routing and BGP are in "Background", because the 2027 syllabus names only distance vector and link state.
+- Extra points added: facts about RIP and OSPF, worse news from the next hop, limits of split horizon, number of rounds, cost of flooding an LSP, PYQs of 2010 (two), 2011 (two), 2014 Set 1, 2014 Set 2, 2017 Set 2 and 2022.
+- One OSPF question of GATE CSE 2023 was found but not added, because its full text could not be checked against a source.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 132 | Dynamic routes "don't change based on topology and traffic" | They do change; only static routes do not |
+| 137, 138 | R2 and R4 calculate with 5 as the cost to each other | The direct link costs 8; Bellman-Ford adds the link cost. The results are the same here |
+| 140 | One column of the routing table has no name | Flags |
+| 140 | Next-hop address: "the network where the router will route next" | The address of the next router |
+| 144 | Split horizon always advertises infinity | Split horizon advertises nothing; infinity is poison reverse |
+| 145 | The LSP of R4 has only R1 and R3 | R5 with cost 8 is missing |
+| 146 | The distance lists at the routers are labelled LSP | They are the final distances, not link state packets |
+| 147 | Distance vector chooses the least number of hops | Only RIP does; in general it uses the least cost, as in the PDF's own example |
+| 148 | Path vector is an intradomain routing | Interdomain; in the figure the label at DVR and LSR must be "intradomain" |
+| 149 | Classful addressing divides the address space into blocks of variable length | Classless addressing does (to be used in 10.06) |
