@@ -315,15 +315,15 @@ Corrections to the PDF:
 
 ## 08 Operating System: Unacademy Operating Systems (258 pages)
 
-**Progress: 3 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+**Progress: 4 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | System Calls, Processes and Threads | 1–35, 66–75 | 08.01 | yes | yes | yes | done |
 | 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | yes | yes | yes | done |
 | 3 | Inter-Process Communication | 76–80 | 08.02 | yes | yes | yes | done |
-| 4 | Concurrency and Synchronization | 81–121 | 08.03 | no | no | no | next |
-| 5 | Deadlock | 122–151 | 08.04 | no | no | no | todo |
+| 4 | Concurrency and Synchronization | 81–121 | 08.03 | yes | yes | yes | done |
+| 5 | Deadlock | 122–151 | 08.04 | no | no | no | next |
 | 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | todo |
 | 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | todo |
 | 8 | File Systems | 229–249, formulas and summary 257–258 | 08.09 | no | no | no | todo |
@@ -395,6 +395,28 @@ Corrections to the PDF:
 |:-:|---|---|
 | 78 | Indirect communication: `Send(Process_name, message)` and `Receive(Process_name, message)` | The first argument is the port: `send(A, message)`, `receive(A, message)` |
 | 79 | Unbounded capacity: "it never gets blocked" | It is the **sender** that never waits; a blocking receiver still waits if the queue is empty |
+
+### 08.03 record
+
+- Every page viewed as an image (81–121). Points in the checklist: 177. Covered: 177. Pages 120–121 are the chapter summary; its points are on pages 76–112.
+- All 19 questions are written in full with solutions: solved Q3 to Q12, GATE CS 2001, 2004, 2006, 2015, 2016, and four open "Rack Your Brain" questions. The protocols were tested with a small model checker that tries every interleaving.
+- Q5 (p. 98) has no question text and no options in the PDF; they were taken from its solution. Option (c) of GATE CS 2004 (p. 99) is unreadable in the PDF and was checked on the web.
+- Extra points added: minimum of a shared counter, test_and_set as a function, bounded waiting with a hardware lock, flags without turn, order in Peterson's entry section, mutex against binary semaphore, spin or block, while with condition variables, priority inheritance, barrier, livelock, number of philosophers who can eat.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 96 | A FIFO **or LIFO** queue ensures bounded waiting | Only FIFO (strong semaphore); with LIFO a process can starve |
+| 96 | A positive value is the number of successful down operations | It is the number of down operations that can still succeed |
+| 105 | `chopstick[i+1] % 5` | `chopstick[(i+1) % 5]` |
+| 105 | A philosopher may pick up if both of her hands are free | If both chopsticks are free |
+| 106 | Philosophers with states: `S[N] = {1}` | `S[N]` must be 0 at the start; with 1, neighbours can eat together |
+| 113 | Q7 (c): progress fails because the producer can be preempted before `signal(B)` | Progress fails because of strict alternation. The answer (c), (d) is kept |
+| 116 | Q9: `P(db)` after the critical section of the reader; `s` falls to 1 | `P(m)`; `s` falls to 165. The answer (c) is right |
+| 117 | Q10: answer (c), deadlock | Answer (a): mutual exclusion and **no** deadlock |
+| 119 | Q12: mutual exclusion is guaranteed; answer (b), (c), (d) | It can fail if X is preempted between `temp = 1` and `wakeup(Y)`; (a) is true as well |
+| 119 | Q12: process Y calls `wakeup(Y)` | `wakeup(X)` is meant |
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 

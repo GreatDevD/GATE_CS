@@ -1,0 +1,214 @@
+{
+  "title": "Concurrency and Synchronization",
+  "topic": "08.03",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Several processes use a simple spin lock that is built with an atomic test-and-set instruction. Which one of the following is correct?",
+      "options": [
+        "Mutual exclusion and bounded waiting hold, progress does not",
+        "Mutual exclusion and progress hold, bounded waiting does not",
+        "Progress and bounded waiting hold, mutual exclusion does not",
+        "All three conditions hold"
+      ],
+      "answer": "B",
+      "solution": "- Mutual exclusion holds: test-and-set is atomic, so only one process gets the old value 0.\n- Progress holds: if the lock is free, one of the trying processes gets it. A process in its remainder section takes no part.\n- Bounded waiting does not hold: when the lock becomes free, any process may get it. An unlucky one can lose every time.\n\nSo A, C and D are wrong.\n\n**Common mistake:** thinking that hardware support gives all three conditions."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A counting semaphore is implemented without busy waiting, so its value can be negative. At the moment its value is −4. Then 7 V operations and 2 P operations are performed. The value of the semaphore is now ______.",
+      "answer": {
+        "min": 1,
+        "max": 1
+      },
+      "solution": "$$-4 + 7 - 2 = 1$$\n\nThe first 4 V operations wake the 4 blocked processes, and the value becomes 0. The next 3 bring it to 3, and two P operations to 1.\n\n**Common mistake:** starting from 0 because \"no unit is available\"."
+    },
+    {
+      "no": 3,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are TRUE?",
+      "options": [
+        "If no process is waiting on condition variable x, `x.signal()` has no effect",
+        "If no process is waiting on semaphore S, `signal(S)` has no effect",
+        "At most one process is active inside a monitor at any time",
+        "A process outside a monitor can read its shared variables directly, but cannot write them"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A** is true: a condition variable has no memory.\n- **B** is false: `signal(S)` adds 1, so the next `wait(S)` succeeds. A semaphore remembers.\n- **C** is true: this is the basic property of a monitor.\n- **D** is false: the variables of a monitor can be reached only through its procedures.\n\n**Common mistake:** treating the two kinds of signal as the same."
+    },
+    {
+      "no": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "In the usual solution of the readers–writers problem, the first reader does `wait(rw_mutex)` and the last reader does `signal(rw_mutex)`. Readers and writers keep arriving. Which one of the following can happen?",
+      "options": [
+        "Two writers write at the same time",
+        "A reader reads while a writer is writing",
+        "A writer waits for ever",
+        "All processes are in a deadlock"
+      ],
+      "answer": "C",
+      "solution": "New readers can enter while at least one reader is inside. If this goes on, `read_count` never becomes 0, `rw_mutex` is never released, and a writer waits for ever.\n\n- A: `rw_mutex` is held by the readers or by one writer, so it is impossible.\n- B: the first reader waits for `rw_mutex` while a writer writes.\n- D: a reader holds `rw_mutex` for all readers, and signals never block, so there is no circle.\n\n**Common mistake:** choosing deadlock. The readers make progress, so it is starvation."
+    },
+    {
+      "no": 5,
+      "type": "NAT",
+      "marks": 1,
+      "question": "Nine philosophers sit around a table with one chopstick between each two neighbours. A philosopher needs both chopsticks next to her to eat. The maximum number of philosophers who can eat at the same time is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "Two neighbours cannot eat together, because they share a chopstick. Each eating philosopher uses 2 of the 9 chopsticks:\n\n$$\\lfloor 9/2 \\rfloor = 4$$\n\n**Common mistake:** rounding 4.5 up to 5. Five would need 10 chopsticks."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The shared variable `x` is 0 at the start. Two processes run the following code concurrently. The statement `x = x + 1` is executed as load, add, store, and each load and each store is atomic.\n\n```c\nfor (i = 0; i < 4; i++)\n    x = x + 1;\n```\n\nLet $m$ be the minimum and $M$ the maximum possible final value of `x`. The value of $m + M$ is ______.",
+      "answer": {
+        "min": 10,
+        "max": 10
+      },
+      "solution": "**Maximum:** nothing is lost: $M = 8$.\n\n**Minimum:** $m = 2$:\n\n1. A loads 0 (round 1 of A).\n2. B does 3 complete rounds: `x` = 3.\n3. A stores 1. `x` = 1.\n4. B loads 1 (its last round).\n5. A does its other 3 rounds: `x` = 4.\n6. B stores 2. `x` = 2.\n\nIt cannot be 1: for the last store to write 1, that process must have loaded 0 in its last round, but its own earlier store has already changed `x` to at least 1.\n\nSo $m + M = 2 + 8 = 10$.\n\n**Common mistake:** taking 4 as the minimum, as if the two processes ran in step."
+    },
+    {
+      "no": 7,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "The shared variable `x` is 1 at the start. P and Q run concurrently, each once. Loads and stores are atomic, but the statements are not.\n\n```c\nP:  x = x + 2;\nQ:  x = x * 3;\n```\n\nWhich of the following final values of `x` is/are possible?",
+      "options": [
+        "3",
+        "7",
+        "5",
+        "9"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "- P, then Q: $(1 + 2) \\times 3 = 9$.\n- Q, then P: $1 \\times 3 + 2 = 5$.\n- Both load 1. P computes 3 and Q computes 3. Whoever stores last, `x` = 3.\n\nPossible: 3, 5, 9. The value 7 cannot appear.\n\n**Common mistake:** forgetting the case in which both load the old value."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "In the entry section of Peterson's solution for two processes, the first two statements are exchanged, so that process i (j is the other one) runs:\n\n```c\nturn = i;\nflag[i] = true;\nwhile (flag[j] && turn == i);\n/* critical section */\nflag[i] = false;\n```\n\nBoth flags are false at the start. Which one of the following is correct?",
+      "options": [
+        "Both processes can be in the critical section at the same time",
+        "Mutual exclusion holds, but a deadlock is possible",
+        "Mutual exclusion holds, but a process in its remainder section can block the other",
+        "The solution is still correct"
+      ],
+      "answer": "A",
+      "solution": "Mutual exclusion fails:\n\n1. P0: `turn = 0`, preempted.\n2. P1: `turn = 1`, `flag[1] = true`. Its loop tests `flag[0]`, which is still false. P1 **enters**.\n3. P0: `flag[0] = true`. Its loop tests `flag[1] && turn == 0`. `turn` is 1, so P0 **enters** too.\n\n- B: a deadlock would need both `turn == 0` and `turn == 1`.\n- C: a process in its remainder section has its flag false, so it blocks nobody.\n- D: the order does matter, as shown.\n\n**Common mistake:** assuming that the order of two independent-looking assignments is not important."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Three processes A, B and C run concurrently. The counting semaphores are X = 2 and Y = 0. A and B run for ever, C runs only once.\n\n```c\n/* A */\nwhile (1) {\n    wait(X); print(\"a\");\n    signal(Y); signal(Y);\n}\n/* B */\nwhile (1) {\n    wait(Y); print(\"b\");\n}\n/* C */\nwait(Y); wait(Y);\nsignal(X);\n```\n\nThe maximum possible number of letters printed in total is ______.",
+      "answer": {
+        "min": 7,
+        "max": 7
+      },
+      "solution": "**If C finishes,** A can run $2 + 1 = 3$ times. It prints 3 a and gives $3 \\times 2 = 6$ units of Y. C uses 2 of them, B uses the other 4 and prints 4 b. Total: $3 + 4 = 7$.\n\n**If C does not finish** (B takes the units first), A runs 2 times and gives 4 units of Y. C has taken at most 1. B prints 3 or 4 b. Total: 5 or 6.\n\nThe maximum is 7.\n\n**Common mistake:** counting 6 b with 3 a. C needs 2 units of Y to give the third X."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "P1 and P2 run concurrently, each once. The semaphores `s` and `t` are both 0 at the start. Each print is atomic.\n\n```c\n/* P1 */\nprint(\"A\"); signal(s);\nprint(\"B\"); wait(t);\nprint(\"C\");\n```\n\n\n\n```c\n/* P2 */\nwait(s); print(\"D\");\nsignal(t); print(\"E\");\n```\n\nWhich of the following outputs is/are possible?",
+      "options": [
+        "A D E B C",
+        "A B C D E",
+        "A B D E C",
+        "D A B C E"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "Rules: A before B before C (P1); D before E (P2); A before D (`s`); D before C (`t`).\n\n- **A D E B C:** all rules hold. After `signal(s)` P2 can run completely before P1 goes on.\n- **A B C D E:** C before D breaks the rule of `t`.\n- **A B D E C:** all rules hold.\n- **D A B C E:** D before A breaks the rule of `s`.\n\nAll possible outputs: ABDCE, ABDEC, ADBCE, ADBEC, ADEBC.\n\n**Common mistake:** thinking that `signal(s)` stops P1. A signal never blocks."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The counting semaphore `m` is 1. Four processes run code 1, and one process runs code 2. Each process runs its code once.\n\n```c\n/* code 1 */\nwait(m);\n/* critical section */\nsignal(m);\n```\n\n\n\n```c\n/* code 2 */\nsignal(m);\n/* critical section */\nwait(m);\n```\n\nThe maximum number of processes that can be in the critical section at the same time is ______.",
+      "answer": {
+        "min": 3,
+        "max": 3
+      },
+      "solution": "The process with code 2 enters without waiting, and its `signal(m)` raises `m` from 1 to 2. So 2 processes with code 1 can enter as well:\n\n$$1 + 2 = 3$$\n\nThe other two wait. The process with code 2 signals only once.\n\n**Common mistake:** answering 5, as in the case where the wrong process runs in a loop and signals again and again."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Many threads increase a shared counter with the following function. `compare_and_swap(p, expected, new)` is atomic, and it returns the old value of `*p`.\n\n```c\nvoid increment(int *c) {\n    int old;\n    do {\n        old = *c;\n    } while (compare_and_swap(c, old, old + 1)\n             != old);\n}\n```\n\nAssume that no thread stops for ever and that the counter does not overflow. Which of the following statements is/are TRUE?",
+      "options": [
+        "No increment is ever lost",
+        "If the swap of one thread fails, some other thread has completed an increment",
+        "Each thread finishes after a limited number of attempts",
+        "It is correct only if interrupts are disabled during the function"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "- **A** is true: the new value is stored only if `*c` still has the value from which it was calculated.\n- **B** is true: a swap fails only if another thread has changed the counter in the meantime. So somebody has succeeded.\n- **C** is false: a thread can lose against others again and again. There is no bounded waiting.\n- **D** is false: the atomic instruction is enough.\n\n**Common mistake:** concluding from B that each single thread finishes soon."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The shared variable `x` is 10, and the counting semaphore S is **2**. Four processes A, B, C and D run concurrently, each once. A and B add 3 to `x`; C and D subtract 4 from `x`. Each process runs:\n\n```c\nwait(S);\nload x into a register;\nchange the register;\nstore the register into x;\nsignal(S);\n```\n\nThe maximum possible final value of `x` is ______.",
+      "answer": {
+        "min": 16,
+        "max": 16
+      },
+      "solution": "Two processes can be between `wait(S)` and `signal(S)` at the same time, so an update can be lost.\n\nTo get the maximum, keep both additions and lose both subtractions:\n\n1. A and C enter. Both load 10. C stores 6. A stores 13: the subtraction of C is **lost**.\n2. B and D enter. Both load 13. D stores 9. B stores 16: the subtraction of D is **lost**.\n\nFinal value: $10 + 3 + 3 = 16$. More is impossible, because there are only two additions.\n\n**Common mistake:** answering 8 ($10 + 6 - 8$), which is right only if S = 1."
+    },
+    {
+      "no": 14,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Five philosophers use one semaphore per chopstick, each 1 at the start. Which of the following rules guarantee(s) that **no deadlock** can occur?",
+      "options": [
+        "At most four philosophers may sit at the table at the same time",
+        "Four philosophers pick up the left chopstick first, one picks up the right one first",
+        "Every philosopher picks up the left chopstick first and then waits for the right one",
+        "A philosopher picks up both chopsticks between `wait(mutex)` and `signal(mutex)`, and puts them down without using `mutex`"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A:** with 4 philosophers and 5 chopsticks, one of them can always get the second one.\n- **B:** the odd one out breaks the circle: she and her neighbour first compete for the same chopstick.\n- **C:** all five can hold their left chopstick and wait for the right one: deadlock.\n- **D:** only one philosopher at a time is picking up. She may wait for a chopstick while she holds `mutex`, but its owner is already eating and will put it down **without** needing `mutex`. So there is no circle. (It is slow, but free of deadlock.)\n\n**Common mistake:** rejecting D because a process waits while it holds a mutex. In the bounded buffer this is fatal only because the other side needs the same mutex to release."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Each of 4 processes runs the following code. S is a counting semaphore.\n\n```c\nwait(S); wait(S); wait(S);\n/* critical work */\nsignal(S); signal(S); signal(S);\n```\n\nThe smallest initial value of S for which a deadlock is impossible is ______.",
+      "answer": {
+        "min": 9,
+        "max": 9
+      },
+      "solution": "The worst case: each process has done 2 of its 3 waits and needs one more. These are $4 \\times 2 = 8$ units.\n\nWith S = 8 all four can be blocked: deadlock. With one more unit, one process gets its third unit, finishes and releases 3:\n\n$$4 \\times (3 - 1) + 1 = 9$$\n\n**Common mistake:** answering 12 ($4 \\times 3$). That lets all of them work at the same time, but it is not needed."
+    }
+  ]
+}
