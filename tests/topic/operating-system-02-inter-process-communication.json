@@ -1,0 +1,214 @@
+{
+  "title": "Inter-Process Communication",
+  "topic": "08.02",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Two processes have set up a shared memory region. Process P now stores 100 integers in this region, and process Q reads them. No synchronisation primitive is used. How is the kernel involved in these stores and reads, apart from normal memory management?",
+      "options": [
+        "One system call for each integer stored",
+        "One system call for each block of integers read",
+        "It locks the region while P writes",
+        "It is not involved"
+      ],
+      "answer": "D",
+      "solution": "After the set-up the region is part of both address spaces. Loads and stores are ordinary instructions, so no system call is needed.\n\n- A and B describe message passing, where the kernel copies the data.\n- C: the kernel does not lock the region. The processes must synchronise themselves.\n\n**Common mistake:** thinking that the kernel protects shared data because it created the region."
+    },
+    {
+      "no": 2,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are TRUE for a link in **direct** communication, where both processes name each other?",
+      "options": [
+        "Each process must know the identity of the other",
+        "One link can be used by five processes",
+        "A link joins exactly two processes",
+        "A mailbox must be created before the first message"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A** is true: sender and receiver use process names, so they must know them.\n- **B** is false: this is a property of a mailbox (indirect communication).\n- **C** is true: a direct link belongs to exactly one pair.\n- **D** is false: the messages go to the process, not to a mailbox.\n\n**Common mistake:** mixing the properties of direct and indirect links."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Sender and receiver \"meet\" at every message exchange (rendezvous). Which combination gives this behaviour?",
+      "options": [
+        "Blocking send and blocking receive",
+        "Blocking send and non-blocking receive",
+        "Non-blocking send and blocking receive",
+        "Non-blocking send and non-blocking receive"
+      ],
+      "answer": "A",
+      "solution": "With a blocking send the sender waits for the receiver, and with a blocking receive the receiver waits for the sender. So both are at the exchange at the same time.\n\n- B: the receiver may find nothing and continue.\n- C: the sender may be far ahead of the receiver.\n- D: neither waits.\n\n**Common mistake:** choosing C, which is the most common combination in practice but is not a rendezvous."
+    },
+    {
+      "no": 4,
+      "type": "NAT",
+      "marks": 1,
+      "question": "Eight processes use direct communication, and each of them communicates with every other one. The number of communication links is ______.",
+      "answer": {
+        "min": 28,
+        "max": 28
+      },
+      "solution": "There is exactly one link per pair of processes:\n\n$$\\frac{8 \\times 7}{2} = 28$$\n\n**Common mistake:** $8 \\times 7 = 56$ counts each pair twice."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A process uses a send operation on a link whose queue has a maximum length of zero. Which one of the following is correct?",
+      "options": [
+        "The sender never waits",
+        "The sender always waits until the receiver takes the message",
+        "The sender waits only if the queue is full of older messages",
+        "The message is lost if the receiver is not ready"
+      ],
+      "answer": "B",
+      "solution": "Nothing can wait in a queue of length zero, so the message must go straight to the receiver. The sender waits until the receiver takes it.\n\n- A is the behaviour of an unbounded queue.\n- C is the behaviour of a bounded queue.\n- D: the message is not lost, because the sender waits.\n\n**Common mistake:** reading \"zero\" as \"no limit\"."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Two processes exchange messages of 4 KB. With message passing, each message needs 2 system calls of 1 µs each, and the data is copied twice at 0.5 µs per KB. With shared memory, there is a one-time set-up of 90 µs, and then each message is copied only once at the same rate, without system calls. The smallest number of messages for which shared memory takes **less** total time is ______.",
+      "answer": {
+        "min": 23,
+        "max": 23
+      },
+      "solution": "Message passing: $2 \\times 1 + 2 \\times 4 \\times 0.5 = 6$ µs per message.\n\nShared memory: $90 + 4 \\times 0.5 = 90 + 2$ µs per message, so $90 + 2n$ in total.\n\n$$90 + 2n < 6n \\;\\Rightarrow\\; n > 22.5 \\;\\Rightarrow\\; n = 23$$\n\n**Common mistake:** adding the set-up to every message, or rounding 22.5 down."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A sender needs 2 ms to produce a message and then sends it. The link has a queue for 3 messages, and the sender waits only if the queue is full. The receiver takes a message as soon as one is available and it is free, and then works on it for 5 ms. If a place becomes free at some moment, the sender can use it at the same moment. Sending and receiving take no time. The sender sends 8 messages. The total time for which the sender is blocked is ______ ms.",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "Message $k$ can enter only when message $k-3$ has been taken out. The receiver takes messages (\"Out\") at 2, 7, 12, 17, 22, … \"Wait\" is the time for which the sender is blocked.\n\n| No. | Ready | Sent | Out | Wait |\n|:-:|:-:|:-:|:-:|:-:|\n| 1 | 2 | 2 | 2 | 0 |\n| 2 | 4 | 4 | 7 | 0 |\n| 3 | 6 | 6 | 12 | 0 |\n| 4 | 8 | 8 | 17 | 0 |\n| 5 | 10 | 10 | 22 | 0 |\n| 6 | 12 | 12 | 27 | 0 |\n| 7 | 14 | 17 | 32 | 3 |\n| 8 | 19 | 22 | 37 | 3 |\n\nTotal: 6 ms.\n\n**Common mistake:** forgetting that the message being processed has already left the queue."
+    },
+    {
+      "no": 8,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Consider the following program. Assume that all calls succeed.\n\n```c\nint main() {\n    int p[2], x = 5, y;\n    pipe(p);\n    if (fork() == 0) {\n        x = x + 10;\n        write(p[1], &x, sizeof(x));\n        exit(0);\n    }\n    read(p[0], &y, sizeof(y));\n    wait(NULL);\n    printf(\"%d\\n\", x + y);\n    return 0;\n}\n```\n\nWhat is the output?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "30"
+      ],
+      "answer": "C",
+      "solution": "The child changes **its own copy** of `x` to 15 and writes 15 into the pipe. In the parent `x` is still 5, and `y` becomes 15. The parent waits in `read()` until the data is there, so the output is always $5 + 15 = 20$.\n\n- A: 10 takes `y` as 5, the old value of `x`.\n- B: 15 forgets the 5 of the parent.\n- D: 30 assumes that `x` is shared."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements about Unix pipes is/are TRUE?",
+      "options": [
+        "Two unrelated processes can communicate through an ordinary pipe made by `pipe()` in one of them",
+        "A `read()` on an empty pipe waits if some process still has the write end open",
+        "A `read()` on an empty pipe returns 0 if all write ends are closed",
+        "A `write()` to a full pipe waits until there is space, if a read end is open"
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "solution": "- **A** is false: the descriptors of an ordinary pipe are passed on by `fork()`, so it connects related processes. Unrelated processes use a named pipe (FIFO).\n- **B** is true: data could still come, so the reader waits.\n- **C** is true: no more data can come, so `read()` reports end of file.\n- **D** is true: the buffer in the kernel has a limited size.\n\n**Common mistake:** forgetting that a write end left open in the reader itself also counts for C."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A producer and a consumer share a circular buffer with 12 places, numbered 0 to 11. The buffer is empty if `in == out` and full if `(in + 1) % 12 == out`. The producer writes at `in`, the consumer reads at `out`. At some moment `in = 3` and `out = 8`. The number of items that the producer can still add before it has to wait, if the consumer does nothing, is ______.",
+      "answer": {
+        "min": 4,
+        "max": 4
+      },
+      "solution": "Items in the buffer: $(3 - 8) \\bmod 12 = 7$ (places 8, 9, 10, 11, 0, 1, 2).\n\nThe buffer holds at most $12 - 1 = 11$ items, so $11 - 7 = 4$ more can be added (places 3, 4, 5, 6). Then `in = 7` and `(7 + 1) % 12 == 8`: full.\n\n**Common mistake:** answering 5. One place always stays empty."
+    },
+    {
+      "no": 11,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of the following statements is/are TRUE?",
+      "options": [
+        "Message passing is easier than shared memory for processes on different computers",
+        "After `fork()`, parent and child can exchange data through an ordinary global variable",
+        "Processes that use shared memory must synchronise their accesses themselves",
+        "For exchanging many messages, message passing needs less kernel involvement than shared memory"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A** is true: two computers have no common memory, so messages are the natural way.\n- **B** is false: `fork()` gives the child its own copy of the globals.\n- **C** is true: the kernel does not order the accesses to shared memory.\n- **D** is false: every send and receive goes through the kernel, so message passing has more kernel work, not less.\n\n**Common mistake:** taking a global variable as shared after `fork()`. This holds for threads only."
+    },
+    {
+      "no": 12,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Processes P and Q use direct communication with blocking receive. Consider two kinds of link: in kind 1 the queue has zero capacity, in kind 2 it holds one message in each direction. Which one of the following pairs of programs **completes with kind 2 but deadlocks with kind 1**?",
+      "options": [
+        "P: `send(Q); receive(Q)` and Q: `receive(P); send(P)`",
+        "P: `send(Q); receive(Q)` and Q: `send(P); receive(P)`",
+        "P: `receive(Q); send(Q)` and Q: `receive(P); send(P)`",
+        "P: `receive(Q); send(Q)` and Q: `send(P); receive(P)`"
+      ],
+      "answer": "B",
+      "solution": "- **A:** P sends, Q receives, then Q sends, P receives. It completes with both kinds.\n- **B:** both send first. With zero capacity each waits for the other to receive: **deadlock**. With one place each message goes into the queue, both continue and receive. This is the answer.\n- **C:** both receive first. No message is ever sent, so it deadlocks with **both** kinds.\n- **D:** Q sends and P receives, then P sends and Q receives. It completes with both kinds.\n\n**Common mistake:** choosing C. Buffering cannot help if nobody sends."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Consider the following program. Assume that all calls succeed. Each `write()` and `read()` transfers one complete integer.\n\n```c\nint main() {\n    int p[2], i, v, s, x = 1;\n    pid_t root = getpid();\n    pipe(p);\n    for (i = 1; i <= 3; i++)\n        if (fork() == 0)\n            x = x + i;\n    if (getpid() != root) {\n        write(p[1], &x, sizeof(x));\n        exit(0);\n    }\n    s = x;\n    for (i = 0; i < 7; i++) {\n        read(p[0], &v, sizeof(v));\n        s = s + v;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}\n```\n\nThe value printed is ______.",
+      "answer": {
+        "min": 32,
+        "max": 32
+      },
+      "solution": "Every process runs every remaining `fork()`, so there are $2^3 = 8$ processes. The first one adds its own `x` and the 7 values from the pipe, so `s` is the sum of `x` over all 8 processes.\n\nEach process starts from $x = 1$. At step $i$ only the new child adds $i$. Among the 8 final processes, half (4) have added 1, half have added 2 and half have added 3:\n\n$$8 \\times 1 + 4 \\times (1 + 2 + 3) = 8 + 24 = 32$$\n\n**Common mistake:** counting only 3 children, one for each value of `i`."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Three processes A, B and C form a chain: A sends to B, and B sends to C. All sends and receives are blocking and the links have **zero** capacity. A works 2 ms on each item before sending it, B works 3 ms on each item after receiving it and then sends it, and C works 6 ms on each item after receiving it. The communication itself takes no time. The time to process 10 items completely is ______ ms.",
+      "answer": {
+        "min": 65,
+        "max": 65
+      },
+      "solution": "The first item needs $2 + 3 + 6 = 11$ ms.\n\nC is the slowest. B has the next item ready before C is free (3 < 6), so B waits and hands it over at the moment when C finishes. B gets its next item from A at once, because A (2 ms) has been waiting. So after the first item C completes one item every 6 ms:\n\n$$11 + 9 \\times 6 = 65$$\n\n**Common mistake:** adding all stages for every item ($10 \\times 11 = 110$). The processes work in parallel."
+    },
+    {
+      "no": 15,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Processes P1, P2 and P3 use one mailbox M. It works in first-in-first-out order and never becomes full.\n\n- P1: `send(M, 1); send(M, 2);`\n- P2: `send(M, 3);`\n- P3: receives three messages from M with blocking receive and prints each one at once.\n\nWhich of the following outputs is/are possible?",
+      "options": [
+        "1 3 2",
+        "2 1 3",
+        "3 1 2",
+        "1 2 3"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "P1 sends 1 before 2, and the mailbox keeps the order, so 1 is always printed before 2. The message 3 can come at any place.\n\nPossible: 1 2 3, 1 3 2, 3 1 2. **B** (2 1 3) has 2 before 1 and is impossible.\n\n**Common mistake:** assuming that all $3! = 6$ orders are possible."
+    }
+  ]
+}

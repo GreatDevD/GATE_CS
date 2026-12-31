@@ -315,14 +315,14 @@ Corrections to the PDF:
 
 ## 08 Operating System: Unacademy Operating Systems (258 pages)
 
-**Progress: 2 of 9 syllabus topics done.** Up to page 79 the printed page number equals the PDF page number; from page 80 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+**Progress: 3 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | System Calls, Processes and Threads | 1–35, 66–75 | 08.01 | yes | yes | yes | done |
 | 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | yes | yes | yes | done |
-| 3 | Inter-Process Communication | 76–80 | 08.02 | no | no | no | next |
-| 4 | Concurrency and Synchronization | 81–121 | 08.03 | no | no | no | todo |
+| 3 | Inter-Process Communication | 76–80 | 08.02 | yes | yes | yes | done |
+| 4 | Concurrency and Synchronization | 81–121 | 08.03 | no | no | no | next |
 | 5 | Deadlock | 122–151 | 08.04 | no | no | no | todo |
 | 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | todo |
 | 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | todo |
@@ -381,6 +381,20 @@ Corrections to the PDF:
 | 61–62 | Q13: average waiting time 10.66 | 17.33: the wait before the first burst (P2: 8, P3: 12) was left out |
 | 62 | Non-preemptive priority chart: P2 runs from 4 to 10 | P5 runs from 4 to 10 |
 | 63 | GATE 2006: priority of P3 is "2 (highest)"; answer (d) | Priority 1; answer (b): 10, 15, 9 |
+
+### 08.02 record
+
+- Every page viewed as an image (76–80). Points in the checklist: 48. Covered: 48. The second reading found nothing missing.
+- Both solved questions of these pages (Q1, Q2) are written in full with solutions; the printed answers are right.
+- Extra points added, because the PDF has only the two basic models: pipes and named pipes, signals, shared memory calls in Unix, circular buffer of producer and consumer, rendezvous, symmetric and asymmetric naming, number of links. Some test questions use pipes and the circular buffer.
+- Race conditions start on page 81 and belong to 08.03.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 78 | Indirect communication: `Send(Process_name, message)` and `Receive(Process_name, message)` | The first argument is the port: `send(A, message)`, `receive(A, message)` |
+| 79 | Unbounded capacity: "it never gets blocked" | It is the **sender** that never waits; a blocking receiver still waits if the queue is empty |
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
