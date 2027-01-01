@@ -315,7 +315,7 @@ Corrections to the PDF:
 
 ## 08 Operating System: Unacademy Operating Systems (258 pages)
 
-**Progress: 4 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+**Progress: 5 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
@@ -323,8 +323,8 @@ Corrections to the PDF:
 | 2 | CPU Scheduling (queues, schedulers, dispatcher, algorithms) | 35–66, scheduling part of 74–75 | 08.05 | yes | yes | yes | done |
 | 3 | Inter-Process Communication | 76–80 | 08.02 | yes | yes | yes | done |
 | 4 | Concurrency and Synchronization | 81–121 | 08.03 | yes | yes | yes | done |
-| 5 | Deadlock | 122–151 | 08.04 | no | no | no | next |
-| 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | todo |
+| 5 | Deadlock | 122–151 | 08.04 | yes | yes | yes | done |
+| 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | next |
 | 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | todo |
 | 8 | File Systems | 229–249, formulas and summary 257–258 | 08.09 | no | no | no | todo |
 | 9 | IO Scheduling (disk structure and disk scheduling) | 249–256, summary 258 | 08.06 | no | no | no | todo |
@@ -417,6 +417,29 @@ Corrections to the PDF:
 | 117 | Q10: answer (c), deadlock | Answer (a): mutual exclusion and **no** deadlock |
 | 119 | Q12: mutual exclusion is guaranteed; answer (b), (c), (d) | It can fail if X is preempted between `temp = 1` and `wakeup(Y)`; (a) is true as well |
 | 119 | Q12: process Y calls `wakeup(Y)` | `wakeup(X)` is meant |
+
+### 08.04 record
+
+- Every page viewed as an image (122–151). Points in the checklist: 147. Covered: 147. Page 151 is the chapter summary; its points are on pages 122–144. The second reading added "buffers" to the preemptable resources (p. 124).
+- All 16 questions are written in full with solutions: solved Q1 to Q11, GATE CS 2007, 2010, 2018, and two open "Rack Your Brain" questions (p. 143). Every table was recomputed with a program.
+- Extra points added: different maxima, sum of the maxima below m + n, largest number of processes, Need against Request, counting safe sequences, lock order in code, deadlock against starvation and livelock, weak points of Banker's algorithm.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 133 | The sequence 3, 9, 10, 11, 12, 15, 8, 3 is said to fail when 3 is requested again | It fails already at 8, because 8 is below 15 |
+| 134 | Safe state: no possible sequence of future requests could lead to a deadlock | A safe state only means that a safe sequence exists; careless granting can still lead to an unsafe state |
+| 135 | Safe sequence: the needs are met by the currently available resources | By the available resources **plus** those released by the earlier processes |
+| 135 | On a request the claim edge becomes an "assignment edge P→R" | It becomes a request edge P→R; the assignment edge R→P follows when it is granted |
+| 135 | Note 4 ends with "will never enter" | "… an unsafe state" |
+| 137 | Compares the sum of the values in Request with the sums in Need and Available | Compare type by type |
+| 137 | GATE CS 2007: option (c) is "P3" | P2; there is no P3 |
+| 139 | GATE CS 2010: the odd branch requests R(n−1) | R(n−i) |
+| 143–144 | Ignoring the deadlock is listed as a way of recovery and as "the most effective way" | It recovers nothing; it is used because deadlocks are rare and the other methods are costly |
+| 145 | Q8: statement (a) is true, answer (b), (c), (d) | The processor is preemptible, so (a) is also incorrect: (a), (b), (c), (d) |
+| 148 | Q10: the middle columns of the table after REQ 1 are headed "Max" | They are the Need values. The answer (c) is right |
+| 149 | Q11: five processes P0 to P4 | The table has four, P1 to P4. The answer (b) is right |
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 

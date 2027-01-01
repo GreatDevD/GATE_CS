@@ -1,0 +1,214 @@
+{
+  "title": "Deadlock",
+  "topic": "08.04",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A resource allocation graph has a cycle. Every resource type in the **system** has exactly one instance. Which one of the following is correct?",
+      "options": [
+        "The processes in the cycle are deadlocked",
+        "A deadlock may or may not exist",
+        "At least one process of the cycle can finish",
+        "The state is unsafe, but not yet a deadlock"
+      ],
+      "answer": "A",
+      "solution": "With one instance per type, a request edge means that the process waits for exactly one holder. Around the cycle each process waits for the next one, so none can go on. Here a cycle is necessary **and** sufficient.\n\n- B is true only if types have several instances.\n- C: a cycle means that they wait, so none of them can finish.\n- D: the deadlock exists already; it is not a question of future requests.\n\n**Common mistake:** repeating \"a cycle only may mean a deadlock\" without reading the number of instances."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "Seven processes share identical units of one resource type. Each process needs at most 4 units and asks for them one at a time. The minimum number of units for which a deadlock is impossible is ______.",
+      "answer": {
+        "min": 22,
+        "max": 22
+      },
+      "solution": "Worst case: each process holds $4 - 1 = 3$ units and waits. One more unit lets one process finish:\n\n$$7 \\times 3 + 1 = 22$$\n\n**Common mistake:** answering 21. With 21 units all can be held, 3 by each process, and all wait."
+    },
+    {
+      "no": 3,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following rules make(s) a deadlock impossible by breaking one of the four necessary conditions?",
+      "options": [
+        "A process must get all its resources before it starts",
+        "Resources are numbered, and a process may ask only for a higher number than all it holds",
+        "Waiting processes get a resource in first-come-first-served order",
+        "A process that cannot get a resource at once releases everything it holds"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A** breaks hold and wait: a process never waits while it holds something.\n- **B** breaks circular wait: the numbers would have to increase all the way round a circle.\n- **C** breaks nothing. The order in which waiting processes are served does not change who holds what.\n- **D** breaks no preemption (and holding while waiting).\n\n**Common mistake:** choosing C. First come, first served prevents starvation, not deadlock."
+    },
+    {
+      "no": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Resources are numbered, and a process may request a resource only if its number is **higher** than the numbers of all resources it holds. A process holds 4 and 9. It now needs 6. What must it do under this rule?",
+      "options": [
+        "Request 6, if 6 is free",
+        "Release 4, then request 6",
+        "Release 9, then request 6",
+        "Request a resource with a number above 9 first, then 6"
+      ],
+      "answer": "C",
+      "solution": "6 is lower than 9, so the request is not allowed while it holds 9. It must first release 9. Then it holds only 4, and it may ask for 6 and then again for 9.\n\n- A: being free does not matter for the rule.\n- B: 4 is lower than 6, so it can stay.\n- D: 12 is unnecessary and does not help with 6.\n\n**Common mistake:** comparing only with the lowest number held."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are TRUE?",
+      "options": [
+        "Every unsafe state is a deadlocked state",
+        "Every deadlocked state is an unsafe state",
+        "Banker's algorithm grants every request for which enough free units exist",
+        "A system can go from an unsafe state to a safe state"
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "solution": "- **A** is false: unsafe means only that a deadlock can happen.\n- **B** is true: in a deadlock some processes can never finish, so no safe sequence exists.\n- **C** is false: a request can be refused to avoid an unsafe state although the units are free.\n- **D** is true: a process may release units early or end without using its maximum.\n\n**Common mistake:** treating unsafe and deadlocked as the same."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has 23 identical units of a resource. Each process needs at most 4 units. The largest number of processes for which a deadlock is impossible is ______.",
+      "answer": {
+        "min": 7,
+        "max": 7
+      },
+      "solution": "$$n(4-1) < 23 \\;\\Rightarrow\\; n < 7.67 \\;\\Rightarrow\\; n = 7$$\n\nCheck: 7 processes with 3 units each hold 21, and 2 are left. With 8 processes, $8 \\times 3 = 24 \\ge 23$: all 23 units can be held while all wait.\n\n**Common mistake:** $\\lfloor 23/4 \\rfloor = 5$. It is not necessary to satisfy all at the same time."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Four processes share identical units of one resource type. Their maximum needs are 3, 5, 4 and 6 units. Units are requested one at a time and released when the process ends. The minimum number of units for which a deadlock is impossible is ______.",
+      "answer": {
+        "min": 15,
+        "max": 15
+      },
+      "solution": "Each process can hold one less than its maximum and wait:\n\n$$2 + 4 + 3 + 5 = 14$$\n\nOne more unit breaks this: $14 + 1 = 15$.\n\nCheck with $\\sum k_i < m + n$: $18 < m + 4$, so $m \\ge 15$.\n\n**Common mistake:** using the largest need for all: $4 \\times 5 + 1 = 21$."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The available units of the resource types (X, Y, Z) are (1, 2, 1).\n\n|  | Allocation X Y Z | Need X Y Z |\n|:-:|:-:|:-:|\n| A | 1 0 2 | 1 2 0 |\n| B | 2 1 0 | 0 1 2 |\n| C | 0 1 1 | 2 1 1 |\n| D | 1 0 0 | 1 0 2 |\n\nThe number of different safe sequences is ______.",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "**First process:** A needs (1, 2, 0) ≤ (1, 2, 1): yes. B and D need 2 of Z, C needs 2 of X: no. So A must be first.\n\nWork = (1, 2, 1) + (1, 0, 2) = (2, 2, 3).\n\nNow B (0, 1, 2), C (2, 1, 1) and D (1, 0, 2) can all go. Work never falls, so any order works: $3! = 6$.\n\n**Common mistake:** stopping after one safe sequence. Here all of them must be counted."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A system uses Banker's algorithm. The available units of (X, Y, Z) are (2, 2, 1).\n\n|  | Allocation X Y Z | Max X Y Z |\n|:-:|:-:|:-:|\n| A | 2 0 1 | 4 2 3 |\n| B | 1 1 0 | 2 3 2 |\n| C | 1 0 2 | 3 1 3 |\n| D | 0 2 1 | 2 4 3 |\n\nWhich of the following requests, each made alone in this state, is/are granted at once?",
+      "options": [
+        "A requests (1, 0, 0)",
+        "B requests (0, 1, 0)",
+        "C requests (1, 1, 1)",
+        "D requests (0, 0, 1)"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "Need = Max − Allocation: A = (2, 2, 2), B = (1, 2, 2), C = (2, 1, 1), D = (2, 2, 2).\n\nOnly C can finish with what is free, so a request is safe only if C (or the asking process) can still finish.\n\n- **A (1, 0, 0):** Available (1, 2, 1). C needs 2 of X; all others need 2 of Z. Nobody can finish: unsafe.\n- **B (0, 1, 0):** Available (2, 1, 1). C finishes: (3, 1, 3). B needs (1, 1, 2): (4, 3, 3). Then A and D. Safe.\n- **C (1, 1, 1):** Available (1, 1, 0), C needs only (1, 0, 0). C finishes: (3, 2, 3). Then the others. Safe.\n- **D (0, 0, 1):** Available (2, 2, 0). Everybody needs at least 1 of Z: unsafe.\n\n**Common mistake:** granting every request that fits into Available. All four do."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Every resource type has one instance. The figure is the wait-for graph of the system.\n\n<svg viewBox=\"0 0 300 170\" width=\"300\" xmlns=\"http://www.w3.org/2000/svg\">\n<g font-family=\"sans-serif\">\n<circle cx=\"50\" cy=\"40\" r=\"17\" fill=\"#e8f1fb\" stroke=\"#111\" stroke-width=\"1.5\"/>\n<text x=\"50\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">P1</text>\n<circle cx=\"150\" cy=\"40\" r=\"17\" fill=\"#e8f1fb\" stroke=\"#111\" stroke-width=\"1.5\"/>\n<text x=\"150\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">P2</text>\n<circle cx=\"150\" cy=\"135\" r=\"17\" fill=\"#e8f1fb\" stroke=\"#111\" stroke-width=\"1.5\"/>\n<text x=\"150\" y=\"139\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">P3</text>\n<circle cx=\"250\" cy=\"90\" r=\"17\" fill=\"#e8f1fb\" stroke=\"#111\" stroke-width=\"1.5\"/>\n<text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">P4</text>\n<circle cx=\"50\" cy=\"135\" r=\"17\" fill=\"#e8f1fb\" stroke=\"#111\" stroke-width=\"1.5\"/>\n<text x=\"50\" y=\"139\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">P5</text>\n<polyline points=\"67.0,40.0 133.0,40.0\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"133.0,40.0 125.8,36.5 125.8,43.5\" fill=\"#b3261e\"/>\n<polyline points=\"150.0,57.0 150.0,118.0\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"150.0,118.0 153.5,110.8 146.5,110.8\" fill=\"#b3261e\"/>\n<polyline points=\"137.7,123.3 62.3,51.7\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"62.3,51.7 65.1,59.2 69.9,54.1\" fill=\"#b3261e\"/>\n<polyline points=\"165.5,128.0 234.5,97.0\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"234.5,97.0 226.5,96.8 229.4,103.1\" fill=\"#b3261e\"/>\n<polyline points=\"234.8,82.4 165.2,47.6\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"165.2,47.6 170.1,53.9 173.2,47.7\" fill=\"#b3261e\"/>\n<polyline points=\"50.0,118.0 50.0,57.0\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"1.5\"/>\n<polygon points=\"50.0,57.0 46.5,64.2 53.5,64.2\" fill=\"#b3261e\"/>\n</g>\n</svg>\n\nEdges: P1→P2, P2→P3, P3→P1, P3→P4, P4→P2, P5→P1.\n\nThe system removes the deadlock by aborting exactly **one** process. Aborting which of the following processes is enough?",
+      "options": [
+        "P1",
+        "P2",
+        "P3",
+        "P5"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "Cycles: P1→P2→P3→P1 and P2→P3→P4→P2.\n\nThe victim must be on **both** cycles: P2 or P3.\n\n- P1: the cycle P2→P3→P4→P2 remains.\n- P5: it is on no cycle. It waits for P1, but nobody waits for it.\n- P4 (not an option) would leave P1→P2→P3→P1.\n\n**Common mistake:** finding only the first cycle."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has two resource types X and Y.\n\n|  | Allocation X Y | Max X Y |\n|:-:|:-:|:-:|\n| A | 2 1 | 4 4 |\n| B | 1 0 | 3 2 |\n| C | 1 2 | 5 3 |\n| D | 3 1 | 5 2 |\n\nAt the moment 1 unit of Y is free. The smallest number of free units of X for which the state is safe is ______.",
+      "answer": {
+        "min": 2,
+        "max": 2
+      },
+      "solution": "Need: A = (2, 3), B = (2, 2), C = (4, 1), D = (2, 1).\n\nEvery process needs at least 2 of X, so with 0 or 1 nobody can start.\n\nWith 2 free units of X, Work = (2, 1):\n\n| Process | Work after it |\n|:-:|:-:|\n| D | 5 2 |\n| C | 6 4 |\n| A | 8 5 |\n| B | 9 5 |\n\nAll finish, so 2 is enough.\n\n**Common mistake:** giving 4, because C needs it. C can wait until D has released its units."
+    },
+    {
+      "no": 12,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "No unit of the resource types X, Y, Z is free. The table shows what each process holds and what it is waiting for now.\n\n|  | Allocation X Y Z | Request X Y Z |\n|:-:|:-:|:-:|\n| P1 | 1 0 0 | 0 0 0 |\n| P2 | 0 1 0 | 1 0 1 |\n| P3 | 1 0 0 | 1 0 0 |\n| P4 | 0 0 1 | 0 1 0 |\n| P5 | 1 0 0 | 2 0 0 |\n\nWhich processes are deadlocked?",
+      "options": [
+        "None",
+        "Only P2 and P4",
+        "Only P2, P4 and P5",
+        "P2, P3, P4 and P5"
+      ],
+      "answer": "B",
+      "solution": "- P1 waits for nothing. It ends: Work = (1, 0, 0).\n- P3 needs (1, 0, 0). It ends: Work = (2, 0, 0).\n- P5 needs (2, 0, 0). It ends: Work = (3, 0, 0).\n- P2 needs a Z, which only P4 holds. P4 needs a Y, which only P2 holds.\n\nSo P2 and P4 are deadlocked.\n\n- A: P2 and P4 wait for each other, so there is a deadlock.\n- C: P5 can go after P1 and P3 have released their units.\n- D: P3 can go as soon as P1 has ended."
+    },
+    {
+      "no": 13,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Four processes each lock two mutexes in the given order, work, and then release both.\n\n- P1: A, then B\n- P2: B, then C\n- P3: C, then D\n- P4: D, then A\n\nA deadlock is possible. Which of the following changes, each made alone, make(s) a deadlock impossible?",
+      "options": [
+        "P4 locks A first, then D",
+        "P1 locks B first, then A",
+        "Every process locks its two mutexes in the opposite order",
+        "Before its first lock each process does `wait(Z)`, and after its last release `signal(Z)`; Z is a counting semaphore with the value 3"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "Draw an edge from the first to the second mutex: A→B→C→D→A. The cycle is the danger.\n\n- **A:** A→D instead of D→A. The order A, B, C, D fits all: no cycle.\n- **B:** B→A, B→C, C→D, D→A. The order B, C, D, A fits all: no cycle.\n- **C:** all four edges turn round: B→A, C→B, D→C, A→D. It is again a cycle: deadlock possible.\n- **D:** only three processes can hold mutexes. A circle needs all four, so it cannot close.\n\n**Common mistake:** thinking that C helps because every process changes."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has 12 resources R0 to R11, one instance each, and $k$ processes P0 to P(k−1), with $k \\le 12$. Process Pi first requests R$i$ and then, while holding it, R$((i + 3) \\bmod 12)$. It releases both at the end. The smallest $k$ for which a deadlock is possible is ______.",
+      "answer": {
+        "min": 10,
+        "max": 10
+      },
+      "solution": "Edges go from $i$ to $(i+3) \\bmod 12$. They form three separate cycles:\n\n- 0 → 3 → 6 → 9 → 0\n- 1 → 4 → 7 → 10 → 1\n- 2 → 5 → 8 → 11 → 2\n\nA cycle is complete only if **all** its processes exist. The first one needs P0, P3, P6 and P9, so P9 must exist: $k = 10$.\n\n**Common mistake:** answering 4, the length of the cycle. P0 to P3 do not form a cycle."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system with 13 identical units of one resource type uses Banker's algorithm.\n\n|  | Holds | Maximum |\n|:-:|:-:|:-:|\n| A | 4 | 9 |\n| B | 2 | 4 |\n| C | 3 | 8 |\n\nThe largest request of process **A** that is granted at once, in units, is ______.",
+      "answer": {
+        "min": 2,
+        "max": 2
+      },
+      "solution": "Free: $13 - 9 = 4$. Need: A = 5, B = 2, C = 5.\n\nIf A gets $r$ units, $4 - r$ are free and A needs $5 - r$.\n\n- **r = 2:** free 2. B (2) finishes: 4 free. A (3) finishes: $4 + 6 = 10$ free. C (5) finishes. Safe.\n- **r = 3:** free 1. B needs 2, A needs 2, C needs 5. Nobody can finish: unsafe.\n\nSo the answer is 2.\n\n**Common mistake:** answering 4, because 4 units are free and A may still ask for 5."
+    }
+  ]
+}
