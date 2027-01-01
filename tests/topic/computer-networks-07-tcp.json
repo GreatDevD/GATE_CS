@@ -1,0 +1,204 @@
+{
+  "title": "TCP",
+  "topic": "10.07",
+  "durationMinutes": 45,
+  "instructions": "15 questions: 5 easy, 7 at GATE level, 3 tough. MCQ has negative marks. MSQ and NAT have none. TCP follows the Reno rules if nothing else is said.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A frame needs 5 ms to be put on the link. The propagation delay is 10 ms. What is the efficiency of stop and wait? Ignore the size of the ACK.",
+      "options": [
+        "10%",
+        "20%",
+        "33.3%",
+        "50%"
+      ],
+      "answer": "B",
+      "solution": "$a = 10/5 = 2$. $\\eta = 1/(1 + 2a) = 1/5 = 20\\%$.\n\n**Common mistake:** counting the propagation delay only once, which gives $1/3$."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A selective repeat protocol uses 6 bits for the sequence number. What is the largest possible sender window?",
+      "answer": {
+        "min": 32,
+        "max": 32
+      },
+      "solution": "SR: $2^{m-1} = 2^5 = 32$.\n\n**Common mistake:** using the rule of go back N, $2^6 - 1 = 63$."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A TCP segment has the sequence number 4000 and carries 600 bytes of data. All bytes before it have arrived. Which acknowledgement number does the receiver send?",
+      "options": [
+        "4001",
+        "4599",
+        "4600",
+        "4601"
+      ],
+      "answer": "C",
+      "solution": "The segment has the bytes 4000 to 4599. The ACK names the next byte expected: 4600.\n\n**Common mistake:** naming the last byte received (4599)."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of these TCP segments use a sequence number, although they carry no data?",
+      "options": [
+        "SYN",
+        "Pure ACK",
+        "ACK that announces a new window size",
+        "FIN"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "SYN and FIN use one number each. A pure ACK and a window update (also a pure ACK) use none.\n\n**Common mistake:** counting a number for each ACK."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "What does the receive window (rwnd) in TCP protect?",
+      "options": [
+        "The buffer of the receiver",
+        "The buffers of the routers",
+        "The send buffer of the sender",
+        "The bandwidth of the slowest link"
+      ],
+      "answer": "A",
+      "solution": "rwnd is the free buffer space of the receiver, so it is flow control. The network is protected by cwnd, which the sender calculates.\n\n**Common mistake:** mixing up rwnd and cwnd."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Go back N is used on a 2 Mbps link with a one-way propagation delay of 45 ms. The frames have 1500 bytes (1 Mbps = $10^6$ bits/s). The ACKs are negligibly small. What is the minimum number of bits of the sequence number for 100% utilization?",
+      "answer": {
+        "min": 5,
+        "max": 5
+      },
+      "solution": "$t_t = 12000/(2 \\times 10^6) = 6$ ms. $W = 1 + 2 \\times 45/6 = 16$.\n\nGBN needs $16 + 1 = 17$ numbers, so $\\lceil \\log_2 17 \\rceil = 5$ bits.\n\n**Common mistake:** forgetting the $+1$. 16 numbers would give 4 bits."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A TCP connection starts with cwnd = 1 MSS and ssthresh = 16 MSS. During the 7th transmission 3 duplicate ACKs are received (Reno, without the temporary increase of fast recovery). What is cwnd in MSS during the 10th transmission?",
+      "answer": {
+        "min": 11,
+        "max": 11
+      },
+      "solution": "Transmissions 1 to 7: 1, 2, 4, 8, 16, 17, **18**.\n\n3 duplicate ACKs at 18: ssthresh $= 9$ and cwnd $= 9$. Then additive increase.\n\nTransmissions 8 to 10: 9, 10, **11**.\n\n**Common mistake:** starting again with 1 MSS. That happens only after a timeout (and in Tahoe)."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "The MSS of a TCP connection is 1 KB and the RTT is 50 ms. A timeout occurs when cwnd is 28 KB. After how many milliseconds from the restart with 1 KB does cwnd reach 20 KB, if no more segments are lost?",
+      "answer": {
+        "min": 500,
+        "max": 500
+      },
+      "solution": "ssthresh $= 14$ KB.\n\n1 → 2 → 4 → 8 → 14: 4 RTTs. 14 → 20: 6 RTTs.\n\nTotal 10 RTTs $= 500$ ms.\n\n**Common mistake:** doubling from 8 to 16. cwnd stops at ssthresh = 14."
+    },
+    {
+      "no": 9,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Client A opens a TCP connection to server B. The SYN of A has seq = 700, the SYN + ACK of B has seq = 300. After the handshake, A sends 100 bytes in one segment. Then B sends 50 bytes in one segment that also acknowledges the data of A. Which statements are true?",
+      "options": [
+        "The data segment of A has seq = 701 and ack = 301",
+        "The data segment of B has ack = 801",
+        "The data segment of B has seq = 300",
+        "If A acknowledges the data of B, the ack number is 351"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- The data of A starts at 701 (700 was used by the SYN) and ends at 800.\n- B acknowledges with 801. Its data starts at 301 and ends at 350.\n- So the next ACK of A has the number 351.\n- C is wrong: the data of B has seq = 301, because 300 was used by the SYN.\n\n**Common mistake:** forgetting that each SYN uses one number."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A transport protocol numbers every byte. It runs on a 400 Mbps link (1 Mbps = $10^6$ bits/s), and a segment can live for at most 90 seconds. What is the minimum number of bits of the sequence number field so that the numbers do not repeat in this time?",
+      "answer": {
+        "min": 33,
+        "max": 33
+      },
+      "solution": "$400 \\times 10^6/8 = 5 \\times 10^7$ bytes/s. In 90 s: $4.5 \\times 10^9$ bytes.\n\n$2^{32} = 4.29 \\times 10^9$ is too small, so 33 bits.\n\n**Common mistake:** using bits instead of bytes (gives 36)."
+    },
+    {
+      "no": 11,
+      "type": "NAT",
+      "marks": 2,
+      "question": "In TCP the estimated RTT is 40 ms and the estimated deviation is 6 ms. The next ACK arrives after 60 ms. Use Jacobson's algorithm with $\\alpha = 0.75$ as the weight of the old value for the RTT and for the deviation. What is the new timeout value in ms?",
+      "answer": {
+        "min": 83,
+        "max": 83
+      },
+      "solution": "Deviation measured with the old RTT: $|60 - 40| = 20$.\n\nRTT $= 0.75 \\times 40 + 0.25 \\times 60 = 45$.\n\n$D = 0.75 \\times 6 + 0.25 \\times 20 = 9.5$.\n\nTO $= 45 + 4 \\times 9.5 = 83$ ms.\n\n**Common mistake:** calculating the deviation with the new RTT (45)."
+    },
+    {
+      "no": 12,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Host A sends to host B over TCP. Which statements are true?",
+      "options": [
+        "If cwnd is larger than 0, A can always send new data, even if rwnd is 0",
+        "If rwnd is 0, A sends a small probe from time to time",
+        "If rwnd is 8 KB and cwnd is 6 KB, A can have at most 6 KB without an ACK",
+        "After 3 duplicate ACKs, Reno always starts again with cwnd = 1 MSS"
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "solution": "- A is wrong: if rwnd is 0, the sender stops, even if cwnd is large.\n- B is right: this is the persistence timer. It prevents a deadlock.\n- C is right: swnd = min(rwnd, cwnd).\n- D is wrong: with 3 duplicate ACKs, cwnd becomes ssthresh (Reno). It is 1 MSS after a timeout.\n\n**Common mistake:** thinking that the lost message \"window is open again\" is repeated by the receiver."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A selective repeat protocol is used on a link. A data frame needs 4 ms to be transmitted and an ACK frame 2 ms. The one-way propagation delay is 30 ms. What is the smallest sender window for a link utilization of at least 80%?",
+      "answer": {
+        "min": 14,
+        "max": 14
+      },
+      "solution": "Time until the first ACK has arrived: $4 + 30 + 2 + 30 = 66$ ms.\n\n$\\dfrac{4W}{66} \\ge 0.8$ gives $W \\ge 13.2$, so 14.\n\n**Common mistake:** ignoring the time of the ACK gives $W \\ge 12.8$ and the wrong answer 13."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Go back 3 is used to send 10 packets, numbered 1 to 10. Every 4th transmission is lost (repeated packets are counted as transmissions, ACKs are never lost). After a lost packet, the sender still sends the rest of its window, and then goes back to the lost packet. How many transmissions are needed in total?",
+      "answer": {
+        "min": 27,
+        "max": 27
+      },
+      "solution": "The lost transmissions are number 4, 8, 12, … (bold):\n\n- 1 2 3 **4** 5 6\n- 4 **5** 6 7\n- 5 **6** 7 8\n- 6 **7** 8 9\n- 7 **8** 9 10\n- 8 **9** 10\n- 9 10\n\nTotal: 6 + 4 + 4 + 4 + 4 + 3 + 2 = 27.\n\n**Common mistake:** repeating only the lost packet, as in selective repeat."
+    },
+    {
+      "no": 15,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A TCP connection runs over a 10 Mbps path (1 Mbps = $10^6$ bits/s) with an RTT of 80 ms. The receiver announces a window of 40000 bytes, and cwnd is larger than this all the time. Which statement is true?",
+      "options": [
+        "The throughput is 10 Mbps, because cwnd is large enough",
+        "The throughput is 4 Mbps, and a window of 50000 bytes would be enough for 10 Mbps",
+        "The throughput is 5 Mbps, and a window of 65535 bytes would be enough for 10 Mbps",
+        "The throughput is 4 Mbps, and 10 Mbps is possible only with the window scale option"
+      ],
+      "answer": "D",
+      "solution": "The sender can send 40000 bytes per RTT: $320000/0.08 = 4$ Mbps.\n\nFor 10 Mbps it needs $10^7 \\times 0.08/8 = 100000$ bytes. This is more than 65535, so the window scale option is necessary.\n\n**Common mistake:** thinking that the field can hold any size. It has 16 bits."
+    }
+  ]
+}

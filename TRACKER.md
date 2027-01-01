@@ -480,7 +480,7 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 6 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 7 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
@@ -491,7 +491,7 @@ Corrections to the PDF:
 | 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | yes | yes | – | done |
 | 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code (Background) | 39–45 | 10.03 | yes | yes | yes | done |
 | 7 | Delays in a network | 46 | 10.02 | yes | yes | yes | done |
-| 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | | | | next |
+| 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | yes | yes | yes | done |
 | 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 65–75 | 10.04 | yes | yes | yes | done |
 | 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | yes | yes | yes | done |
 | 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | yes | yes | yes | done |
@@ -500,15 +500,15 @@ Corrections to the PDF:
 | 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | yes | yes | yes | done |
 | 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background) | yes | – | – | done |
 | 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | yes | yes | yes | done |
-| 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | todo |
-| 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | | | | todo |
-| 19 | UDP | 170–171 | 10.07 | | | | todo |
-| 20 | Congestion graphs, TCP timers, leaky and token bucket, chapter summary | 171–179 | 10.07 | | | | todo |
+| 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | next |
+| 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | yes | yes | yes | done |
+| 19 | UDP | 170–171 | 10.07 (Background) | yes | – | – | done |
+| 20 | Congestion graphs, TCP timers, leaky and token bucket, chapter summary | 171–179 | 10.07 (traffic shaping: Background) | yes | yes | yes | done |
 | 21 | DNS | 180–185 | 10.09 | | | | todo |
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 8 and 17 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 17 and 21 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -653,3 +653,35 @@ Corrections to the PDF:
 | 124 | ARP reply figure: MAC starts with yz | zy:wx:uv:st:qr:op, as in the text |
 | 125 | DHCP needs no relay agent | It needs one if the server is in another network |
 | 126 | ICMP figure has the caption of ARP | ICMP error messages |
+
+### 10.07 record
+
+- Pages 46–65, 83–84 and 153–179 viewed as images. Points in the checklist: 222. Covered: 222 (checked by script). All practice questions, examples, Concept Building Exercises, "Rack Your Brain" boxes and the PYQs of this topic are written in full with solutions.
+- PYQs on these pages that belong to other topics are already there: bit stuffing (p. 46) in 10.03, bridge and router (p. 83) in 10.04, IPv4 fragment (p. 170) in 10.06.
+- In "Background" without test questions, because the 2027 syllabus does not name them: UDP, leaky bucket, token bucket.
+- Extra points added: throughput and bandwidth-delay product, window scale, Tahoe and Reno, sawtooth, SACK, Nagle and Clark, PYQs of 2009 (two linked), 2012, 2014 Set 1 (two), 2015 Set 1, 2015 Set 2, 2015 Set 3, 2016 Set 1 (two), 2018 (two), 2021 Set 1, 2021 Set 2, 2022, 2023, 2024 Set 1 and 2024 Set 2.
+- GATE 2009, second linked question: published solutions say 18 ms, the strict calculation with piggybacking gives 20 ms. The official key was not checked; the note says so.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 56 | The window slides after sending packet 0 | After its ACK |
+| 58, 84 | "Maximum sequence number" ≥ N + 1 | Number of sequence numbers; the largest one is N |
+| 58 | Bits = log2(N + 1) | Rounded up |
+| 59 | "Packets which need to retransmit are 16" | 16 transmissions in total, 8 of them repeated |
+| 59, 61, 65 | Efficiency N/(1 + 2a) | At most 1 |
+| 63, 64 | After a duplicate frame the receiver sends a NAK | It discards the frame and sends its ACK again |
+| 155 | PSH in the figure: "urgent pointer is valid" | Push the data to the application |
+| 156 | Bits = log2(180 × B) with B in MBps | B must be in bytes/s: log2(180 × 10^6 × B) |
+| 157 | The data "fails in CRC integrity" | TCP uses a checksum, not a CRC |
+| 157 | Connection-oriented means that the path is reserved | Only the end hosts keep the connection |
+| 158 | Window 10000 in the first figure | 29200, as in the text |
+| 160 | Third segment: seq = 11 | 12, because the SYN used 11 |
+| 162, 163 | ACK of the server: seq = 71 | 72 |
+| 164 | Last ACK: seq = 23 | 24, because the FIN used 23 |
+| 168 | Congestion avoidance: +1 MSS after every ACK | +1 MSS per RTT |
+| 171 | Graph label "MSS = 14 KB" | cwnd = 14 KB |
+| 172 | Additive increase goes on up to the MSS | Up to rwnd or a loss |
+| 176 | Karn: the timeout need not be found | The RTT of repeated segments is not used, the timeout is doubled |
+| 178 | "There are 50 tokens" | 50 tokens per unit of time |
