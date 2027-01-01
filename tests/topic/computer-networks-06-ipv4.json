@@ -1,0 +1,210 @@
+{
+  "title": "IPv4",
+  "topic": "10.06",
+  "durationMinutes": 45,
+  "instructions": "15 questions: 5 easy, 7 at GATE level, 3 tough. MCQ has negative marks. MSQ and NAT have none. Header sizes are given in the questions.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A host has the address 172.20.93.200/19. What is its network address?",
+      "options": [
+        "172.20.93.0",
+        "172.20.0.0",
+        "172.20.64.0",
+        "172.20.80.0"
+      ],
+      "answer": "C",
+      "solution": "/19 ends in the third octet, where the step is $2^{24-19} = 32$. Networks start at 0, 32, 64, 96.\n\n93 lies in 64 to 95, so the network is 172.20.64.0.\n\n**Common mistake:** using the default /16 of class B (172.20.0.0)."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "The header of an IPv4 datagram has HLEN = 8 and a total length field of 500. How many bytes of data does it carry?",
+      "answer": {
+        "min": 468,
+        "max": 468
+      },
+      "solution": "Header $= 8 \\times 4 = 32$ bytes. Data $= 500 - 32 = 468$ bytes.\n\n**Common mistake:** always subtracting 20 (gives 480)."
+    },
+    {
+      "no": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "An IPv4 datagram arrives with MF = 1 and fragment offset = 0. What is it?",
+      "options": [
+        "The first fragment of a datagram",
+        "A datagram that was not fragmented",
+        "The last fragment of a datagram",
+        "An invalid datagram"
+      ],
+      "answer": "A",
+      "solution": "Offset 0: no data before it. MF = 1: more fragments follow. So it is the first fragment.\n\n**Common mistake:** mixing it up with MF = 0 and offset 0, which is a datagram that was not fragmented."
+    },
+    {
+      "no": 4,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of these are private IPv4 addresses?",
+      "options": [
+        "172.31.4.9",
+        "172.32.1.1",
+        "10.200.0.7",
+        "192.169.1.1"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "172.16.0.0/12 covers 172.16.0.0 to 172.31.255.255, and 10.0.0.0/8 covers all addresses with the first octet 10.\n\n172.32.1.1 is just outside the range. 192.169.1.1 is not in 192.168.0.0/16.\n\n**Common mistake:** taking all of 172.x.x.x as private."
+    },
+    {
+      "no": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "Who puts the fragments of an IPv4 datagram together again?",
+      "options": [
+        "The router that fragmented it",
+        "The next router with a larger MTU",
+        "The last router before the destination",
+        "The destination host"
+      ],
+      "answer": "D",
+      "solution": "Fragments may take different routes, so only the destination host is sure to see all of them.\n\n**Common mistake:** thinking that the next router with a large MTU does it."
+    },
+    {
+      "no": 6,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An IPv4 datagram with a total length of 3000 bytes and a 20 byte header is sent over a link with an MTU of 630 bytes. Every fragment has a 20 byte header. What is the value of the fragment offset field in the last fragment?",
+      "answer": {
+        "min": 304,
+        "max": 304
+      },
+      "solution": "$630 - 20 = 610$, and the next lower multiple of 8 is 608.\n\nData $= 2980$ bytes, $\\lceil 2980/608 \\rceil = 5$ fragments.\n\nLast offset $= 4 \\times 608/8 = 304$.\n\n**Common mistake:** using 610 bytes per fragment (gives 305)."
+    },
+    {
+      "no": 7,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "A router has this forwarding table:\n\n| Prefix | Interface |\n|---|:-:|\n| 150.40.0.0/14 | 1 |\n| 150.42.0.0/15 | 2 |\n| 150.43.128.0/17 | 3 |\n| 0.0.0.0/0 | 4 |\n\nOn which interface does it forward a packet to 150.43.100.5?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "solution": "- /14: second octet 40 to 43, matches.\n- /15: 42 to 43, matches.\n- /17: 150.43.128.0 to 150.43.255.255. The third octet 100 is below 128, so no match.\n- /0 matches always.\n\nThe longest match is /15: interface 2.\n\n**Common mistake:** taking /17 because 150.43 looks the same."
+    },
+    {
+      "no": 8,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Which of these groups of networks can be replaced by exactly one CIDR block without any additional addresses?",
+      "options": [
+        "190.5.12.0/24, 190.5.13.0/24, 190.5.14.0/24, 190.5.15.0/24",
+        "190.5.14.0/24, 190.5.15.0/24, 190.5.16.0/24, 190.5.17.0/24",
+        "190.5.8.0/24, 190.5.9.0/24, 190.5.10.0/24",
+        "190.5.8.0/23, 190.5.10.0/23"
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "solution": "- A: 4 networks /24, and 12 is a multiple of 4: 190.5.12.0/22.\n- B: contiguous, but 14 is not a multiple of 4.\n- C: 3 networks, not a power of 2.\n- D: 2 networks /23, and the third octet 8 is a multiple of 4 (the joined size): 190.5.8.0/22.\n\n**Common mistake:** checking only that the networks are contiguous."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 2,
+      "question": "An organisation has the block 130.60.0.0/16 and divides it into subnets of equal size. Each subnet must have room for at least 500 hosts. What is the largest possible number of subnets?",
+      "answer": {
+        "min": 128,
+        "max": 128
+      },
+      "solution": "500 hosts need $500 + 2 = 502$ addresses, so $2^9 = 512$: 9 host bits.\n\nSubnet bits $= 16 - 9 = 7$, so $2^7 = 128$ subnets.\n\n**Common mistake:** dividing $65536/500$, or using 8 host bits."
+    },
+    {
+      "no": 10,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A NAT router connects a private network to the Internet. Many inner hosts share one public address. A datagram with a TCP segment goes from an inner host to an outside server. It is not fragmented and has no options. Which fields are different when it leaves the NAT router?",
+      "options": [
+        "Source IP address",
+        "Destination IP address",
+        "TTL",
+        "Header checksum"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "solution": "- The source address becomes the public address.\n- The TTL is reduced by 1, because the NAT router is also a router.\n- The header checksum is calculated again, because the address and the TTL changed.\n- The destination address stays the same. NAT changes it only for packets that come in.\n\n**Common mistake:** forgetting that the NAT router also reduces the TTL."
+    },
+    {
+      "no": 11,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "Host P has the address 10.5.66.20 with the mask 255.255.192.0. Host Q has the address 10.5.130.9 with the mask 255.255.0.0. Each host uses its own mask to decide if the other host is in its own network. Which statement is true?",
+      "options": [
+        "Both think that the other host is in their own network",
+        "Neither thinks that the other host is in its own network",
+        "Only Q thinks that the other host is in its own network",
+        "Only P thinks that the other host is in its own network"
+      ],
+      "answer": "C",
+      "solution": "P uses /18 (step 64 in the third octet): P is in 10.5.64.0. Q AND mask of P gives 10.5.128.0. Different, so P sends to its router.\n\nQ uses /16: 10.5.0.0 for both addresses. Equal, so Q sends directly.\n\n**Common mistake:** using the mask of the other host for the comparison."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A fragment has HLEN = 6, total length = 744, fragment offset = 180 and MF = 1. What is the fragment offset value of the next fragment of the same datagram?",
+      "answer": {
+        "min": 270,
+        "max": 270
+      },
+      "solution": "Data $= 744 - 24 = 720$ bytes, which is $720/8 = 90$ units.\n\nNext offset $= 180 + 90 = 270$.\n\n**Common mistake:** subtracting 20 instead of $6 \\times 4 = 24$ for the header."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A datagram with 2000 bytes of data and a 20 byte header passes through a network with an MTU of 1020 bytes, then through one with an MTU of 420 bytes. Every fragment has a 20 byte header. How many fragments arrive at the destination?",
+      "answer": {
+        "min": 6,
+        "max": 6
+      },
+      "solution": "**First network:** 1000 bytes of data per fragment ($8 \\times 125$). 2 fragments with 1000 bytes each.\n\n**Second network:** 400 bytes per fragment ($8 \\times 50$). Each 1000 becomes $400 + 400 + 200$, so 3 pieces.\n\nTotal $2 \\times 3 = 6$.\n\n**Common mistake:** dividing the original data directly: $2000/400 = 5$. Routers do not join fragments in between."
+    },
+    {
+      "no": 14,
+      "type": "MCQ",
+      "marks": 2,
+      "question": "An ISP owns 60.80.64.0/20. It gives half of it to X, a quarter to Y and an eighth to Z, and keeps the rest. Which allocation is valid?",
+      "options": [
+        "X 60.80.72.0/21, Y 60.80.72.0/22, Z 60.80.64.0/23",
+        "X 60.80.64.0/21, Y 60.80.76.0/22, Z 60.80.74.0/23",
+        "X 60.80.68.0/21, Y 60.80.64.0/22, Z 60.80.76.0/23",
+        "X 60.80.64.0/21, Y 60.80.72.0/22, Z 60.80.80.0/23"
+      ],
+      "answer": "B",
+      "solution": "Sizes: X is a /21 (8 in the third octet), Y a /22 (4), Z a /23 (2). The block covers the third octets 64 to 79.\n\n- A: Y (72 to 75) is inside X (72 to 79).\n- **B:** X 64 to 71, Y 76 to 79, Z 74 to 75. Aligned, no overlap.\n- C: 68 is not a multiple of 8, so X is not a valid /21.\n- D: Z (80 to 81) is outside the block.\n\n**Common mistake:** checking only the sizes and not overlap and alignment."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A UDP datagram with 3992 bytes of user data is sent over a link with an MTU of 820 bytes. The UDP header has 8 bytes and every IP header has 20 bytes. What is the total number of bytes (data and IP headers) of all IP fragments together?",
+      "answer": {
+        "min": 4100,
+        "max": 4100
+      },
+      "solution": "IP data $= 3992 + 8 = 4000$ bytes.\n\nPer fragment $820 - 20 = 800 = 8 \\times 100$ bytes. $4000/800 = 5$ fragments.\n\nTotal $= 4000 + 5 \\times 20 = 4100$ bytes.\n\n**Common mistake:** adding a UDP header to each fragment. Only the first fragment carries it."
+    }
+  ]
+}

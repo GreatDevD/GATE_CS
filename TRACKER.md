@@ -443,7 +443,7 @@ Corrections to the PDF:
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
-**Progress: 5 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
+**Progress: 6 of 9 syllabus topics done.** The table uses PDF page numbers. The number printed on a page is the same up to page 21, one higher from page 22, two higher from page 85 and three higher from page 150. Page 193 is blank.
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|---|
@@ -454,14 +454,14 @@ Corrections to the PDF:
 | 5 | Framing: character, byte and bit stuffing | 36–39, 46 (PYQ) | 10.03 (Background) | yes | yes | – | done |
 | 6 | Error control: parity, Hamming distance, CRC, checksum, Hamming code (Background) | 39–45 | 10.03 | yes | yes | yes | done |
 | 7 | Delays in a network | 46 | 10.02 | yes | yes | yes | done |
-| 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | | | | todo |
+| 8 | Flow control: stop and wait, Go Back N, selective repeat, comparison table | 46–65, 83–84 (summary) | 10.07 | | | | next |
 | 9 | Medium access: ALOHA, CSMA, CSMA/CD, polling, token, TDMA, FDMA | 65–75 | 10.04 | yes | yes | yes | done |
 | 10 | Ethernet, connecting devices, chapter summary | 76–84 | 10.04 | yes | yes | yes | done |
-| 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | | | | next |
-| 12 | Network address translation | 100–102 | 10.06 | | | | todo |
-| 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | | | | todo |
-| 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | | | | todo |
-| 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background; ICMP basics needed) | | | | todo |
+| 11 | IP addressing: classful, CIDR, subnetting, supernetting | 85–99, 105–107 | 10.06 | yes | yes | yes | done |
+| 12 | Network address translation | 100–102 | 10.06 | yes | yes | yes | done |
+| 13 | IPv6 addresses and header | 102–105, 119 | 10.06 (Background) | yes | – | – | done |
+| 14 | IPv4 datagram, fragmentation, reassembly | 107–122 | 10.06 | yes | yes | yes | done |
+| 15 | ARP, RARP, BOOTP, ICMP | 122–129 | 10.06 (Background) | yes | – | – | done |
 | 16 | Flooding, static and dynamic routing, distance vector, link state, chapter summary | 130–149 | 10.05 | yes | yes | yes | done |
 | 17 | Transport layer, ports, socket address | 150–152 | 10.08 | | | | todo |
 | 18 | TCP: segment, connection, flow and congestion control | 153–169 | 10.07 | | | | todo |
@@ -471,7 +471,7 @@ Corrections to the PDF:
 | 22 | HTTP | 185–187 | 10.09 | | | | todo |
 | 23 | FTP, e-mail (SMTP, POP3, IMAP4), chapter summary | 188–192 | 10.09 (Background) | | | | todo |
 
-Page ranges of rows 8, 11 to 15 and 17 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
+Page ranges of rows 8 and 17 to 23 come from the first pass over the text. Confirm them when the topic is read page by page. Sliding window protocols are not named in the data link part of the 2027 syllabus; they go to 10.07 because TCP flow control is built on them.
 
 ### Syllabus points missing from the PDF
 
@@ -580,3 +580,39 @@ Corrections to the PDF:
 | 147 | Distance vector chooses the least number of hops | Only RIP does; in general it uses the least cost, as in the PDF's own example |
 | 148 | Path vector is an intradomain routing | Interdomain; in the figure the label at DVR and LSR must be "intradomain" |
 | 149 | Classful addressing divides the address space into blocks of variable length | Classless addressing does (to be used in 10.06) |
+
+### 10.06 record
+
+- Pages 85–129, the router solicitation figure of p. 130 and the addressing lines of p. 149 viewed as images. Points in the checklist: 279. Covered: 279 (checked by script). All practice questions, Concept Building Exercises, examples, "Rack Your Brain" boxes and the 4 PYQs are written in full with solutions.
+- In "Background" without test questions, because the 2027 syllabus does not name them: ARP, RARP, BOOTP, DHCP, ICMP and IPv6.
+- Extra points added: longest prefix match, same-network test with the own mask, VLSM steps, changes made by NAT, smallest covering block, PYQs of 2012, 2014 Set 3 (two), 2015 Set 3, 2016 Set 1, 2018, 2024 Set 1 and 2024 Set 2.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 87 | 0.0.0.0 is reserved for broadcasting | It means "this host"; the broadcast is 255.255.255.255 |
+| 90 | Classes A, B, C are for reserved addresses | Unicast addresses |
+| 92 | Q4: "1.122.10.5"; Q5: "power of 10" | 122.10.5; power of 2 (2^10) |
+| 93 | "Signal network" | Single network |
+| 96 | ICANA | ICANN |
+| 98 | Mask 255.255.192.0.0 | 255.255.192.0 |
+| 102 | NAT table, Q10: the answer arrives with the private destination | Outside it has the public address and port 4000; NAT changes it to 192.168.22.1, port 2456 |
+| 103 | IPv6: "8 octets", "hexagonal" | 8 groups of 2 bytes, hexadecimal |
+| 106 | 255.255.255.128 has 6 host bits | 7 host bits, 126 hosts |
+| 108 | Largest datagram 65,536 | 65,535 |
+| 109 | HLEN 2 means a header of 8 bytes | Invalid, the minimum is 5 (20 bytes) |
+| 110 | HLEN 7: 1 byte of options; routers reassemble | 8 bytes of options; only the destination reassembles |
+| 112 | Fields changed by every router: TTL, offset, lengths, options | Always TTL and checksum; length, MF and offset only when fragmenting |
+| 113 | Address must not change until the packet reaches the source | Until the destination (without NAT) |
+| 113 | M = 0 can be a first, last or middle fragment | The last or the only one |
+| 114 | MF = 0 and offset = 0 is invalid | A datagram that is not fragmented |
+| 114 | PYQ 2013 option (c): 2750 | 2759 |
+| 117 | Third fragment: total length 500 | 60 (40 + 20) |
+| 118 | Fragments I and II have 500 data bytes, last pieces 148 | 480 data bytes, last pieces 128 |
+| 119 | IPv6 header figure is called IPv4 header | IPv6 header |
+| 120, 122 | Original datagram has offset 875 | 0 |
+| 121 | Last data = 7000 − 4 × 1480 = 1040 | 6980 − 4 × 1480 = 1060 |
+| 124 | ARP reply figure: MAC starts with yz | zy:wx:uv:st:qr:op, as in the text |
+| 125 | DHCP needs no relay agent | It needs one if the server is in another network |
+| 126 | ICMP figure has the caption of ARP | ICMP error messages |
