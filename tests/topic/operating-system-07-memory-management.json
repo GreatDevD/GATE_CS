@@ -1,0 +1,204 @@
+{
+  "title": "Memory Management",
+  "topic": "08.07",
+  "durationMinutes": 45,
+  "instructions": "GATE-style practice questions: 5 easy, 7 at GATE level, 3 tough.",
+  "questions": [
+    {
+      "no": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "The OS wants to compact memory while processes are running. Which address binding do the processes need?",
+      "options": [
+        "Compile-time binding",
+        "Load-time binding",
+        "Any binding, if the libraries are linked dynamically",
+        "Execution-time binding"
+      ],
+      "answer": "D",
+      "solution": "Compaction moves processes that have already started. Their physical addresses change, so the mapping must be done again at **every access**: execution-time binding with hardware support (base register or MMU).\n\n- A: the absolute addresses in the file would be wrong after the move.\n- B: the loader fixes the addresses once; a move would need a new loading.\n- C: linking decides which library code is used, not where the process lies.\n\n**Common mistake:** choosing load time, because the addresses there are called \"relocatable\". They can be relocated only while loading."
+    },
+    {
+      "no": 2,
+      "type": "NAT",
+      "marks": 1,
+      "question": "A system has 30-bit logical addresses, byte-addressable memory and pages of 8 KB. A page table entry needs 4 bytes. The size of a one-level page table is ______ KB.",
+      "answer": {
+        "min": 512,
+        "max": 512
+      },
+      "solution": "Offset: 8 KB = $2^{13}$, so 13 bits. Pages: $2^{30-13} = 2^{17}$.\n\n$$2^{17} \\times 4 = 2^{19} \\text{ B} = 512 \\text{ KB}$$\n\n**Common mistake:** giving 128, the number of entries in K, without multiplying by 4 B."
+    },
+    {
+      "no": 3,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements on fragmentation is/are TRUE?",
+      "options": [
+        "Paging can have internal, but not external fragmentation",
+        "Variable partitioning mainly suffers from internal fragmentation",
+        "Pure segmentation can have external fragmentation",
+        "Compaction removes internal fragmentation"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "- **A** is true: only the last page of a process can be partly empty; any free frame can be used.\n- **B** is false: each process gets exactly the needed size. The loss is **external**.\n- **C** is true: segments have different sizes and need one continuous block each.\n- **D** is false: compaction joins free blocks. The space inside an allocated block stays wasted.\n\n**Common mistake:** choosing D, because compaction is the cure for \"fragmentation\". It cures only the external kind."
+    },
+    {
+      "no": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "question": "A process has this segment table:\n\n| Segment | Base | Limit |\n|:-:|:-:|:-:|\n| 0 | 2300 | 700 |\n| 1 | 900 | 150 |\n| 2 | 5000 | 400 |\n| 3 | 1200 | 1000 |\n\nWhich logical address (segment, offset) causes a trap?",
+      "options": [
+        "(0, 699)",
+        "(1, 150)",
+        "(2, 0)",
+        "(3, 950)"
+      ],
+      "answer": "B",
+      "solution": "The offset must be **smaller** than the limit.\n\n- (0, 699): 699 < 700, physical 2999.\n- **(1, 150)**: 150 is not < 150. Valid offsets are 0 to 149: trap.\n- (2, 0): physical 5000.\n- (3, 950): 950 < 1000, physical 2150.\n\n**Common mistake:** accepting offset = limit."
+    },
+    {
+      "no": 5,
+      "type": "MSQ",
+      "marks": 1,
+      "question": "Which of the following statements is/are TRUE?",
+      "options": [
+        "With dynamic linking, a compatible new version of a library can be used without linking the programs again",
+        "Static linking usually gives a larger executable file than dynamic linking",
+        "Dynamic loading brings all routines into memory before the main program starts",
+        "An inverted page table has one entry for each frame of physical memory"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "solution": "- **A** is true: the library is a separate file, so a new compatible version is used at the next start.\n- **B** is true: each executable has its own copy of the library code.\n- **C** is false: this is **static** loading. With dynamic loading a routine is loaded when it is first called.\n- **D** is true: the index of the entry is the frame number.\n\n**Common mistake:** mixing up dynamic linking and dynamic loading."
+    },
+    {
+      "no": 6,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "Memory is managed with variable partitions. The free holes, in the order of their addresses, are 140, 380, 500, 440 and 340 KB. Requests for 230, 380, 140 and 440 KB arrive in this order, and nothing is released. Next fit starts at the first hole and then goes on from the hole used last.\n\nWhich policies can serve **all** four requests?",
+      "options": [
+        "First fit",
+        "Best fit",
+        "Worst fit",
+        "Next fit"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "solution": "| | 230 | 380 | 140 | 440 |\n|---|:-:|:-:|:-:|:-:|\n| First | 380 | 500 | 140 | 440 |\n| Best | 340 | 380 | 140 | 440 |\n| Worst | 500 | 440 | 380 | no |\n| Next | 380 | 500 | 440 | no |\n\n(The cells show the hole that is used.)\n\n- Worst fit: after three requests the holes are 140, 240, 270, 60, 340. No 440 is left.\n- Next fit: 140 is taken from the 440 hole, because the search goes on from there. Only 300 remains.\n\n**Common mistake:** starting next fit from the beginning each time. This would be first fit."
+    },
+    {
+      "no": 7,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system uses two-level paging. A memory access takes 100 ns and a TLB access 10 ns. Page tables are not cached, and no page faults occur. The smallest TLB hit ratio, in percent, for which the effective memory access time is at most 150 ns is ______.",
+      "answer": {
+        "min": 80,
+        "max": 80
+      },
+      "solution": "- Hit: 10 + 100 = 110 ns\n- Miss: 10 + 3 × 100 = 310 ns\n\n$$110x + 310(1-x) \\le 150$$\n\n$$200x \\ge 160 \\;\\Rightarrow\\; x \\ge 0.8$$\n\nAnswer: 80 percent.\n\n**Common mistake:** using 2 memory accesses on a miss. Two levels need two table accesses **and** one for the data. This would give 60."
+    },
+    {
+      "no": 8,
+      "type": "NAT",
+      "marks": 2,
+      "question": "Pages have 16 KB and a page table entry has 8 bytes. Each page table, on every level, must fit in one page. The largest virtual address, in bits, that two-level paging can support is ______.",
+      "answer": {
+        "min": 36,
+        "max": 36
+      },
+      "solution": "Offset: 16 KB = $2^{14}$, 14 bits. Entries per table: $2^{14}/2^3 = 2^{11}$, so 11 bits per level.\n\n$$11 + 11 + 14 = 36$$\n\n**Common mistake:** using 14 bits per level and forgetting the size of an entry."
+    },
+    {
+      "no": 9,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A machine has 32-bit virtual addresses, 4 KB pages and 4-byte page table entries. It uses two-level paging with 10 bits for each level. A process uses only the lowest 10 MB and the highest 5 MB of its address space. The outer table and only the needed inner tables are kept in memory. They take ______ KB in total.",
+      "answer": {
+        "min": 24,
+        "max": 24
+      },
+      "solution": "One inner table has 1024 entries and covers 1024 × 4 KB = 4 MB.\n\n- Lowest 10 MB: ⌈10/4⌉ = 3 inner tables.\n- Highest 5 MB: ⌈5/4⌉ = 2 inner tables.\n- Outer table: 1.\n\n6 tables × 4 KB = **24 KB**. (One level would need 4 MB.)\n\n**Common mistake:** dividing 15 MB by 4 MB to get 4 tables. The two regions are not next to each other and cannot share a table."
+    },
+    {
+      "no": 10,
+      "type": "NAT",
+      "marks": 2,
+      "question": "For a certain average process size, the page size 4 KB minimises the total overhead of page table and internal fragmentation. A page table entry has 8 bytes. Assume that on average half a page per process is wasted. The average process size is ______ MB.",
+      "answer": {
+        "min": 1,
+        "max": 1
+      },
+      "solution": "$$P = \\sqrt{2Se} \\;\\Rightarrow\\; S = \\frac{P^2}{2e} = \\frac{2^{24}}{2^4} = 2^{20} \\text{ B} = 1 \\text{ MB}$$\n\nCheck: page table 256 × 8 = 2 KB, and half a page = 2 KB. At the optimum both parts are equal.\n\n**Common mistake:** forgetting the 2, which gives 2 MB."
+    },
+    {
+      "no": 11,
+      "type": "MSQ",
+      "marks": 2,
+      "question": "A system has pages of 1 KB. The page table of a process is:\n\n| Page | Frame | Valid |\n|:-:|:-:|:-:|\n| 0 | 5 | 1 |\n| 1 | 2 | 1 |\n| 2 | 7 | 1 |\n| 3 | – | 0 |\n\nAll addresses are decimal. Which of the following is/are correct?",
+      "options": [
+        "Logical address 1500 is mapped to physical address 2524",
+        "Logical address 2100 is mapped to physical address 7168",
+        "An access to logical address 3080 causes a trap",
+        "Physical address 5000 belongs to page 0 of the process"
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "solution": "Page = address ÷ 1024, offset = remainder.\n\n- **A:** 1500 = 1 × 1024 + 476. Frame 2: 2048 + 476 = **2524**. Correct.\n- **B:** 2100 = 2 × 1024 + 52. Frame 7: 7168 + 52 = 7220, not 7168.\n- **C:** 3080 = 3 × 1024 + 8. Page 3 is not valid: trap. Correct.\n- **D:** 5000 is in frame 4 (4096 to 5119). No page of this process is in frame 4.\n\n**Common mistake:** in B, forgetting to add the offset."
+    },
+    {
+      "no": 12,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system uses segmented paging with pages of 1024 bytes. A process has three segments of 5300, 2100 and 900 bytes. The total internal fragmentation of its segments is ______ bytes.",
+      "answer": {
+        "min": 1940,
+        "max": 1940
+      },
+      "solution": "Each segment starts on a new page:\n\n| Segment | Pages | Space | Wasted |\n|:-:|:-:|:-:|:-:|\n| 5300 | 6 | 6144 | 844 |\n| 2100 | 3 | 3072 | 972 |\n| 900 | 1 | 1024 | 124 |\n\nSum: 844 + 972 + 124 = **1940**\n\n**Common mistake:** adding the sizes first: 8300 bytes need 9 pages = 9216, which gives 916. Different segments do not share a page."
+    },
+    {
+      "no": 13,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has two-level paging, a TLB and a physically addressed cache. The TLB takes 1 ns and has a hit ratio of 95%. **Every** memory access, also to the page tables, goes first to the cache. The cache takes 2 ns and has a hit ratio of 90% for all accesses; on a miss, main memory takes 100 ns more. There are no page faults. The effective memory access time, in ns, is ______. (Give one decimal place.)",
+      "answer": {
+        "min": 14.2,
+        "max": 14.2
+      },
+      "solution": "Average time of one access through the cache:\n\n$$a = 2 + 0.1 \\times 100 = 12 \\text{ ns}$$\n\nData access always, two table accesses only on a TLB miss:\n\n$$1 + 12 + 0.05 \\times 2 \\times 12 = 14.2 \\text{ ns}$$\n\n**Common mistake:** taking 100 ns for each page table access. This gives 23 ns, but here the page tables are cached too."
+    },
+    {
+      "no": 14,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A computer has 4 GB of physical memory, 32-bit virtual addresses and 4 KB pages. System X gives each process a one-level page table with 4-byte entries. System Y uses one inverted page table with 8-byte entries. With 64 processes, the page tables of X take ______ times as much memory as the table of Y.",
+      "answer": {
+        "min": 32,
+        "max": 32
+      },
+      "solution": "**X:** $2^{20}$ entries × 4 B = 4 MB per process. 64 × 4 MB = 256 MB.\n\n**Y:** frames = $2^{32}/2^{12} = 2^{20}$. $2^{20} \\times 8$ B = 8 MB for the whole system.\n\n256 / 8 = **32**\n\n**Common mistake:** counting one inverted table per process. This gives 0.5."
+    },
+    {
+      "no": 15,
+      "type": "NAT",
+      "marks": 2,
+      "question": "A system has 40-bit virtual addresses, 36-bit physical addresses and 16 KB pages. A page table entry has the frame number and 5 control bits, and its size is rounded up to a power of 2 bytes. Multilevel paging is used so that every table fits in one page; all levels except the outermost use their bits fully. The entries of the outermost table that are really used take ______ bytes.",
+      "answer": {
+        "min": 16,
+        "max": 16
+      },
+      "solution": "- Offset 14 bits. Frame number: 36 − 14 = 22 bits. Entry: 22 + 5 = 27 bits, rounded up to 4 B.\n- Entries per page: $2^{14}/2^2 = 2^{12}$, so 12 bits per level.\n- Page number: 40 − 14 = 26 bits = 2 + 12 + 12, so three levels.\n- The outermost level uses 2 bits: 4 entries × 4 B = **16 B**.\n\n**Common mistake:** dividing 26 bits equally among the levels, or giving the size of a whole page."
+    }
+  ]
+}

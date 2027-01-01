@@ -315,7 +315,7 @@ Corrections to the PDF:
 
 ## 08 Operating System: Unacademy Operating Systems (258 pages)
 
-**Progress: 5 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
+**Progress: 6 of 9 syllabus topics done.** Up to page 75 the printed page number equals the PDF page number; from page 76 it is one higher, and near the end two higher (PDF p. 249 is printed 251).
 
 | PDF order | Topic | PDF pages | Syllabus number | Notes | Quick | Questions | Status |
 |:-:|---|---|:-:|:-:|:-:|:-:|---|
@@ -324,8 +324,8 @@ Corrections to the PDF:
 | 3 | Inter-Process Communication | 76–80 | 08.02 | yes | yes | yes | done |
 | 4 | Concurrency and Synchronization | 81–121 | 08.03 | yes | yes | yes | done |
 | 5 | Deadlock | 122–151 | 08.04 | yes | yes | yes | done |
-| 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | no | no | no | next |
-| 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | todo |
+| 6 | Memory Management | 152–204, formulas and summary 226–228 | 08.07 | yes | yes | yes | done |
+| 7 | Virtual Memory | 204–225, formulas and summary 226–228 | 08.08 | no | no | no | next |
 | 8 | File Systems | 229–249, formulas and summary 257–258 | 08.09 | no | no | no | todo |
 | 9 | IO Scheduling (disk structure and disk scheduling) | 249–256, summary 258 | 08.06 | no | no | no | todo |
 
@@ -440,6 +440,43 @@ Corrections to the PDF:
 | 145 | Q8: statement (a) is true, answer (b), (c), (d) | The processor is preemptible, so (a) is also incorrect: (a), (b), (c), (d) |
 | 148 | Q10: the middle columns of the table after REQ 1 are headed "Max" | They are the Need values. The answer (c) is right |
 | 149 | Q11: five processes P0 to P4 | The table has four, P1 to P4. The answer (b) is right |
+
+### 08.07 record
+
+- Every page viewed as an image (152–204, 226–227). Points in the checklist: 229. Covered: 229. The second reading added three of them: low energy use of SRAM (p. 154), work of the compiler with the OS memory manager (p. 160), loading in pages (p. 174).
+- All 18 questions are written in full with solutions: solved Q1 to Q16, GATE CS 2003, and one open "Rack Your Brain" (p. 172). All numbers were recomputed with a program.
+- Background section: registers, cache, RAM and disk (pp. 152–155), which belong to Computer Organization.
+- Left for 08.08: virtual memory from the second half of page 204, and its part of the summary on pages 227–228.
+- Extra points added: base and limit check, bits of a page table entry, TLB reach, ASID, cached page tables, shared pages, memory saved by two levels, buddy system, 50-percent rule.
+
+Corrections to the PDF:
+
+| Page | In the PDF | Correct |
+|:-:|---|---|
+| 154 | SRAM keeps its data when the power is off | SRAM is volatile too; it only needs no refresh |
+| 155 | Main memory is "at least six times faster" than secondary memory | The difference is far larger: thousands of times and more |
+| 158 | Static linking is done at compile time; a new library needs recompiling | The linker does it after compilation; linking again is enough |
+| 161 | Load-time binding is completed after loading | It is done while loading |
+| 167, 169 | The OS can be in low or high memory, but is "always" in the first partition | Usually the first; it depends on the interrupt vector |
+| 167 | Contiguous allocation suffers from both kinds of fragmentation | Fixed partitions: internal; variable: external |
+| 169 | Fig. 5.10 marks internal fragmentation only for P1 and P2 | P3 (1 MB) and P4 (5 MB) have it too |
+| 170 | With x partitions the number of processes y = x "must be met" | y ≤ x |
+| 172 | Segmentation resolves external fragmentation | Paging does; segmentation itself suffers from it |
+| 173 | Non-contiguous allocation "eventually leads to internal and external fragmentation" | It removes or reduces external fragmentation |
+| 173 | Q2: partition II is 150 KB in two figures | 240 KB. The answer 101 is right |
+| 175 | PA is the number of bits that identify each frame | Each byte (word); the frame needs PA − offset bits |
+| 177 | The page table has as many entries as the logical address space | As many as there are **pages** in it |
+| 179 | Q5: the solution writes dirty bits in place of reference bits; VAS = 2^36 "bit" | Reference bits; 2^36 bytes. The answer 24 is right |
+| 182 | Q6: "memory access time 280 ns" | It is meant as the access time of paging without a TLB (2m) |
+| 189 | No match in the inverted table gives a segmentation fault | Normally a page fault; an error only if the address is illegal |
+| 190 | The limitations of paging are overcome by segmented paging | The text goes on with **segmentation** |
+| 191–192, 195–196 | The offset is valid if it is ≤ the limit | It must be < the limit |
+| 192 | (1, 350) gives 2000 + 350 | Base 2000 is segment **3**; (1, 350) would be 3350 |
+| 194 | The segment offset is drawn with 12 bits (11–0), but the address has page number 29–12 and offset 11–0 | The segment offset is page number and page offset together |
+| 195 | Two figures have the number 5.12 (pp. 178 and 195) | – |
+| 198 | Q9: answer in "ms" | ns |
+| 200–201 | Q13: 67 ns; the miss part uses cache rates 0.80 and 0.20 | 68 ns with 0.75 and 0.25 |
+| 202 | Q15: page size "2n" bytes | 2^n bytes |
 
 ## 10 Computer Networks: Unacademy Computer Networks (193 pages)
 
